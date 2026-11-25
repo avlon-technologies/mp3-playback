@@ -1,0 +1,40 @@
+{
+ "file": "testdata/real/amethyst_to_be_free.mp3",
+ "heldPos": 5.16562358276644,
+ "seekTarget": 42.87656462585034,
+ "segments": [
+  {
+   "name": "play-from-start",
+   "kind": "audio",
+   "startMs": 1795608655540,
+   "refStartSeconds": 0.603718820861678,
+   "searchSeconds": 3,
+   "endMs": 1795608660042
+  },
+  {
+   "name": "paused",
+   "kind": "silence",
+   "startMs": 1795608660388,
+   "refStartSeconds": 5.16562358276644,
+   "searchSeconds": 1.5,
+   "endMs": 1795608662604
+  },
+  {
+   "name": "resumed",
+   "kind": "audio",
+   "startMs": 1795608662949,
+   "refStartSeconds": 5.455873015873016,
+   "searchSeconds": 1.5,
+   "endMs": 1795608666951
+  },
+  {
+   "name": "after-seek-50pct",
+   "kind": "audio",
+   "startMs": 1795608667285,
+   "refStartSeconds": 43.19024943310657,
+   "searchSeconds": 1.5,
+   "endMs": 1795608671796
+  }
+ ],
+ "note": "refStartSeconds = reference-track position of the segment start (from the app position display)"
+}

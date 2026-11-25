@@ -1,0 +1,48 @@
+{
+ "recording": {
+  "rate": 48000,
+  "frames": 835584,
+  "device": "Speakers (Cirrus Logic XU (with APO Extensions)) [Loopback]",
+  "recordedSeconds": 17.408,
+  "wallSeconds": 24.085218906402588
+ },
+ "segments": [
+  {
+   "name": "play-from-start",
+   "kind": "audio",
+   "seconds": 4.502,
+   "rms": 0.10362062603235245,
+   "peak": 0.49957275390625,
+   "corr": 0.980827018948311,
+   "lagMs": -88.85416666666667,
+   "refStartSeconds": 0.603718820861678
+  },
+  {
+   "name": "paused",
+   "kind": "silence",
+   "seconds": 2.216,
+   "rms": 0.0,
+   "peak": 0.0
+  },
+  {
+   "name": "resumed",
+   "kind": "audio",
+   "seconds": 4.002,
+   "rms": 0.11754203587770462,
+   "peak": 0.557891845703125,
+   "corr": 0.9680802135454991,
+   "lagMs": -87.02083333333334,
+   "refStartSeconds": 5.455873015873016
+  },
+  {
+   "name": "after-seek-50pct",
+   "kind": "audio",
+   "seconds": 4.511,
+   "rms": 0.12012314051389694,
+   "peak": 0.600799560546875,
+   "corr": 0.9846341036033399,
+   "lagMs": -93.14583333333333,
+   "refStartSeconds": 43.19024943310657
+  }
+ ]
+}

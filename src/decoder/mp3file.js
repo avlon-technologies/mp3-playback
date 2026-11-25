@@ -19,15 +19,22 @@ export class Mp3File {
     this.id3 = s.id3;
     this.vbrHeader = s.vbrHeader;
     this.mainBytes = null;
-    // Bitrate summary: CBR if every frame has the same bitrate index (padding aside)
+    // Per-frame survey: bitrate range, channel modes in use, joint-stereo flavours
     let min = Infinity, max = 0;
-    for (let i = 0; i < Math.min(this.frameCount, 4000); i++) {
+    const modes = new Set();
+    let ms = false, intensity = false;
+    for (let i = 0; i < this.frameCount; i++) {
       const hh = parseLayer3Header(bytes, s.offsets[i]);
-      if (hh) { min = Math.min(min, hh.bitrate); max = Math.max(max, hh.bitrate); }
+      if (!hh) continue;
+      min = Math.min(min, hh.bitrate); max = Math.max(max, hh.bitrate);
+      modes.add(hh.mode);
+      if (hh.mode === 1) { if (hh.modeExt & 2) ms = true; if (hh.modeExt & 1) intensity = true; }
     }
-    this.vbr = min !== max || (s.vbrHeader && s.vbrHeader.vbr);
+    this.vbr = min !== max || !!(s.vbrHeader && s.vbrHeader.vbr);
     this.bitrateKbps = this.vbr ? null : max;
     this.minBitrate = min; this.maxBitrate = max;
+    this.jointMs = ms; this.jointIntensity = intensity;
+    this.modeNames = [...modes].sort().map((m) => ['stereo', 'joint stereo', 'dual channel', 'mono'][m]);
     // Gapless trimming from the LAME/Xing tag (decoder delay = encoder delay + 529).
     const lame = s.vbrHeader && s.vbrHeader.lame;
     this.skipStart = 0; this.skipEnd = 0;
@@ -38,7 +45,7 @@ export class Mp3File {
     this.rawSamples = this.frameCount * this.samplesPerFrame;
     this.totalSamples = Math.max(0, this.rawSamples - this.skipStart - this.skipEnd);
     this.duration = this.totalSamples / this.sampleRate;
-    this.modeName = ['stereo', 'joint stereo', 'dual channel', 'mono'][h.mode];
+    this.modeName = this.modeNames.length > 1 ? this.modeNames.join(' + ') : this.modeNames[0];
   }
 
   /** Frame to begin decoding at so that `frame` is decoded exactly (bit reservoir + filterbank warm-up). */

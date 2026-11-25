@@ -10,3 +10,6 @@ testdata/cache/
 node_modules/
 *.log
 out/
+testdata/generated/*.mp3
+testdata/iso/
+testdata/real/*.mp3

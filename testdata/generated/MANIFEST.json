@@ -1,0 +1,205 @@
+{
+ "generator": "tools/make-testdata.py",
+ "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "files": [
+  {
+   "file": "stereo_44k_cbr128_joint.mp3",
+   "description": "stereo 44.1 kHz CBR 128 (LAME default joint stereo)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "128k"
+   ],
+   "sha256": "06f794e9ffe34365dfaf7cf46ddefd4ae41b9115eb7d9b3ea590327be626054f",
+   "bytes": 193140
+  },
+  {
+   "file": "stereo_44k_cbr192_stereo.mp3",
+   "description": "plain (L/R) stereo 44.1 kHz CBR 192",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "192k",
+    "-joint_stereo",
+    "0"
+   ],
+   "sha256": "bb67c4f0d15f98ccbc9943b1180ebcc6c6f57fdb2a38f9033b125ecacd214bcd",
+   "bytes": 241414
+  },
+  {
+   "file": "stereo_44k_cbr320.mp3",
+   "description": "stereo 44.1 kHz CBR 320 (big Huffman values / linbits)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "320k"
+   ],
+   "sha256": "39f8c4711d7cc345fa14114a8ab9416d7a94e91bb2f7a83fe796393308a4d37b",
+   "bytes": 322916
+  },
+  {
+   "file": "stereo_44k_vbr_v2.mp3",
+   "description": "stereo 44.1 kHz VBR (LAME V2, Xing header with TOC)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-q:a",
+    "2"
+   ],
+   "sha256": "1ec82442e382f892788dd0b8c3033c80ffd89fce9802be7af5ac79df52eea3ce",
+   "bytes": 321068
+  },
+  {
+   "file": "stereo_44k_vbr_v7.mp3",
+   "description": "stereo 44.1 kHz VBR (LAME V7, low bitrate)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-q:a",
+    "7"
+   ],
+   "sha256": "80a4f32c478df306aa6ad73049cf0087dae2a0b9164263f8e743c2ddb97208bd",
+   "bytes": 134703
+  },
+  {
+   "file": "mono_44k_cbr96.mp3",
+   "description": "mono 44.1 kHz CBR 96",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "96k"
+   ],
+   "sha256": "eb786736e463c22507b45d7f66caf69506dc5467dc39831812f9c695c2cfbf9e",
+   "bytes": 120729
+  },
+  {
+   "file": "mono_44k_cbr32.mp3",
+   "description": "mono 44.1 kHz CBR 32 (tiny frames, deep bit reservoir use)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "32k"
+   ],
+   "sha256": "dc33bc4584d08ef21e539b62d457e4473da99d72ca7cf78930c29b428805964f",
+   "bytes": 40350
+  },
+  {
+   "file": "stereo_48k_cbr160.mp3",
+   "description": "stereo 48 kHz CBR 160",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "160k"
+   ],
+   "sha256": "8412e4849265ae594566e2b6ca5099627ac3b7e852f323e7abc20b97a362ffd4",
+   "bytes": 201164
+  },
+  {
+   "file": "mono_48k_vbr_v4.mp3",
+   "description": "mono 48 kHz VBR (LAME V4)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-q:a",
+    "4"
+   ],
+   "sha256": "e7faaef29c7c7d75a1720f35335add98375ab367f9bbb2508ffdd87108fd10d7",
+   "bytes": 108188
+  },
+  {
+   "file": "stereo_32k_cbr96.mp3",
+   "description": "stereo 32 kHz CBR 96",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "96k"
+   ],
+   "sha256": "9468855f950b631b0b2baf1b050049fdee9df4f130bd453bba4d55e2a60f8cad",
+   "bytes": 121004
+  },
+  {
+   "file": "stereo_22k_cbr64.mp3",
+   "description": "MPEG-2 stereo 22.05 kHz CBR 64",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "64k"
+   ],
+   "sha256": "32812e48a476673833689a9735ae51a13256d33f517d7efd08a2287930de54e1",
+   "bytes": 80709
+  },
+  {
+   "file": "mono_24k_cbr32.mp3",
+   "description": "MPEG-2 mono 24 kHz CBR 32",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "32k"
+   ],
+   "sha256": "fa2778f35e4c68d6a5c8da149bec9d9d27f0f3e9e0b4dd6c857a7cabc5a87d9f",
+   "bytes": 40460
+  },
+  {
+   "file": "stereo_16k_cbr48.mp3",
+   "description": "MPEG-2 stereo 16 kHz CBR 48",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "48k"
+   ],
+   "sha256": "0a9f1e23591e0ce9dca061b2d5c1498abc8ae32d62c9143498bc46783e33f51c",
+   "bytes": 60740
+  },
+  {
+   "file": "mono_11k_cbr16.mp3",
+   "description": "MPEG-2.5 mono 11.025 kHz CBR 16",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "16k"
+   ],
+   "sha256": "03092651385c883112f22326f87b79eb542e1ec8b85e539ed2d2ac0098af69cc",
+   "bytes": 16552
+  },
+  {
+   "file": "mono_8k_cbr16.mp3",
+   "description": "MPEG-2.5 mono 8 kHz CBR 16",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "16k"
+   ],
+   "sha256": "ee1fa89a15f5e6439589dea1f1d0c6019c517570bde21ffe18417af1d0124cdf",
+   "bytes": 16676
+  },
+  {
+   "file": "stereo_44k_cbr128_noxing.mp3",
+   "description": "stereo 44.1 kHz CBR 128, no Xing/Info header (no gapless tag)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "128k",
+    "-write_xing",
+    "0"
+   ],
+   "sha256": "121e1f1d7327b659f492d9d1348511da8fcad54f04ab884a782442c23e5432cb",
+   "bytes": 128775
+  },
+  {
+   "file": "stereo_44k_cbr128_id3.mp3",
+   "description": "stereo 44.1 kHz CBR 128 with ID3v2.3 + ID3v1 tags",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "128k",
+    "-id3v2_version",
+    "3",
+    "-write_id3v1",
+    "1",
+    "-metadata",
+    "title=Test Tone Piece",
+    "-metadata",
+    "artist=mp3-playback fixtures"
+   ],
+   "sha256": "bee5adad9dd702ec0460a178359213246daa3fb66de70eecffdbece6c9f40da5",
+   "bytes": 129380
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 The user opens a local MP3 file, hears it play, pauses, resumes where they left off, and seeks. The MP3 decoder and playback engine are built from scratch; the platform supplies only file access, UI and PCM output (VISION.md, accepted outcome and hard constraints, revision b149118). The Developer chose and owns the implementation; this record and `model/mp3-plackback.adl` describe the architecture that was observed to emerge, kept apart from what is only intended.
 
-Status: no adopted package (`continuum status`: no checkpoint). Everything below is observed or proposed, not adopted. Implementation evidence basis: commits dcc9c29 (decoder core), 7727b1c (playback engine), 284a2d9 (first working slice), 2e9381b (overview worker, design pass), 1385475 and 9bd1856 (final scan fix and tests). Model covering them: 7ce65f7; evidence map 1f9eae6.
+Status: no adopted package (`continuum status`: no checkpoint). Everything below is observed or proposed, not adopted. Implementation evidence basis: commits dcc9c29 (decoder core), 7727b1c (playback engine), 284a2d9 (first working slice), 2e9381b (overview worker, design pass), 1385475 and 9bd1856 (final scan fix and tests). Model covering them: 7ce65f7; evidence map 5d50d86; final baseline c80076d.
 
 ## Decisions
 
@@ -31,15 +31,17 @@ All five are PROPOSED in the Host decision space (`continuum decision list`); ac
 | Real browser evidence | Claude in Chrome journey | extension not connected; Playwright with system Chrome substituted | labelled substitute |
 | Nobody listened | audible output | tap and WASAPI loopback evidence only | stated limitation |
 | Decoder known gaps | none claimed | MPEG-2 LSF intensity stereo differs from the ISO vector PCM while matching ffmpeg; MPEG-1 intensity stereo untested; streams starting mid-reservoir conceal the first frames (docs/VERIFICATION.md section 6) | Developer's limitation, not modelled |
-| Conformance | CONFORMS | see Evidence and conformance below | open, bounded pursuit |
+| Conformance | CONFORMS | CONFORMS at c80076d (check, report PASS, signed attestation) | resolved |
 
 ## Evidence and conformance (Architect-run unless stated)
 
-- `node --test "test/**/*.test.mjs"`: 58 tests, 58 pass, 0 skipped, at 9bd1856.
-- `continuum conformance check --static-only`: CONFORMS, no undeclared dependencies.
-- `continuum conformance check --commit HEAD` at 1f9eae6: INCOMPLETE, no violations, 17 of 17 requirements and rules at L1 (supported by pinned passing tests); the two reasons: no acceptance scenario, no claim verification.
-- `continuum conformance report --baseline 4d84c46 --commit 4d84c46`: RESULT PASS (exit 0), 16 established, 1 unsupported (SingleWriterTransportState, since evidenced at 9bd1856).
-- Pursuit of CONFORMS: five scenarios and one claim declaration (`seek-warmup`) are committed; `continuum/acceptance/DEVELOPER-CONTRACT.md` names the adapter and verifier the Developer must write.
+- `node --test "test/**/*.test.mjs"`: 60 tests, 60 pass, 0 skipped (inside the conformance check at c80076d; 58 of 58 when I ran it alone at 9bd1856).
+- `continuum conformance check --commit c80076d`: CONFORMS (exit 0), 60 tests and 5 acceptance scenarios passed, 17 of 17 requirements and rules at L1, claim seek-warmup at L2. `--static-only`: CONFORMS.
+- `continuum conformance report --baseline c80076d --commit c80076d`: RESULT PASS (exit 0), 17 established; claim seek-warmup MATCH at L2 with its deliberate fault detected. L3 is not reached because the required boundary-shift fault is not declared.
+- `continuum compile --attest-conformance --commit c80076d`: Host-signed attestation 5a21335f6083, CONFORMS. Files: `continuum/conformance/final-c80076d/`.
+- The tested implementation code is the Developer's d372f5b (empty diff over code paths to c80076d).
+- Finding made by the evidence work: writing the scenario `seek-lands-and-keeps-mode` exposed a real defect against the rule TransportModeSemantics ("paused stays paused and silent"): a seek issued during the 5 ms pause fade played about 5 ms of new audio and moved the position. The Developer fixed it in 3f4f70b with a worklet test and re-ran the journey (33 of 33). The model did not change; the implementation was brought to it.
+- Limits: scenarios and engine tests drive stub platform globals, not a real browser or audio device; the adapter and verifier are implementation code and "a binding that asserts nothing passes". The seek-warmup claim covers only the decoder's seek; its scope is the one path `Mp3Reader.seek` (constructor and read() only initialise or consume the state).
 
 ## Verification classification
 

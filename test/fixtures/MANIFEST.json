@@ -75,6 +75,19 @@
    ],
    "sha256": "47f30a7e5d5cbb1e3aafcbec1668b229985fd4cbee1a0cff32d10fcd5f4bbf50",
    "bytes": 49132
+  },
+  {
+   "file": "fx_stereo_44k_cbr128_stereo.mp3",
+   "description": "plain (L/R) stereo 44.1 kHz CBR 128, channel mode 0 in every audio frame, 3 s",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "128k",
+    "-joint_stereo",
+    "0"
+   ],
+   "sha256": "e5f4076155329b39c3a161d8cd2108141964d6b2391e96e008502fdbf8e7ad19",
+   "bytes": 48944
   }
  ]
 }

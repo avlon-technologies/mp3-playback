@@ -9,3 +9,4 @@ continuum/**/*.txt text eol=lf
 # <<< continuum <<<
 *.f32le binary
 *.s16 binary
+*.mp3 binary

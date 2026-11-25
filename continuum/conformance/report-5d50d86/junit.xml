@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="fixtures are present and decodable" time="0.001150" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)" time="0.018810" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)" time="0.108802" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="trimmed length equals the source length thanks to the LAME gapless tag" time="0.000267" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="non-MP3 data is rejected with a clear error" time="0.006138" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="corrupt frames are concealed and playback continues to the end" time="0.060045" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="truncated file plays what is there and says it is cut off" time="0.011545" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="Layer II is reported as unsupported" time="0.000268" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="ID3v2 and ID3v1 tags are skipped and the title is read" time="0.000503" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\decoder.test.mjs"/>
+	<testcase name="read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes" time="0.007023" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="a failed open leaves the current track playing and untouched" time="0.000757" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported" time="0.000697" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="stale-epoch chunks and stale position reports are dropped" time="0.000733" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="integrated: tracks never mix after opening a second file or after a seek" time="0.023641" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held" time="0.005489" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="seek keeps the play/pause mode, clamps to the track, and flushes with the target position" time="0.002234" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="integrated: seek while paused is silent, holds the target, and Play starts exactly there" time="0.002696" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused" time="0.014524" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="the loudness overview runs in its own worker and never blocks or alters playback" time="0.001421" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)" time="0.000487" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="opening a file with a different sample rate re-creates the audio output at that rate" time="0.000357" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="play() resumes a suspended AudioContext (autoplay policy) and tells the output to play" time="0.000281" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\engine.test.mjs"/>
+	<testcase name="shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder" time="0.106071" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\from-scratch.test.mjs"/>
+	<testcase name="the only audio output primitive in the page is an AudioWorklet fed with our PCM" time="0.000467" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\from-scratch.test.mjs"/>
+	<testcase name="the frame index is complete before any audio is decoded" time="0.001673" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="index entries are contiguous valid frames with their main_data_begin (CBR and VBR)" time="0.000474" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank" time="0.000403" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="scanFile skips an ID3v2 header and an ID3v1 trailer" time="0.000307" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="scanFile resynchronises over leading garbage and trailing garbage" time="0.001136" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap" time="0.000994" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="isolated sync-looking bytes are not accepted as frames" time="0.001302" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="a file with no usable audio is refused with a typed error and a human message" time="0.000558" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\index.test.mjs"/>
+	<testcase name="reference metrics exist for every fixture and record a passing comparison" time="0.000661" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\reference.test.mjs"/>
+	<testcase name="decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)" time="0.156937" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\reference.test.mjs"/>
+	<testcase name="the UI is wired to the Player only through its public methods and a change listener" time="0.001641" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="each UI action issues exactly the matching Player request and nothing else" time="0.001004" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)" time="0.000296" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="the UI never assigns, defines or deletes anything on the Player" time="0.000132" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="the UI reads the Player only through snapshot(), info/duration guards and its public methods" time="0.022058" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="what the UI shows is a pure function of the latest snapshot (no state copy that could drift)" time="0.000750" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state" time="0.001360" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\ui-single-writer.test.mjs"/>
+	<testcase name="open reports the format and the exact trimmed length" time="0.001039" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-decoder.test.mjs"/>
+	<testcase name="read returns contiguous chunks that equal the continuous decode, tagged with the epoch" time="0.006295" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-decoder.test.mjs"/>
+	<testcase name="seek then read starts exactly at the target sample with the same audio as continuous decode" time="0.003692" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-decoder.test.mjs"/>
+	<testcase name="the last chunk is flagged done and ends exactly at the track length" time="0.001147" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-decoder.test.mjs"/>
+	<testcase name="opening unusable data answers with a typed error and the request id" time="0.000244" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-decoder.test.mjs"/>
+	<testcase name="progress messages grow to a complete 480-bucket loudness profile" time="0.045770" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-overview.test.mjs"/>
+	<testcase name="an unusable file is reported as failed, not thrown" time="0.000238" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worker-overview.test.mjs"/>
+	<testcase name="registers the player and the output tap" time="0.001041" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="plays queued samples in order and reports the position as samples consumed" time="0.000849" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="a paused output consumes nothing and outputs silence" time="0.001082" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues" time="0.001674" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="flush drops the queue and old chunks; chunks of a stale epoch are ignored" time="0.001509" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="underrun: silence, counted once per gap, position does not advance; playback resumes when data arrives" time="0.000311" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="end of track: reported once when eof is set and the queue is drained; position = total" time="0.001086" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="mono chunks are played on both channels; samples are clamped to [-1, 1]" time="0.002470" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="position reports are posted every 8 quanta with buffered/underrun state" time="0.001259" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="output tap passes audio through unchanged and records exactly what it passed when armed" time="0.000577" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="a seek issued during the pause fade is silent and holds the target position (found by the acceptance scenario seek-lands-and-keeps-mode)" time="0.001907" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<testcase name="a flush while playing keeps playing at full gain (seek during playback has no dip)" time="0.000508" classname="test" file="C:\Users\kangm\AppData\Local\Temp\continuum-conformance-a6VqoV\impl\test\worklet.test.mjs"/>
+	<!-- tests 60 -->
+	<!-- suites 0 -->
+	<!-- pass 60 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 457.7278 -->
+</testsuites>

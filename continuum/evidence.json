@@ -3,7 +3,7 @@
   "normative": false,
   "package": "mp3.plackback",
   "anchored": {
-    "commit": "b0acc4ded1bfc1941682eb0f6cc2df559d788643",
+    "commit": "c63e4248c744a57e27c7a2bee0d6614ff614eb30",
     "attestation": null,
     "commitCovers": true
   },
@@ -11,7 +11,7 @@
     "form": "continuum-evidence-subject/1",
     "algorithm": "sha256",
     "encoding": "path\\0bytes\\n/raw/1",
-    "digest": "sha256:f959789d5b936829f81cef1d0efe382dce568ebacb0d24e91d8adba86e4fbd73",
+    "digest": "sha256:9ce1abda5d0226ff99028a13918b881965b7a1cbda6a6d392adcea4d8447550c",
     "surface": {
       "include": [
         "src/**",
@@ -34,6 +34,7 @@
       "src/decoder/tables-data.js",
       "src/decoder/tables.js",
       "test/decoder.test.mjs",
+      "test/engine.test.mjs",
       "test/fixtures/MANIFEST.json",
       "test/fixtures/fx_mono_24k_cbr32.mp3",
       "test/fixtures/fx_mono_24k_cbr32.ref.s16",
@@ -42,7 +43,15 @@
       "test/fixtures/fx_stereo_44k_cbr128_id3.mp3",
       "test/fixtures/fx_stereo_44k_cbr128_joint.mp3",
       "test/fixtures/fx_stereo_44k_vbr_v2.mp3",
+      "test/fixtures/reference-metrics.json",
       "test/from-scratch.test.mjs",
+      "test/helpers/env.mjs",
+      "test/helpers/worker-module.mjs",
+      "test/index.test.mjs",
+      "test/reference.test.mjs",
+      "test/worker-decoder.test.mjs",
+      "test/worker-overview.test.mjs",
+      "test/worklet.test.mjs",
       "tools/compare-config.json",
       "tools/compare.mjs",
       "tools/e2e/design-shots.mjs",
@@ -54,6 +63,7 @@
       "tools/fetch-testdata.mjs",
       "tools/gen-tables.mjs",
       "tools/make-badfiles.mjs",
+      "tools/make-reference-metrics.mjs",
       "tools/make-testdata.py",
       "tools/report.mjs",
       "web/app.css",
@@ -64,7 +74,7 @@
       "web/pcm-worklet.js",
       "web/player.js"
     ],
-    "fileCount": 36
+    "fileCount": 46
   },
   "elements": {
     "a556cf20-d810-41cf-a6e2-f58c1cf4d61a": {
@@ -148,9 +158,20 @@
         {
           "ref": "web/player.js",
           "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        },
+        {
+          "ref": "test/engine.test.mjs:17-46",
+          "digest": "sha256:c71905a0d450f9f590069155351e2fe7cdf84047803bea2a31e7f155d42a6858"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes",
+          "fingerprint": "sha256:da9e7ce7952f8302bd00814bf9273c0acb4eb579ede1dac26eaa6838a2bb9402"
+        }
+      ]
     },
     "f6d5393e-78ba-426d-b730-e21d2f71c8e5": {
       "name": "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess",
@@ -159,9 +180,29 @@
         {
           "ref": "web/player.js",
           "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        },
+        {
+          "ref": "test/engine.test.mjs:49-70",
+          "digest": "sha256:9c2ea9f05a5e0220e783a51b4c25ed72c057c8a5b894c0eb7b3fe85543a1e290"
+        },
+        {
+          "ref": "test/engine.test.mjs:293-310",
+          "digest": "sha256:635e91c2d7ad416ed14524f2320067ca24e158216ff76e5c157bcb417a183221"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "a failed open leaves the current track playing and untouched",
+          "fingerprint": "sha256:d16c3f2d17bf863cc384cfb6ff558ad4f51e070fd6052c0e8d14677bcfeeab85"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)",
+          "fingerprint": "sha256:c560694072755a8a7827d5401c96e688b1fc89ed5b82ff14b9b8623307230d2e"
+        }
+      ]
     },
     "7912bb40-f7fb-45e8-a51d-603fa993049a": {
       "name": "::Mp3Plackback.Playback.Control.SingleWriterTransportState",
@@ -181,9 +222,47 @@
         {
           "ref": "web/player.js",
           "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        },
+        {
+          "ref": "test/engine.test.mjs:183-209",
+          "digest": "sha256:dbd3bb942fee8f7085de5f81fbf55bb7f18b582d64b2773fd0a346c82dd09c92"
+        },
+        {
+          "ref": "test/engine.test.mjs:211-228",
+          "digest": "sha256:a990487062671cb354380bde100a5d5d89410d338f1ac8c236ef41a69ee8ce61"
+        },
+        {
+          "ref": "test/engine.test.mjs:231-259",
+          "digest": "sha256:00aa6bb9c75ea1dadc5cd9bb9c839ce79ac82666b206dafd4d12aca7b9f8a4b6"
+        },
+        {
+          "ref": "test/engine.test.mjs:323-330",
+          "digest": "sha256:d6464be7fde566681f9566465bc9868dbe13e8e7405c2bcd2d51060b921f44d6"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
+          "fingerprint": "sha256:05d0cc23f31f1cffef7549b48c347795782bb16066b11eb74b4f30e9f54065dc"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+          "fingerprint": "sha256:422c8a631d173a42f1ab1dd2fb6c93a92d2b809fc8222ae1e6e636ada9786f06"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused",
+          "fingerprint": "sha256:c843a46e65d1599bdbb07c07948f6f921e084bb4112ae66db77ff13f9384b133"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "play() resumes a suspended AudioContext (autoplay policy) and tells the output to play",
+          "fingerprint": "sha256:704723765d7f01dbc84805a08ffddac773c5282b256108779da30f98b2aa12b1"
+        }
+      ]
     },
     "0c1d036a-8215-4f92-8aa0-095c7e544910": {
       "name": "::Mp3Plackback.Playback.Control.PlaybackSession",
@@ -294,10 +373,39 @@
       "citations": [
         {
           "ref": "src/decoder/header.js",
-          "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
+          "digest": "sha256:f55cb95abc6cec3abe2c1068489c77bd3d37f24f415d5ef2f2b17c5a376b1986"
+        },
+        {
+          "ref": "test/index.test.mjs:17-33",
+          "digest": "sha256:2d84af601f8d84569e75edf5db056bdf1b67bbccb8c8c5f0117c138338c01370"
+        },
+        {
+          "ref": "test/index.test.mjs:35-50",
+          "digest": "sha256:e70699e2b3d8517b3f470d59f10138c256becf8a6437416d7bbfe1ab132f641f"
+        },
+        {
+          "ref": "test/index.test.mjs:76-83",
+          "digest": "sha256:9fcc4301a1d6a5a60eab963f8e27c91f95bdd01d6d317ca5ef954fc684051a62"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/index.test.mjs",
+          "name": "the frame index is complete before any audio is decoded",
+          "fingerprint": "sha256:94b062984e9184dd95e1bf108d7212f0522171bea6338eaa9aab5c37e3da1359"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "index entries are contiguous valid frames with their main_data_begin (CBR and VBR)",
+          "fingerprint": "sha256:872e2c36aca17cdd3ce53f5b34966d736e3fd0ebfbb545eafd58e88c06eea67a"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "scanFile resynchronises over leading garbage and trailing garbage",
+          "fingerprint": "sha256:55a47c6d5ebb3f39bf2d7e8b5ec25efa26bb8ee0b1f0eba14cb7d48eabb09366"
+        }
+      ]
     },
     "e240d064-a5ce-48fb-bb4e-397631189a94": {
       "name": "::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback",
@@ -306,9 +414,38 @@
         {
           "ref": "web/overview-worker.js",
           "digest": "sha256:964241a91bb09ec95341eee0ab7145bfe874114fa89868c1f7218b9b8ae4e2df"
+        },
+        {
+          "ref": "test/engine.test.mjs:262-291",
+          "digest": "sha256:239c8a493eb92ea6ff3509afc351a5257db1c4993532e61090d245e42536ec2f"
+        },
+        {
+          "ref": "test/worker-overview.test.mjs:11-22",
+          "digest": "sha256:97de7e1ab78f0e641ce7804425a621c040c0a3ea42dea187db6960ddb8f65658"
+        },
+        {
+          "ref": "test/worker-overview.test.mjs:24-29",
+          "digest": "sha256:17805dcccc6b7440509eada6f4b2046f6d687329830bf91dbd72cf5d9f26b3f5"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "the loudness overview runs in its own worker and never blocks or alters playback",
+          "fingerprint": "sha256:8706d8785add566ddb822ea238010339b5ecf80387701d8e11e47e416d8eeb6b"
+        },
+        {
+          "file": "test/worker-overview.test.mjs",
+          "name": "progress messages grow to a complete 480-bucket loudness profile",
+          "fingerprint": "sha256:5d436149a0650d062d4cdcf5a5532fc7128cd402d285b19f73ef0109f7a654e5"
+        },
+        {
+          "file": "test/worker-overview.test.mjs",
+          "name": "an unusable file is reported as failed, not thrown",
+          "fingerprint": "sha256:ebf0700b1d5f76869757e8e511e50dff47f36866c497278519f673aba9cf462e"
+        }
+      ]
     },
     "70a32180-56df-42a1-8b48-e5752b3ed73c": {
       "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
@@ -321,6 +458,14 @@
         {
           "ref": "test/decoder.test.mjs:38-53",
           "digest": "sha256:1353dbdc07d9f2395fd5572050ac74426a720a6153252ab56095c057281af9f2"
+        },
+        {
+          "ref": "test/index.test.mjs:52-66",
+          "digest": "sha256:3a2125c12ee566fff0fd76602fe3c1156393812c279dc86ba3b953366cafd3d9"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:36-46",
+          "digest": "sha256:da9d0d5f51e37fc4104e3d63e7b12daa25163cfa1fa2b0ae09995ea82be696e5"
         }
       ],
       "status": "verified",
@@ -329,6 +474,16 @@
           "file": "test/decoder.test.mjs",
           "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
           "fingerprint": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank",
+          "fingerprint": "sha256:46de7369a899a7995505914984d3a44fda39e3145fdf59b1716380a19944b944"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
+          "fingerprint": "sha256:c21a06cc39035864a3aad8eba48f3f6fe10b42e3324f428ea3718ea2f9a72c8f"
         }
       ]
     },
@@ -338,11 +493,15 @@
       "citations": [
         {
           "ref": "src/decoder/header.js",
-          "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
+          "digest": "sha256:f55cb95abc6cec3abe2c1068489c77bd3d37f24f415d5ef2f2b17c5a376b1986"
         },
         {
           "ref": "test/decoder.test.mjs:66-76",
           "digest": "sha256:4e1267e64f317abc488e3dd9c7ffb2b10c6075210528028c8ad350d38f56f1f2"
+        },
+        {
+          "ref": "test/index.test.mjs:85-99",
+          "digest": "sha256:8977509f43c9da4edc10816fceef56ca5332075ac93f3a546f467f71d7b3011f"
         }
       ],
       "status": "verified",
@@ -351,6 +510,11 @@
           "file": "test/decoder.test.mjs",
           "name": "corrupt frames are concealed and playback continues to the end",
           "fingerprint": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap",
+          "fingerprint": "sha256:b5981191823d6ddcd657eeb6e90bbd3a18c65a4e837a876b53134494ddc2d01a"
         }
       ]
     },
@@ -402,7 +566,7 @@
         },
         {
           "ref": "src/decoder/header.js",
-          "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
+          "digest": "sha256:f55cb95abc6cec3abe2c1068489c77bd3d37f24f415d5ef2f2b17c5a376b1986"
         },
         {
           "ref": "web/decoder-worker.js",
@@ -484,9 +648,38 @@
         {
           "ref": "web/pcm-worklet.js",
           "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        },
+        {
+          "ref": "test/engine.test.mjs:95-117",
+          "digest": "sha256:4b3e9bb024bd7aadd0efbb4d6358377734bd671afa3ccc5ce22e8bd1dfed3d28"
+        },
+        {
+          "ref": "test/engine.test.mjs:119-142",
+          "digest": "sha256:827f6cace447fee67abeba5e288599a3bd26039790cf0a2730359fa309a53013"
+        },
+        {
+          "ref": "test/worklet.test.mjs:61-74",
+          "digest": "sha256:e83b0c5ce191ff2e1d7e95e764b2996aa34b241bfb5bf1283e7762b9528802b6"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "stale-epoch chunks and stale position reports are dropped",
+          "fingerprint": "sha256:1f404896caf3e1241efe34f84fcdf6297b552735d3e889dc38923cee67d9a532"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: tracks never mix after opening a second file or after a seek",
+          "fingerprint": "sha256:2df576a9d30aacb4eb45373c45edff21ceb5a8190b29e9b4f40baa85b461edc0"
+        },
+        {
+          "file": "test/worklet.test.mjs",
+          "name": "flush drops the queue and old chunks; chunks of a stale epoch are ignored",
+          "fingerprint": "sha256:44670100dcdba0af2393a43592deceb2dc82e19e537f1e6b1f1cfeb495c0a7a1"
+        }
+      ]
     },
     "d90e0b39-64e1-4b5b-a2f7-09ae30b3a18f": {
       "name": "::Mp3Plackback.Playback.Output.PauseKeepsQueue",
@@ -495,9 +688,29 @@
         {
           "ref": "web/pcm-worklet.js",
           "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        },
+        {
+          "ref": "test/engine.test.mjs:145-180",
+          "digest": "sha256:b5136ec439664390d92148b2aa48beb01bd57cb6d13173af41de766254047b4c"
+        },
+        {
+          "ref": "test/worklet.test.mjs:40-59",
+          "digest": "sha256:5e87e0b63cecc928cddd4e83c4f4d6345ff6bbc2149d0c63ea769b04f8831eb6"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held",
+          "fingerprint": "sha256:66186765269469e2042d8210379613ae56f77a298f4cf60db58293e69dc20295"
+        },
+        {
+          "file": "test/worklet.test.mjs",
+          "name": "pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues",
+          "fingerprint": "sha256:8697071b31a33801f98f3fd82181c213ccc1766da0c84ee04bd3a5323afc6558"
+        }
+      ]
     },
     "dea060d8-4aa5-473d-9ed6-f98d5ec070c2": {
       "name": "::Mp3Plackback.Playback.Output.PositionReported",
@@ -578,26 +791,209 @@
     "8fd36822-3ae0-48a8-9e9b-294a7655d655": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
       "kind": "Requirement",
-      "citations": [],
-      "status": "uncited"
+      "citations": [
+        {
+          "ref": "test/decoder.test.mjs:59-64",
+          "digest": "sha256:43d836bd272f4bd9243c5d3a97df161ea17848df8c95c58fd1a9309cc3613f38"
+        },
+        {
+          "ref": "test/decoder.test.mjs:66-76",
+          "digest": "sha256:4e1267e64f317abc488e3dd9c7ffb2b10c6075210528028c8ad350d38f56f1f2"
+        },
+        {
+          "ref": "test/decoder.test.mjs:78-82",
+          "digest": "sha256:25c066f18c36f15dc3b637098d9472fe922fdca0e320fda38bca1d4dc37e0125"
+        },
+        {
+          "ref": "test/decoder.test.mjs:84-87",
+          "digest": "sha256:9bc1f127ce798c873722ff01459d9ea70964ecc445442635c9f17c6e73454e74"
+        },
+        {
+          "ref": "test/engine.test.mjs:49-70",
+          "digest": "sha256:9c2ea9f05a5e0220e783a51b4c25ed72c057c8a5b894c0eb7b3fe85543a1e290"
+        },
+        {
+          "ref": "test/engine.test.mjs:72-92",
+          "digest": "sha256:5d12da46fdcead2c46224e725ccebb2effc2740370b34ec83b7199d9b9b9ba47"
+        },
+        {
+          "ref": "test/index.test.mjs:108-112",
+          "digest": "sha256:5636679f91aa8d1b87fc7fc82347187487702e6979a5ae4ef5069a50c63fb9b2"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:57-62",
+          "digest": "sha256:a29184f5d5e9c04988971fe6bf3ad7f04fc7600fbb3b581ce617ba9e618c1e2d"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "non-MP3 data is rejected with a clear error",
+          "fingerprint": "sha256:09206a8fe4d0bef4dc4639881cf65fd247b63881eed7a805126237f50765b75c"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "corrupt frames are concealed and playback continues to the end",
+          "fingerprint": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "truncated file plays what is there and says it is cut off",
+          "fingerprint": "sha256:cc09b799de3ebb639c75d209d18bf98b888d27890536e596e9eb39b1cf794ac7"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "Layer II is reported as unsupported",
+          "fingerprint": "sha256:c7065b2bd13a04abe89369d99826773db7940988f2e303786f75aa59a28faa18"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "a failed open leaves the current track playing and untouched",
+          "fingerprint": "sha256:d16c3f2d17bf863cc384cfb6ff558ad4f51e070fd6052c0e8d14677bcfeeab85"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported",
+          "fingerprint": "sha256:d751393ad337dc40cbd3659fcc7969b5391f08e664a3bcb6cda705dbb80f88e8"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "a file with no usable audio is refused with a typed error and a human message",
+          "fingerprint": "sha256:efe8aa4135686ce742b9f7ed0db675d5e1db9add78d501e793466d9f630b542a"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "opening unusable data answers with a typed error and the request id",
+          "fingerprint": "sha256:8a51e9e3f27dadd78c66310b93d1220b9c045ba3734d11a65f646a30fb7437ac"
+        }
+      ]
     },
     "d18a71be-2449-42b7-9945-e1ba8b9fd76c": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference",
       "kind": "Requirement",
-      "citations": [],
-      "status": "uncited"
+      "citations": [
+        {
+          "ref": "test/decoder.test.mjs:23-36",
+          "digest": "sha256:977f5d663895c25f9f6354b6f01f2b955ba78be9e1e8f58481338b2c6a1a4dbc"
+        },
+        {
+          "ref": "test/reference.test.mjs:13-24",
+          "digest": "sha256:7d772d6961f29cb9d5fa4dc513187b4448f78291cf014270fd27122e46546d52"
+        },
+        {
+          "ref": "test/reference.test.mjs:26-52",
+          "digest": "sha256:1e799e79c7b3874320ed4360649f66145f4035f1ea6f64d640a854b1b76d5cb4"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)",
+          "fingerprint": "sha256:6a289aad25cc72fc7751f27dddc7458aede3ae901245e7e8c6061ab2b6609566"
+        },
+        {
+          "file": "test/reference.test.mjs",
+          "name": "reference metrics exist for every fixture and record a passing comparison",
+          "fingerprint": "sha256:74ee9e23e46639c61f4def3a77ab0dc49a2a63f4515bba5963d135d0a056cadd"
+        },
+        {
+          "file": "test/reference.test.mjs",
+          "name": "decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)",
+          "fingerprint": "sha256:b4181f5d9b78204e134abc99d3d68a364898c4c18964d2e4e192f3c290ebef2e"
+        }
+      ]
     },
     "5d92b320-0a5f-4e61-b5cc-3687a88afb82": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
       "kind": "Requirement",
-      "citations": [],
-      "status": "uncited"
+      "citations": [
+        {
+          "ref": "test/engine.test.mjs:145-180",
+          "digest": "sha256:b5136ec439664390d92148b2aa48beb01bd57cb6d13173af41de766254047b4c"
+        },
+        {
+          "ref": "test/engine.test.mjs:211-228",
+          "digest": "sha256:a990487062671cb354380bde100a5d5d89410d338f1ac8c236ef41a69ee8ce61"
+        },
+        {
+          "ref": "test/worklet.test.mjs:40-59",
+          "digest": "sha256:5e87e0b63cecc928cddd4e83c4f4d6345ff6bbc2149d0c63ea769b04f8831eb6"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held",
+          "fingerprint": "sha256:66186765269469e2042d8210379613ae56f77a298f4cf60db58293e69dc20295"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+          "fingerprint": "sha256:422c8a631d173a42f1ab1dd2fb6c93a92d2b809fc8222ae1e6e636ada9786f06"
+        },
+        {
+          "file": "test/worklet.test.mjs",
+          "name": "pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues",
+          "fingerprint": "sha256:8697071b31a33801f98f3fd82181c213ccc1766da0c84ee04bd3a5323afc6558"
+        }
+      ]
     },
     "979c1f36-3a2d-45c3-a8e4-fd9ff9124486": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
       "kind": "Requirement",
-      "citations": [],
-      "status": "uncited"
+      "citations": [
+        {
+          "ref": "test/decoder.test.mjs:38-53",
+          "digest": "sha256:1353dbdc07d9f2395fd5572050ac74426a720a6153252ab56095c057281af9f2"
+        },
+        {
+          "ref": "test/engine.test.mjs:119-142",
+          "digest": "sha256:827f6cace447fee67abeba5e288599a3bd26039790cf0a2730359fa309a53013"
+        },
+        {
+          "ref": "test/engine.test.mjs:183-209",
+          "digest": "sha256:dbd3bb942fee8f7085de5f81fbf55bb7f18b582d64b2773fd0a346c82dd09c92"
+        },
+        {
+          "ref": "test/engine.test.mjs:211-228",
+          "digest": "sha256:a990487062671cb354380bde100a5d5d89410d338f1ac8c236ef41a69ee8ce61"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:36-46",
+          "digest": "sha256:da9d0d5f51e37fc4104e3d63e7b12daa25163cfa1fa2b0ae09995ea82be696e5"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+          "fingerprint": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: tracks never mix after opening a second file or after a seek",
+          "fingerprint": "sha256:2df576a9d30aacb4eb45373c45edff21ceb5a8190b29e9b4f40baa85b461edc0"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
+          "fingerprint": "sha256:05d0cc23f31f1cffef7549b48c347795782bb16066b11eb74b4f30e9f54065dc"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+          "fingerprint": "sha256:422c8a631d173a42f1ab1dd2fb6c93a92d2b809fc8222ae1e6e636ada9786f06"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
+          "fingerprint": "sha256:c21a06cc39035864a3aad8eba48f3f6fe10b42e3324f428ea3718ea2f9a72c8f"
+        }
+      ]
     },
     "0a96684d-92fd-4ceb-846e-97c289e30775": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself",
@@ -629,8 +1025,29 @@
     "a775b7bd-5a1f-4b59-933b-b61d3653d7ec": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
       "kind": "Requirement",
-      "citations": [],
-      "status": "uncited"
+      "citations": [
+        {
+          "ref": "test/engine.test.mjs:119-142",
+          "digest": "sha256:827f6cace447fee67abeba5e288599a3bd26039790cf0a2730359fa309a53013"
+        },
+        {
+          "ref": "test/engine.test.mjs:293-310",
+          "digest": "sha256:635e91c2d7ad416ed14524f2320067ca24e158216ff76e5c157bcb417a183221"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/engine.test.mjs",
+          "name": "integrated: tracks never mix after opening a second file or after a seek",
+          "fingerprint": "sha256:2df576a9d30aacb4eb45373c45edff21ceb5a8190b29e9b4f40baa85b461edc0"
+        },
+        {
+          "file": "test/engine.test.mjs",
+          "name": "opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)",
+          "fingerprint": "sha256:c560694072755a8a7827d5401c96e688b1fc89ed5b82ff14b9b8623307230d2e"
+        }
+      ]
     },
     "81bcf066-c145-45aa-b6ec-d5bc3c39a08d": {
       "name": "::Mp3Plackback.LocalBrowser",
@@ -666,12 +1083,20 @@
       "kind": "Test",
       "citations": [
         {
+          "ref": "test/decoder.test.mjs:18-21",
+          "digest": "sha256:eaaec6689fec7e0c68f1222ca1dfdebe09cfe12f5c9e3f3bfd6235fbc13e0f29"
+        },
+        {
           "ref": "test/decoder.test.mjs:23-36",
           "digest": "sha256:977f5d663895c25f9f6354b6f01f2b955ba78be9e1e8f58481338b2c6a1a4dbc"
         },
         {
           "ref": "test/decoder.test.mjs:38-53",
           "digest": "sha256:1353dbdc07d9f2395fd5572050ac74426a720a6153252ab56095c057281af9f2"
+        },
+        {
+          "ref": "test/decoder.test.mjs:55-57",
+          "digest": "sha256:a26ad2cff73adec87d8e79aada8e094330516971f86a696c7381263937a9ba5e"
         },
         {
           "ref": "test/decoder.test.mjs:59-64",
@@ -692,10 +1117,75 @@
         {
           "ref": "test/decoder.test.mjs:89-93",
           "digest": "sha256:9e347a35572ad38e815ed3160aab9c4751f836a5cec4d299e05700ab4e83cf40"
+        },
+        {
+          "ref": "test/index.test.mjs:17-33",
+          "digest": "sha256:2d84af601f8d84569e75edf5db056bdf1b67bbccb8c8c5f0117c138338c01370"
+        },
+        {
+          "ref": "test/index.test.mjs:35-50",
+          "digest": "sha256:e70699e2b3d8517b3f470d59f10138c256becf8a6437416d7bbfe1ab132f641f"
+        },
+        {
+          "ref": "test/index.test.mjs:52-66",
+          "digest": "sha256:3a2125c12ee566fff0fd76602fe3c1156393812c279dc86ba3b953366cafd3d9"
+        },
+        {
+          "ref": "test/index.test.mjs:68-74",
+          "digest": "sha256:f9bfb344ef58222ebf7a336c8af9e0f4de6f386a43f39a93f81a1fed01899aa6"
+        },
+        {
+          "ref": "test/index.test.mjs:76-83",
+          "digest": "sha256:9fcc4301a1d6a5a60eab963f8e27c91f95bdd01d6d317ca5ef954fc684051a62"
+        },
+        {
+          "ref": "test/index.test.mjs:85-99",
+          "digest": "sha256:8977509f43c9da4edc10816fceef56ca5332075ac93f3a546f467f71d7b3011f"
+        },
+        {
+          "ref": "test/index.test.mjs:101-106",
+          "digest": "sha256:78aa93b9763f7b02d50c1d8e4930db4aa7719e6b6370f227572f3f8d00c099e6"
+        },
+        {
+          "ref": "test/index.test.mjs:108-112",
+          "digest": "sha256:5636679f91aa8d1b87fc7fc82347187487702e6979a5ae4ef5069a50c63fb9b2"
+        },
+        {
+          "ref": "test/reference.test.mjs:13-24",
+          "digest": "sha256:7d772d6961f29cb9d5fa4dc513187b4448f78291cf014270fd27122e46546d52"
+        },
+        {
+          "ref": "test/reference.test.mjs:26-52",
+          "digest": "sha256:1e799e79c7b3874320ed4360649f66145f4035f1ea6f64d640a854b1b76d5cb4"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:13-21",
+          "digest": "sha256:4abf4122076a390f1c2e1a43763381d73c6edf7c48ffee2cd981c0e75ac3112f"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:23-34",
+          "digest": "sha256:e0fb2b30360b240b253b058ca3b394a32a06285e527e2ada1f6eefb3a1381349"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:36-46",
+          "digest": "sha256:da9d0d5f51e37fc4104e3d63e7b12daa25163cfa1fa2b0ae09995ea82be696e5"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:48-55",
+          "digest": "sha256:13f79fcb955739dbee37ad5b0c7c0e9047e4f007610912005d1fdcff5c36fcfb"
+        },
+        {
+          "ref": "test/worker-decoder.test.mjs:57-62",
+          "digest": "sha256:a29184f5d5e9c04988971fe6bf3ad7f04fc7600fbb3b581ce617ba9e618c1e2d"
         }
       ],
       "status": "verified",
       "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "fixtures are present and decodable",
+          "fingerprint": "sha256:42c8d30adc974a5cc9ba47d96030027b781a792b7ccae11cdaabd45b8c2038ad"
+        },
         {
           "file": "test/decoder.test.mjs",
           "name": "PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)",
@@ -705,6 +1195,11 @@
           "file": "test/decoder.test.mjs",
           "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
           "fingerprint": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "trimmed length equals the source length thanks to the LAME gapless tag",
+          "fingerprint": "sha256:edaf5615281a77d2d997d5438ca263c4b8441b29ab45824479e55583618b84dc"
         },
         {
           "file": "test/decoder.test.mjs",
@@ -730,6 +1225,81 @@
           "file": "test/decoder.test.mjs",
           "name": "ID3v2 and ID3v1 tags are skipped and the title is read",
           "fingerprint": "sha256:5e86bd012966045205dee1386c43161d858808c09cc48fff64e3108d8552e0d1"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "the frame index is complete before any audio is decoded",
+          "fingerprint": "sha256:94b062984e9184dd95e1bf108d7212f0522171bea6338eaa9aab5c37e3da1359"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "index entries are contiguous valid frames with their main_data_begin (CBR and VBR)",
+          "fingerprint": "sha256:872e2c36aca17cdd3ce53f5b34966d736e3fd0ebfbb545eafd58e88c06eea67a"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank",
+          "fingerprint": "sha256:46de7369a899a7995505914984d3a44fda39e3145fdf59b1716380a19944b944"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "scanFile skips an ID3v2 header and an ID3v1 trailer",
+          "fingerprint": "sha256:f333be5e1e276e20fe5457dd5a62d5d3ff3bef512ae6368237f4120d2d66f257"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "scanFile resynchronises over leading garbage and trailing garbage",
+          "fingerprint": "sha256:55a47c6d5ebb3f39bf2d7e8b5ec25efa26bb8ee0b1f0eba14cb7d48eabb09366"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap",
+          "fingerprint": "sha256:b5981191823d6ddcd657eeb6e90bbd3a18c65a4e837a876b53134494ddc2d01a"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "isolated sync-looking bytes are not accepted as frames",
+          "fingerprint": "sha256:26463a18f3ba589267bceaba20e5ecd087296571178b5bb87ced0f3e7c443cdf"
+        },
+        {
+          "file": "test/index.test.mjs",
+          "name": "a file with no usable audio is refused with a typed error and a human message",
+          "fingerprint": "sha256:efe8aa4135686ce742b9f7ed0db675d5e1db9add78d501e793466d9f630b542a"
+        },
+        {
+          "file": "test/reference.test.mjs",
+          "name": "reference metrics exist for every fixture and record a passing comparison",
+          "fingerprint": "sha256:74ee9e23e46639c61f4def3a77ab0dc49a2a63f4515bba5963d135d0a056cadd"
+        },
+        {
+          "file": "test/reference.test.mjs",
+          "name": "decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)",
+          "fingerprint": "sha256:b4181f5d9b78204e134abc99d3d68a364898c4c18964d2e4e192f3c290ebef2e"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "open reports the format and the exact trimmed length",
+          "fingerprint": "sha256:2667b993a4ed701514bd44efd3a6b6ce1f87121ee53e949558942aef55f30a87"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "read returns contiguous chunks that equal the continuous decode, tagged with the epoch",
+          "fingerprint": "sha256:c297f6fbdc987eb0b93a6027c3ac729213ee3e389984cdb887804daff775fc80"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
+          "fingerprint": "sha256:c21a06cc39035864a3aad8eba48f3f6fe10b42e3324f428ea3718ea2f9a72c8f"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "the last chunk is flagged done and ends exactly at the track length",
+          "fingerprint": "sha256:2b81701d3856c621ff5ac8853ff55a8c82da1afef657ee5ccdc588078662d1f9"
+        },
+        {
+          "file": "test/worker-decoder.test.mjs",
+          "name": "opening unusable data answers with a typed error and the request id",
+          "fingerprint": "sha256:8a51e9e3f27dadd78c66310b93d1220b9c045ba3734d11a65f646a30fb7437ac"
         }
       ]
     },

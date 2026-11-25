@@ -7,3 +7,5 @@ continuum/**/*.adl text eol=lf
 continuum/**/*.md text eol=lf
 continuum/**/*.txt text eol=lf
 # <<< continuum <<<
+*.f32le binary
+*.s16 binary

@@ -1,0 +1,60 @@
+{
+ "profile": "mp3-playback-reference-pcm/1",
+ "decoder": "ffmpeg mp3float (independent of src/; test-only)",
+ "tool": {
+  "version": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "binarySha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec"
+ },
+ "invocation": "ffmpeg -v error -c:a mp3float -f mp3 -i <fixture> -f f32le -",
+ "generatedBy": "tools/make-reference-pcm.mjs",
+ "files": [
+  {
+   "fixture": "fx_mono_24k_cbr32.mp3",
+   "fixtureSha256": "6fa6da83e063f6d83653be33f7ebe29978f81a75f9af56b339524872239bb4ef",
+   "reference": "reference/fx_mono_24k_cbr32.mp3.f32le",
+   "referenceSha256": "1d3313642f2730a06a068671ef2f77a3292f208aca19cac413d68f76064ecc96",
+   "bytes": 192000,
+   "format": "f32le interleaved"
+  },
+  {
+   "fixture": "fx_mono_44k_cbr32.mp3",
+   "fixtureSha256": "32d38f9ebe9015c088b969854e88cbe0365e4b5d5ebfee14a7989972296a9f78",
+   "reference": "reference/fx_mono_44k_cbr32.mp3.f32le",
+   "referenceSha256": "16a0a418b16a496e675b6602e4b0b244ddabc415677583d37128e118ceaf2186",
+   "bytes": 529200,
+   "format": "f32le interleaved"
+  },
+  {
+   "fixture": "fx_stereo_22k_cbr64.mp3",
+   "fixtureSha256": "e4ef55a1624e201e29fc1414ce595ce3f8f80fb20ebbd28bad53ed3efec1c488",
+   "reference": "reference/fx_stereo_22k_cbr64.mp3.f32le",
+   "referenceSha256": "d7e4eec52569a720b278e6536c08237180da762902226b19a187a88a33cf23d2",
+   "bytes": 529200,
+   "format": "f32le interleaved"
+  },
+  {
+   "fixture": "fx_stereo_44k_cbr128_id3.mp3",
+   "fixtureSha256": "47f30a7e5d5cbb1e3aafcbec1668b229985fd4cbee1a0cff32d10fcd5f4bbf50",
+   "reference": "reference/fx_stereo_44k_cbr128_id3.mp3.f32le",
+   "referenceSha256": "64051c92ca58d782fe5d1d8cd74a64ded094fa0ee9afb9819cdb41ee3b634f58",
+   "bytes": 1058400,
+   "format": "f32le interleaved"
+  },
+  {
+   "fixture": "fx_stereo_44k_cbr128_joint.mp3",
+   "fixtureSha256": "48acd74e90e895aea0459f6475b568bdc4624f17c4af4a890d603acddf6916bd",
+   "reference": "reference/fx_stereo_44k_cbr128_joint.mp3.f32le",
+   "referenceSha256": "030ccac43d2be568fc03624888e230cb030ed73ce8345609b4990b9e5eda7745",
+   "bytes": 1058400,
+   "format": "f32le interleaved"
+  },
+  {
+   "fixture": "fx_stereo_44k_vbr_v2.mp3",
+   "fixtureSha256": "c6ab628bd7686fd8e1f83b6750a49b3d770b3357e4553c6564756619ee51a89b",
+   "reference": "reference/fx_stereo_44k_vbr_v2.mp3.f32le",
+   "referenceSha256": "f2bba19a64bd46563952bf35897ee11e24f9d8a603ff6e8c36d7e27899c4812a",
+   "bytes": 1058400,
+   "format": "f32le interleaved"
+  }
+ ]
+}

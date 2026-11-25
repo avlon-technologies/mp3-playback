@@ -146,6 +146,12 @@ export function scanFile(b) {
       if (v) { vbr = v; pos += h.frameSize; continue; }
     }
     const p = pos + 4 + (h.hasCrc ? 2 : 0);
+    // Bytes skipped between two valid frames were (damaged) audio: keep the timeline by inserting silent placeholder frames.
+    if (offsets.length > 0) {
+      const gap = pos - (offsets[offsets.length - 1] + sizes[sizes.length - 1]);
+      const ghosts = gap >= 8 ? Math.min(100, Math.round(gap / h.frameSize)) : 0;
+      for (let g = 0; g < ghosts; g++) { offsets.push(pos); sizes.push(0); mdbs.push(0); }
+    }
     offsets.push(pos); sizes.push(h.frameSize);
     mdbs.push(h.lsf ? b[p] : ((b[p] << 1) | (b[p + 1] >> 7)));
     pos += h.frameSize;

@@ -113,6 +113,17 @@ export class Mp3Decoder {
     return out;
   }
 
+  /** Output for a gap of unreadable bytes: silence, and forget bit-reservoir/filterbank history (they are meaningless now). */
+  concealGap(h) {
+    this.reservoir = new Uint8Array(0);
+    for (const o of this.overlap) o.fill(0);
+    for (const v of this.v) v.fill(0);
+    this.lastError = 'damaged or missing frame';
+    const out = [];
+    for (let c = 0; c < h.channels; c++) out.push(new Float32Array(h.samplesPerFrame));
+    return out;
+  }
+
   parseSideInfo(f, off, h) {
     const br = new BitReader(f);
     br.pos = off * 8;

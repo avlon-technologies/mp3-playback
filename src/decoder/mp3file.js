@@ -24,6 +24,7 @@ export class Mp3File {
     const modes = new Set();
     let ms = false, intensity = false;
     for (let i = 0; i < this.frameCount; i++) {
+      if (s.sizes[i] === 0) { this.concealedFrames = (this.concealedFrames || 0) + 1; continue; }
       const hh = parseLayer3Header(bytes, s.offsets[i]);
       if (!hh) continue;
       min = Math.min(min, hh.bitrate); max = Math.max(max, hh.bitrate);
@@ -56,7 +57,7 @@ export class Mp3File {
     let f = frame, have = 0;
     while (f > 0 && (frame - f < 3 || have < 1022)) {
       f--;
-      have += sizes[f] - overhead;
+      have += Math.max(0, sizes[f] - overhead);
     }
     void mdbs;
     return f;
@@ -86,7 +87,8 @@ export class Mp3Reader {
   }
 
   _decode(i) {
-    const { offsets } = this.file.index;
+    const { offsets, sizes } = this.file.index;
+    if (sizes[i] === 0) return this.decoder.concealGap(this.file.header); // placeholder for damaged/missing bytes
     const h = parseLayer3Header(this.file.bytes, offsets[i]) || this.file.header; // per-frame header (padding, mode extension, bitrate)
     return this.decoder.decodeFrame(this._frame(i), h);
   }

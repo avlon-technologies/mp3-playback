@@ -63,7 +63,7 @@ function render(s) {
   }
   els.play.dataset.state = s.state === 'playing' ? 'playing' : 'paused';
   els.play.setAttribute('aria-label', s.state === 'playing' ? 'Pause' : s.state === 'ended' ? 'Play again' : 'Play');
-  const damaged = s.concealed ? ` (${s.concealed} damaged frame${s.concealed > 1 ? 's' : ''} skipped)` : '';
+  const damaged = (s.concealed ? ` (${s.concealed} damaged frame${s.concealed > 1 ? 's' : ''} skipped)` : '') + (s.info.truncated ? ' This file is cut off: it ends earlier than its header says.' : '');
   const text = {
     loading: 'Loading…', ready: 'Ready', playing: 'Playing', paused: `Paused at ${fmtTime(s.position)}`, ended: 'Finished. Press play to hear it again.',
   }[s.state] || '';

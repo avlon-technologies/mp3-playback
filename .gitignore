@@ -14,3 +14,4 @@ testdata/generated/*.mp3
 testdata/iso/*.bit
 testdata/iso/*.pcm
 testdata/real/*.mp3
+testdata/bad/

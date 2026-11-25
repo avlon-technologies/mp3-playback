@@ -43,6 +43,9 @@ export class Mp3File {
       this.skipStart = lame.delay + 529;
       this.skipEnd = Math.max(0, lame.padding - 529);
     }
+    // A Xing/Info/VBRI header states the frame count: fewer real frames means the file is cut off.
+    const expected = s.vbrHeader && s.vbrHeader.frames;
+    this.truncated = !!(expected && this.frameCount < expected * 0.98);
     this.rawSamples = this.frameCount * this.samplesPerFrame;
     this.totalSamples = Math.max(0, this.rawSamples - this.skipStart - this.skipEnd);
     this.duration = this.totalSamples / this.sampleRate;

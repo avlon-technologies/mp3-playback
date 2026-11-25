@@ -13,7 +13,7 @@ export class Mp3File {
     const h = s.header;
     this.header = h;
     this.sampleRate = h.sampleRate;
-    this.channels = h.channels;
+    this.channels = h.channels; // raised to 2 below if any frame is stereo (mono frames are then played as dual mono)
     this.samplesPerFrame = h.samplesPerFrame;
     this.frameCount = s.offsets.length;
     this.id3 = s.id3;
@@ -27,7 +27,7 @@ export class Mp3File {
       const hh = parseLayer3Header(bytes, s.offsets[i]);
       if (!hh) continue;
       min = Math.min(min, hh.bitrate); max = Math.max(max, hh.bitrate);
-      modes.add(hh.mode);
+      modes.add(hh.mode); if (hh.channels > this.channels) this.channels = hh.channels;
       if (hh.mode === 1) { if (hh.modeExt & 2) ms = true; if (hh.modeExt & 1) intensity = true; }
     }
     this.vbr = min !== max || !!(s.vbrHeader && s.vbrHeader.vbr);
@@ -116,7 +116,7 @@ export class Mp3Reader {
     for (let i = 0; i < n; i++) {
       const pcm = this._decode(this.next + i);
       if (this.decoder.lastError) this.errors++;
-      for (let c = 0; c < f.channels; c++) chans[c].set(pcm[c], i * spf);
+      for (let c = 0; c < f.channels; c++) chans[c].set(pcm[Math.min(c, pcm.length - 1)], i * spf);
     }
     const firstRaw = this.next * spf;
     this.next += n;

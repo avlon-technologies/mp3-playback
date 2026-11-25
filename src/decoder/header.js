@@ -127,7 +127,7 @@ export function scanFile(b) {
   const offsets = [], sizes = [], mdbs = [];
   let first = null, vbr = null, skippedBytes = 0, sawOtherLayer = false;
   let pos = id3v2Length(b);
-  const same = (h, g) => g && g.versionBits === h.versionBits && g.sampleRate === h.sampleRate && g.channels === h.channels;
+  const same = (h, g) => g && g.versionBits === h.versionBits && g.sampleRate === h.sampleRate; // channel mode may change mid-stream
   const isTail = (p) => end - p < 4 || (b[p] === 0x54 && b[p + 1] === 0x41 && b[p + 2] === 0x47) || tag4(b, p) === 'APET' || tag4(b, p).startsWith('ID3');
   while (pos + 4 <= end) {
     if (b[pos] !== 0xff) { pos++; skippedBytes++; continue; }

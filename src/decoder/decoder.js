@@ -42,7 +42,7 @@ function bandsFor(rate, short, mixed) {
     if (mixed) {
       const bound = S[3] * 3;
       let n = 0; while (L[n] < bound) n++;
-      for (let sfb = 0; sfb < n; sfb++) b.push({ start: L[sfb], width: L[sfb + 1] - L[sfb], group: 0, sf: sfb, isShort: false });
+      for (let sfb = 0; sfb < n; sfb++) b.push({ start: L[sfb], width: L[sfb + 1] - L[sfb], group: 0, sf: Math.min(sfb, 20), isShort: false });
       firstShort = 3;
     }
     for (let sfb = firstShort; sfb < 13; sfb++) {
@@ -137,7 +137,7 @@ export class Mp3Decoder {
           for (let i = 0; i < 3; i++) g.subblockGain[i] = br.bits(3);
           if (g.blockType === 0) throw new Mp3Error('invalid block type with window switching');
           g.short = g.blockType === 2;
-          if (!g.short) g.mixed = false;
+          g.rawMixed = g.mixed; if (!g.short) g.mixed = false;
         } else {
           for (let i = 0; i < 3; i++) g.tableSelect[i] = br.bits(5);
           g.region0 = br.bits(4); g.region1 = br.bits(3);
@@ -168,8 +168,14 @@ export class Mp3Decoder {
         if (end > totalBits) throw new Mp3Error('granule data extends past available main data');
         br.pos = partStart;
         const isIntensityCh = intensity && ch === 1;
-        this.readScalefactors(br, gi, gr, ch, side, h, isIntensityCh);
-        this.readHuffman(br, gi, this.isq[ch], end, rate);
+        if (gi.part23 === 0) {
+          // Empty granule: no scalefactors and no Huffman data are present (all lines are zero).
+          this.isq[ch].fill(0); this.sfL[ch].fill(0); this.sfS[ch].fill(0);
+          if (gr === 0) this.sfPrev[ch].fill(0);
+        } else {
+          this.readScalefactors(br, gi, gr, ch, side, h, isIntensityCh);
+          this.readHuffman(br, gi, this.isq[ch], end, rate);
+        }
         this.requantize(gi, ch, h);
         partStart = end;
       }
@@ -223,7 +229,6 @@ export class Mp3Decoder {
     const nsfb = LSF_NSFB[tab][cls];
     const vals = [];
     for (let p = 0; p < 4; p++) for (let i = 0; i < nsfb[p]; i++) vals.push(slen[p] ? br.bits(slen[p]) : 0);
-    if (isIntensityCh) { gi.isSlen = slen; gi.isNsfb = nsfb; }
     if (!gi.short) for (let i = 0; i < 21 && i < vals.length; i++) sfL[i] = vals[i];
     else if (!gi.mixed) for (let i = 0; i < vals.length && i < 36; i++) sfS[i] = vals[i];
     else {
@@ -344,6 +349,9 @@ export class Mp3Decoder {
           const r = IS_RATIO[pos];
           ratioL[bi] = r / (1 + r); ratioR[bi] = 1 / (1 + r);
         } else {
+          // Positions >= 16 are treated as "not intensity coded". This follows ffmpeg (the reference decoder); the ISO-style
+          // vectors l3-test45/46 disagree with it for such bands (documented in docs/VERIFICATION.md).
+          if (pos >= 16) continue;
           isBand[bi] = 1;
           const i0 = isScale ? Math.SQRT1_2 : Math.pow(2, -0.25);
           if (pos === 0) { ratioL[bi] = 1; ratioR[bi] = 1; }
@@ -396,7 +404,7 @@ export class Mp3Decoder {
       if (!nonzero) {
         for (let i = 0; i < 18; i++) { sbOut[o + i] = overlap[o + i]; overlap[o + i] = 0; }
       } else {
-        const bt = gi.windowSwitching && !(gi.mixed && sb < 2) ? gi.blockType : 0;
+        const bt = gi.windowSwitching && !(gi.rawMixed && sb < 2) ? gi.blockType : 0; // mixed flag also selects the normal window for subbands 0-1 on start/stop blocks
         if (bt === 2) {
           y.fill(0);
           for (let w = 0; w < 3; w++) {

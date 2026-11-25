@@ -1,0 +1,55 @@
+# mp3-playback
+
+Open a local MP3, hear it, pause it, resume where you left off, and seek to another point. The MP3 decoder and the playback engine are written from scratch
+in JavaScript (`src/decoder`); the browser is used only for file access, UI and PCM output (AudioWorklet). No `decodeAudioData`, no `<audio>` element, no media framework, no third-party decoder.
+
+![player](design/screens/desktop-dark-2-playing.png)
+
+## Run it
+
+Requires a recent Node (developed and tested on Node 24) and a Chromium-based browser (tested on Chrome, Windows 11).
+
+```
+node server.mjs            # then open http://localhost:8731/
+```
+
+Choose a file, or drop one on the page. Space plays/pauses, the arrow keys move 5 s, Home goes to the start, the waveform is the seek bar.
+
+## What it supports
+
+MPEG-1/2/2.5 Layer III, mono / stereo / joint stereo (mid-side; intensity implemented, see limits) / dual channel, CBR and VBR (Xing/Info/VBRI), 8-48 kHz, ID3v2/ID3v1 tags skipped (title and artist shown),
+LAME gapless trimming. Layer I/II and non-MP3 files are refused with a clear message; corrupt frames are concealed and playback continues.
+
+## Verification (read `docs/VERIFICATION.md`)
+
+- Decoder vs ffmpeg's decoder on 38 files (generated with LAME, real recordings, ISO-style conformance streams): worst max error 8.6e-6, worst SNR 113 dB; all meet the ISO 11172-4 full-accuracy bounds. Table per file in the report.
+- 33 journey checks through the real UI (pause/resume/seek/end/second file/recovery) in Chrome, measured on the audio tap; WASAPI loopback of the real sound device correlates 0.97-0.98 with the reference.
+- Not verified: that a person heard it. The Claude-in-Chrome extension was unavailable, so Playwright stood in for it (labelled in the report).
+
+```
+python tools/make-testdata.py      # generated MP3s (needs ffmpeg with libmp3lame, see tools/make-testdata.py)
+node tools/fetch-testdata.mjs      # real recordings + ISO-style vectors (test data only)
+node tools/make-badfiles.mjs       # recovery fixtures
+npm test                           # decoder unit tests
+node tools/compare.mjs testdata/generated/*.mp3   # PCM comparison against ffmpeg (test-only reference)
+node server.mjs --test-hooks &  node tools/e2e/journey.mjs   # UI journey (Playwright + Chrome)
+node tools/report.mjs              # regenerate docs/VERIFICATION.md from docs/evidence/
+```
+
+ffmpeg is used only as a test reference/encoder (put the binary at `.tools/ffmpeg.exe` or pass `--ffmpeg`); it is never on the playback path.
+
+## Layout
+
+| path | what |
+|---|---|
+| `src/decoder/` | the from-scratch decoder: `header.js` (frames, tags, resync), `decoder.js` (Layer III), `tables*.js`, `mp3file.js` (index, seek, gapless, concealment) |
+| `web/` | UI (`index.html`, `app.css`, `app.js`), `player.js` (engine control), `decoder-worker.js`, `overview-worker.js`, `pcm-worklet.js` (PCM output + output tap) |
+| `server.mjs` | static server, optional `--test-hooks` for the verification harness |
+| `tools/` | comparison harness, test-data scripts, E2E journey, loopback recording, report generator |
+| `docs/VERIFICATION.md`, `docs/evidence/` | verification report and raw measurements |
+| `design/` | design notes and screens |
+| `continuum/` | architecture model maintained by the Continuum Architect |
+
+## Known limits
+
+See "Known gaps" in `docs/VERIFICATION.md`. Headlines: MPEG-2 intensity stereo disagrees with one reference (ffmpeg agrees with us); MPEG-1 intensity stereo is implemented but no test file exercises it; no volume control of its own; Chromium-based browsers only (AudioWorklet).

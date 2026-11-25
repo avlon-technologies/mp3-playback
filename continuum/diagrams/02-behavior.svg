@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Playback without stale audio or lost position</title>
+<desc>The Player mediates decoder PCM and worklet output. Independent transport scenarios distinguish retained pause queues from flushed seek queues, preserve seek mode, and replace tracks only on successful open.</desc>
+<defs>
+<marker id="blue" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6"><path d="M 0 1 L 11 6 L 0 11" fill="#2878D9"/></marker>
+<marker id="purple" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6"><path d="M 0 1 L 11 6 L 0 11" fill="#7960D9"/></marker>
+<marker id="teal" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6"><path d="M 0 1 L 11 6 L 0 11" fill="#299CA6"/></marker>
+</defs>
+<rect x="0" y="0" width="1536" height="1024" fill="#FFFFFF"/>
+<text x="768" y="58" text-anchor="middle" font-size="43" font-weight="750" fill="#091638">Playback without stale audio or lost position</text>
+<text x="768" y="99" text-anchor="middle" font-size="24" fill="#52617F">Pause keeps the queue. Seek rebuilds it. A new file replaces the track only on success.</text>
+
+<g class="domain" data-label="Who exchanges the audio" data-grade="declared">
+<rect x="24" y="128" width="1488" height="266" rx="12" fill="#FBFDFF" stroke="#DCE7F2"/>
+<text x="40" y="161" font-size="27" font-weight="700" fill="#101D40">Who exchanges the audio</text>
+<text x="40" y="188" font-size="19" fill="#52617F">The Player coordinates; the Worker decodes; the worklet consumes.</text>
+<g class="service" data-label="Player" data-grade="declared">
+<rect x="48" y="258" width="310" height="90" rx="10" fill="#D8E9FF" stroke="#65A0FA" stroke-width="1.5"/>
+<text x="203" y="289" text-anchor="middle" font-size="25" font-weight="700" fill="#10285F">Player</text>
+<text x="203" y="315" text-anchor="middle" font-size="17" fill="#243D66"><tspan x="203">Pulls PCM, queues it and</tspan><tspan x="203" dy="21">mirrors heard position.</tspan></text>
+</g>
+<g class="service" data-label="Decoder Worker" data-grade="declared">
+<rect x="616" y="258" width="300" height="90" rx="10" fill="#E7E0FF" stroke="#9980F6" stroke-width="1.5"/>
+<text x="766" y="291" text-anchor="middle" font-size="25" font-weight="700" fill="#18255B">Decoder Worker</text>
+<text x="766" y="322" text-anchor="middle" font-size="17" fill="#35436A">Decodes only when asked.</text>
+</g>
+<g class="service" data-label="PCM output worklet" data-grade="declared">
+<rect x="1188" y="258" width="300" height="90" rx="10" fill="#DCF3FB" stroke="#54BFE0" stroke-width="1.5"/>
+<text x="1338" y="289" text-anchor="middle" font-size="24" font-weight="700" fill="#10285F">PCM output worklet</text>
+<text x="1338" y="315" text-anchor="middle" font-size="17" fill="#243D66"><tspan x="1338">Consumes queued PCM;</tspan><tspan x="1338" dy="21">never decodes.</tspan></text>
+</g>
+</g>
+
+<g class="edge" data-from="Player" data-to="Decoder Worker">
+<path d="M 358 282 L 616 282" fill="none" stroke="#2878D9" stroke-width="2.6" marker-end="url(#blue)"/>
+<text x="487" y="271" text-anchor="middle" font-size="16" fill="#173D78" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
+</g>
+<g class="edge" data-from="Decoder Worker" data-to="Player" data-kind="derived">
+<path d="M 616 327 L 358 327" fill="none" stroke="#7960D9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#purple)"/>
+<text x="487" y="317" text-anchor="middle" font-size="16" fill="#6650AC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">PCM</text>
+</g>
+<g class="edge" data-from="Player" data-to="PCM output worklet">
+<path d="M 203 258 L 203 231 Q 203 221 213 221 L 1328 221 Q 1338 221 1338 231 L 1338 258" fill="none" stroke="#2878D9" stroke-width="2.6" marker-end="url(#blue)"/>
+<text x="1036" y="214" text-anchor="middle" font-size="16" fill="#173D78" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
+</g>
+<g class="edge" data-from="PCM output worklet" data-to="Player">
+<path d="M 1338 348 L 1338 369 Q 1338 379 1328 379 L 213 379 Q 203 379 203 369 L 203 348" fill="none" stroke="#299CA6" stroke-width="2.3" marker-end="url(#teal)"/>
+<text x="1040" y="373" text-anchor="middle" font-size="16" fill="#177881" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">PositionReported</text>
+</g>
+
+<g class="domain" data-label="Read left to right through the user actions" data-grade="declared">
+<rect x="24" y="412" width="1488" height="470" rx="12" fill="#FCFDFF" stroke="#DCE7F2"/>
+<text x="40" y="446" font-size="27" font-weight="700" fill="#101D40">Read left to right through the user actions</text>
+<text x="40" y="472" font-size="19" fill="#52617F">Each action has its own outcome; this is not a required sequence.</text>
+
+<g class="service" data-label="Open a first or another file" data-grade="declared">
+<rect x="40" y="492" width="290" height="372" rx="8" fill="#FFFFFF" stroke="#B7D6F6" stroke-width="1.4"/>
+<path d="M 48 493 L 322 493 Q 329 493 329 501 L 329 548 L 41 548 L 41 501 Q 41 493 48 493" fill="#E1EDFD"/>
+<text x="54" y="516" font-size="19" font-weight="700" fill="#10336E"><tspan x="54">Open a first or another</tspan><tspan x="54" dy="23">file</tspan></text>
+<text x="54" y="575" font-size="16" fill="#405274"><tspan x="54">Try the candidate in a fresh</tspan><tspan x="54" dy="21">decoder Worker.</tspan></text>
+<rect x="52" y="615" width="266" height="123" rx="8" fill="#E6F7ED" stroke="#A5DEC0"/>
+<text x="66" y="640" font-size="16" fill="#086A50"><tspan x="66" font-weight="700">Success only: stop and replace</tspan><tspan x="66" dy="22">the current track; flush the</tspan><tspan x="66" dy="22">queue; start playing</tspan><tspan x="66" dy="22">immediately.</tspan></text>
+<rect x="52" y="752" width="266" height="97" rx="8" fill="#FFF0F1" stroke="#F2ABB2"/>
+<text x="66" y="778" font-size="16" fill="#A52235"><tspan x="66" font-weight="700">Bad file: report an error;</tspan><tspan x="66" dy="22">leave the current track</tspan><tspan x="66" dy="22">undisturbed.</tspan></text>
+</g>
+
+<g class="service" data-label="Play: pull-driven read-ahead" data-grade="declared">
+<rect x="342" y="492" width="270" height="372" rx="8" fill="#FFFFFF" stroke="#B7D6F6" stroke-width="1.4"/>
+<path d="M 350 493 L 604 493 Q 611 493 611 501 L 611 548 L 343 548 L 343 501 Q 343 493 350 493" fill="#E1EDFD"/>
+<text x="356" y="516" font-size="19" font-weight="700" fill="#10336E"><tspan x="356">Play: pull-driven</tspan><tspan x="356" dy="23">read-ahead</tspan></text>
+<text x="356" y="575" font-size="17" fill="#405274"><tspan x="356">Player requests PCM only</tspan><tspan x="356" dy="23">below about 1.5 s queued</tspan><tspan x="356" dy="23">ahead of heard position.</tspan></text>
+<text x="356" y="678" font-size="17" fill="#405274"><tspan x="356">At most one decode</tspan><tspan x="356" dy="23">request in flight.</tspan></text>
+</g>
+
+<g class="service" data-label="Pause → resume" data-grade="declared">
+<rect x="624" y="492" width="250" height="372" rx="8" fill="#FFFFFF" stroke="#B7D6F6" stroke-width="1.4"/>
+<path d="M 632 493 L 866 493 Q 873 493 873 501 L 873 548 L 625 548 L 625 501 Q 625 493 632 493" fill="#E1EDFD"/>
+<text x="638" y="527" font-size="21" font-weight="700" fill="#10336E">Pause → resume</text>
+<text x="638" y="575" font-size="17" fill="#405274"><tspan x="638">Worklet fades to silence</tspan><tspan x="638" dy="23">over about 5 ms, then</tspan><tspan x="638" dy="23">stops consuming.</tspan></text>
+<rect x="636" y="665" width="226" height="147" rx="8" fill="#E0F6F1" stroke="#8CDACE"/>
+<text x="650" y="694" font-size="18" font-weight="700" fill="#00727A"><tspan x="650">KEEP QUEUE —</tspan><tspan x="650" dy="25">resume at its head;</tspan><tspan x="650" dy="25">no skipping or</tspan><tspan x="650" dy="25">repeating.</tspan></text>
+</g>
+
+<g class="service" data-label="Seek to a target" data-grade="declared">
+<rect x="886" y="492" width="330" height="372" rx="8" fill="#FFFFFF" stroke="#B7D6F6" stroke-width="1.4"/>
+<path d="M 894 493 L 1208 493 Q 1215 493 1215 501 L 1215 548 L 887 548 L 887 501 Q 887 493 894 493" fill="#E1EDFD"/>
+<text x="902" y="527" font-size="21" font-weight="700" fill="#10336E">Seek to a target</text>
+<text x="902" y="573" font-size="16" font-weight="700" fill="#98540A"><tspan x="902">FLUSH QUEUE — fence old audio</tspan><tspan x="902" dy="21">and rebuild decoder history.</tspan></text>
+<text x="902" y="621" font-size="15" fill="#405274"><tspan x="902">Worker rewinds at least 3 frames AND</tspan><tspan x="902" dy="20">at least 1022 bytes of main data before</tspan><tspan x="902" dy="20">the target frame.</tspan></text>
+<text x="902" y="691" font-size="15" fill="#405274"><tspan x="902">Reset bit reservoir, overlap and synthesis</tspan><tspan x="902" dy="20">history; decode and discard warm-up;</tspan><tspan x="902" dy="20">drop leading samples so the first</tspan><tspan x="902" dy="20">delivered sample is the requested one.</tspan></text>
+<rect x="898" y="771" width="306" height="80" rx="7" fill="#E4F7ED" stroke="#A4DEC0"/>
+<text x="912" y="794" font-size="15.5" fill="#086650"><tspan x="912" font-weight="700">KEEP MODE — playing continues at</tspan><tspan x="912" dy="21">the target; paused stays paused and</tspan><tspan x="912" dy="21">silent.</tspan></text>
+</g>
+
+<g class="service" data-label="Reach the end" data-grade="declared">
+<rect x="1228" y="492" width="268" height="372" rx="8" fill="#FFFFFF" stroke="#B7D6F6" stroke-width="1.4"/>
+<path d="M 1236 493 L 1488 493 Q 1495 493 1495 501 L 1495 548 L 1229 548 L 1229 501 Q 1229 493 1236 493" fill="#E1EDFD"/>
+<text x="1242" y="527" font-size="21" font-weight="700" fill="#10336E">Reach the end</text>
+<text x="1242" y="575" font-size="17" fill="#405274"><tspan x="1242">Stop cleanly in ended</tspan><tspan x="1242" dy="23">state; flush the queue.</tspan></text>
+<text x="1242" y="668" font-size="17" fill="#254978"><tspan x="1242">Play at end: restart from</tspan><tspan x="1242" dy="23">the beginning.</tspan></text>
+<text x="1242" y="755" font-size="17" fill="#254978"><tspan x="1242">Seek after end: stay paused</tspan><tspan x="1242" dy="23">at the new position.</tspan></text>
+</g>
+</g>
+
+<g class="service" data-label="Epoch fence: open, seek and flush" data-grade="declared">
+<rect x="24" y="902" width="954" height="100" rx="9" fill="#FFF6E2" stroke="#EAB047" stroke-width="1.5"/>
+<text x="44" y="929" font-size="21" font-weight="700" fill="#97500A">Epoch fence: open, seek and flush</text>
+<text x="44" y="954" font-size="17" fill="#574730">Each starts a new epoch.</text>
+<text x="44" y="977" font-size="16" fill="#574730"><tspan x="44">Receivers discard older-epoch chunks and position reports: no old audio queued,</tspan><tspan x="44" dy="19">no stale position displayed.</tspan></text>
+</g>
+<g class="legend" data-label="Arrows">
+<text x="1012" y="924" font-size="17" font-weight="700" fill="#15284D">Arrows</text>
+<path d="M 1012 947 L 1058 947" fill="none" stroke="#2878D9" stroke-width="2.5" marker-end="url(#blue)"/>
+<text x="1074" y="952" font-size="15" fill="#354766">Solid: stated in the model</text>
+<path d="M 1012 975 L 1058 975" fill="none" stroke="#7960D9" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#purple)"/>
+<text x="1074" y="980" font-size="15" fill="#354766"><tspan x="1074">Dashed: follows from the model, not stated in it</tspan></text>
+</g>
+</svg>

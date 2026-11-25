@@ -13,7 +13,7 @@ export class Player extends EventTarget {
     this.total = 0;
     this.epoch = 0;
     this.ctx = null; this.node = null; this.tap = null; this.analyser = null;
-    this.worker = null;
+    this.worker = null; this.overviewWorker = null; this.overview = null;
     this.reading = false; this.atEof = false; this.bufferedEnd = 0;
     this.concealed = 0; this.underruns = 0; this.lastReport = null;
     this._ids = 0; this._pending = new Map(); this._trackSeq = 0;
@@ -28,7 +28,7 @@ export class Player extends EventTarget {
   snapshot() {
     return {
       state: this.state, position: this.position, duration: this.duration, info: this.info, fileName: this.fileName,
-      error: this.error, concealed: this.concealed, underruns: this.underruns,
+      error: this.error, concealed: this.concealed, underruns: this.underruns, overview: this.overview,
     };
   }
   _emit() { this.dispatchEvent(new CustomEvent('change', { detail: this.snapshot() })); }
@@ -109,6 +109,7 @@ export class Player extends EventTarget {
     try {
       const buffer = await file.arrayBuffer();
       if (seq !== this._trackSeq) return;
+      const overviewCopy = buffer.slice(0); // for the background loudness overview
       worker = new Worker('/decoder-worker.js', { type: 'module' });
       worker.onmessage = (e) => {
         const m = e.data;
@@ -124,6 +125,11 @@ export class Player extends EventTarget {
       await this._ensureAudio(info.sampleRate);
       // Success: only now do we stop the previous track.
       if (this.worker) this.worker.terminate();
+      if (this.overviewWorker) this.overviewWorker.terminate();
+      this.overview = null;
+      this.overviewWorker = new Worker('/overview-worker.js', { type: 'module' });
+      this.overviewWorker.onmessage = (ev) => { const o = ev.data; if (o.type === 'progress' || o.type === 'done') { this.overview = { rms: o.rms, fraction: o.fraction }; this._emit(); } };
+      this.overviewWorker.postMessage({ type: 'overview', buffer: overviewCopy }, [overviewCopy]);
       this.node.port.postMessage({ type: 'pause' });
       this.worker = worker;
       this.epoch++;

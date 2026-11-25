@@ -7,7 +7,7 @@ window.mp3playback = { player }; // handle for the verification harness
 const els = {
   empty: $('empty'), player: $('player'), error: $('error'), fileInput: $('file-input'), title: $('title'), artist: $('artist'),
   format: $('format'), seek: $('seek'), cur: $('time-current'), tot: $('time-total'), play: $('play'), status: $('status'),
-  viz: $('viz'),
+  viz: $('viz'), frames: $('frame-readout'),
 };
 
 const fmtTime = (s) => {
@@ -16,10 +16,14 @@ const fmtTime = (s) => {
   return h ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
 };
 
-function chips(info) {
-  const out = [`${info.version} Layer III`, `${(info.sampleRate / 1000).toString().replace(/\.0$/, '')} kHz`, info.modeName];
-  out.push(info.vbr ? `VBR ${info.minBitrate}-${info.maxBitrate} kbps` : `CBR ${info.bitrateKbps} kbps`);
-  return out;
+function specItems(info) {
+  const khz = (info.sampleRate / 1000).toString().replace(/\.0$/, '');
+  return [
+    ['Format', `${info.version} Layer III`],
+    ['Sample rate', `${khz} kHz`],
+    ['Channels', info.modeName],
+    ['Bitrate', info.vbr ? `VBR ${info.minBitrate}\u2013${info.maxBitrate} kbps` : `CBR ${info.bitrateKbps} kbps`],
+  ];
 }
 
 const ERROR_HINTS = {
@@ -29,6 +33,8 @@ const ERROR_HINTS = {
 };
 
 let dragging = false;
+let dragTime = 0;
+let waveformDirty = true;
 let lastTrackKey = '';
 
 function render(s) {
@@ -49,15 +55,15 @@ function render(s) {
     lastTrackKey = key;
     els.title.textContent = s.info.id3.title || s.fileName.replace(/\.mp3$/i, '');
     els.artist.textContent = s.info.id3.artist || (s.info.id3.title ? s.fileName : '');
-    els.format.replaceChildren(...chips(s.info).map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+    els.format.replaceChildren(...specItems(s.info).map(([k, v]) => { const d = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; d.append(dt, dd); return d; }));
     els.seek.max = String(Math.round(s.info.duration * 10));
+    waveformDirty = true;
     els.tot.textContent = fmtTime(s.info.duration);
     document.title = `${els.title.textContent} - mp3-playback`;
   }
   if (!dragging) {
     const t = s.position;
     els.seek.value = String(Math.round(t * 10));
-    els.seek.style.setProperty('--fill', (s.info.duration ? (t / s.info.duration) * 100 : 0) + '%');
     els.cur.textContent = fmtTime(t);
     els.seek.setAttribute('aria-valuetext', `${fmtTime(t)} of ${fmtTime(s.info.duration)}`);
   }
@@ -100,7 +106,7 @@ els.seek.addEventListener('input', () => {
   dragging = true;
   const t = Number(els.seek.value) / 10;
   els.cur.textContent = fmtTime(t);
-  els.seek.style.setProperty('--fill', (player.duration ? (t / player.duration) * 100 : 0) + '%');
+  dragTime = t;
 });
 els.seek.addEventListener('change', () => {
   dragging = false;
@@ -120,31 +126,51 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') { e.preventDefault(); player.skip(5); }
 });
 
-// ---- level display (reads the output tap's analyser; purely visual) ---------------
+// ---- waveform scrubber (loudness overview from our own decoder; playhead = samples handed to the output) --------------
 const ctx2d = els.viz.getContext('2d');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function frame() {
-  requestAnimationFrame(frame);
-  const cv = els.viz;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function drawScrubber() {
+  requestAnimationFrame(drawScrubber);
   if (els.player.hidden) return;
+  const cv = els.viz;
   const dpr = devicePixelRatio || 1, w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const snap = player.snapshot();
+  const dur = snap.duration || 1;
+  const t = dragging ? dragTime : snap.position;
+  const frac = Math.max(0, Math.min(1, t / dur));
   ctx2d.clearRect(0, 0, w, h);
-  const css = getComputedStyle(document.documentElement);
-  ctx2d.fillStyle = css.getPropertyValue('--accent').trim() || '#f5a524';
-  const bars = Math.max(24, Math.floor(w / (10 * dpr)));
-  const a = player.analyser;
-  let data = null;
-  if (a && player.state === 'playing' && !reduce) { data = new Uint8Array(a.frequencyBinCount); a.getByteFrequencyData(data); }
-  const gap = 3 * dpr, bw = (w - gap * (bars - 1)) / bars;
+  const bars = Math.max(40, Math.floor(w / (6 * dpr)));
+  const gap = Math.max(1, Math.round(1.5 * dpr)), bw = (w - gap * (bars - 1)) / bars;
+  const ov = snap.overview;
+  let max = 1e-6;
+  if (ov) for (const v of ov.rms) if (v > max) max = v;
+  const played = css('--played'), unplayed = css('--unplayed'), now = css('--now');
   for (let i = 0; i < bars; i++) {
-    let v = 0.04;
-    if (data) { const idx = Math.floor(Math.pow(i / bars, 1.7) * data.length * 0.75); v = Math.max(0.04, data[idx] / 255); }
-    const bh = Math.max(3 * dpr, v * h);
-    ctx2d.globalAlpha = data ? 0.9 : 0.35;
-    ctx2d.beginPath();
-    ctx2d.roundRect(i * (bw + gap), h - bh, bw, bh, Math.min(bw / 2, 4 * dpr));
-    ctx2d.fill();
+    let v = 0.06;
+    if (ov) {
+      const idx = Math.min(ov.rms.length - 1, Math.floor((i / bars) * ov.rms.length));
+      v = ov.fraction >= (idx + 1) / ov.rms.length ? Math.max(0.05, Math.pow(ov.rms[idx] / max, 0.6)) : 0.05;
+    }
+    const bh = Math.max(3 * dpr, v * h * 0.86);
+    const x = i * (bw + gap);
+    ctx2d.fillStyle = (i + 0.5) / bars <= frac ? played : unplayed;
+    ctx2d.beginPath(); ctx2d.roundRect(x, (h - bh) / 2, bw, bh, Math.min(bw / 2, 2.5 * dpr)); ctx2d.fill();
+  }
+  // playhead
+  ctx2d.fillStyle = now;
+  ctx2d.fillRect(Math.round(frac * w) - Math.round(dpr), 0, Math.max(2, Math.round(2 * dpr)), h);
+  if (snap.info && snap.info.frameCount) {
+    const info = snap.info;
+    const frame = Math.min(info.frameCount, Math.floor((snap.position * info.sampleRate + info.skipStart) / info.samplesPerFrame) + 1);
+    els.frames.textContent = `frame ${frame.toLocaleString()} of ${info.frameCount.toLocaleString()}`;
   }
 }
-requestAnimationFrame(frame);
+requestAnimationFrame(drawScrubber);
+
+// empty-state motif: a strip of frame ticks
+{
+  const g = document.getElementById('strip-bars');
+  const heights = [14, 26, 40, 22, 48, 34, 18, 44, 30, 52, 24, 38, 16, 46, 28, 36, 20, 50, 32, 42, 12, 34, 26, 44, 18, 40, 30, 22, 48, 28, 36, 16];
+  heights.forEach((h, i) => { const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); r.setAttribute('x', String(i * 10 + 2)); r.setAttribute('width', '5'); r.setAttribute('rx', '2'); r.setAttribute('y', String(32 - h / 2)); r.setAttribute('height', String(h)); if (i < 11) r.setAttribute('class', 'on'); g.append(r); });
+}

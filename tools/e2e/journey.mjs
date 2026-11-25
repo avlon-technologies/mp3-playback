@@ -62,7 +62,7 @@ async function chooseVia(page, buttonSelector, path) {
 }
 async function sliderClick(page, frac) {
   const box = await page.locator('#seek').boundingBox();
-  const x = box.x + 11 + (box.width - 22) * frac, y = box.y + box.height / 2; // 22 px thumb
+  const x = box.x + 1 + (box.width - 2) * frac, y = box.y + box.height / 2;
   await page.mouse.click(x, y);
 }
 const shot = (page, name) => page.screenshot({ path: `out/shots/${name}.png` });

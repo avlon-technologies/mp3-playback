@@ -5,12 +5,12 @@ import { readFileSync } from 'node:fs';
 
 export const BASE = process.env.BASE_URL || 'http://localhost:8731';
 
-export async function launch({ width = 1100, height = 800, headless = false } = {}) {
+export async function launch({ width = 1100, height = 800, headless = false, colorScheme = 'light', mobile = false } = {}) {
   const browser = await chromium.launch({
     channel: 'chrome', headless,
     args: ['--autoplay-policy=no-user-gesture-required', '--disable-features=AudioServiceOutOfProcess,MediaSessionService'].slice(0, 1),
   });
-  const context = await browser.newContext({ viewport: { width, height }, acceptDownloads: false });
+  const context = await browser.newContext({ viewport: { width, height }, acceptDownloads: false, colorScheme, ...(mobile ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}) });
   const page = await context.newPage();
   const logs = [];
   page.on('console', (m) => logs.push(`[${m.type()}] ${m.text()}`));

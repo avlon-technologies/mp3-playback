@@ -36,7 +36,7 @@ await begin('resumed', 'audio');
 await sleep(4000); end();
 // seek to 50 % by clicking the slider
 const box = await page.locator('#seek').boundingBox();
-await page.mouse.click(box.x + 11 + (box.width - 22) * 0.5, box.y + box.height / 2);
+await page.mouse.click(box.x + 1 + (box.width - 2) * 0.5, box.y + box.height / 2);
 await begin('after-seek-50pct', 'audio');
 const sSeek = await snap(page);
 await sleep(4500); end();

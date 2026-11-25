@@ -1,7 +1,7 @@
 // First-slice smoke test: open a real MP3 in Chrome, confirm our decoder's PCM reaches the audio output graph.
 import { launch, snap, sleep, waitFor, openFile } from './harness.mjs';
 
-const file = process.argv[2] || 'testdata/generated/stereo_44k_cbr128_joint.mp3';
+const file = process.argv[2] || 'testdata/real/amethyst_to_be_free.mp3';
 const { browser, page, logs } = await launch();
 await page.evaluate(() => window.mp3playback.player); // handle exists
 await openFile(page, file);

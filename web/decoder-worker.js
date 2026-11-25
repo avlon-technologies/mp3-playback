@@ -10,7 +10,7 @@ function describe(f) {
     vbr: f.vbr, bitrateKbps: f.bitrateKbps, minBitrate: f.minBitrate, maxBitrate: f.maxBitrate,
     frameCount: f.frameCount, totalSamples: f.totalSamples, duration: f.duration, id3: f.id3,
     gapless: f.skipStart > 0, encoder: f.vbrHeader && f.vbrHeader.lame ? f.vbrHeader.lame.encoder : null,
-    skippedBytes: f.index.skippedBytes, truncated: f.truncated, tagKind: f.vbrHeader ? f.vbrHeader.kind : null,
+    samplesPerFrame: f.samplesPerFrame, skipStart: f.skipStart, skippedBytes: f.index.skippedBytes, truncated: f.truncated, tagKind: f.vbrHeader ? f.vbrHeader.kind : null,
   };
 }
 

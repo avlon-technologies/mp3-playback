@@ -134,7 +134,7 @@ const formats = new Map();
   const having = (p) => inScope.filter(([, f]) => p(f)).map(([n]) => pathOf(n));
   const classes = {
     mono: having((f) => f.monoFrames > 0),
-    stereo: having((f) => f.stereoModeFrames + f.jointLrFrames > 0),
+    stereo: having((f) => f.stereoModeFrames > 0), // the stereo channel mode only: joint-stereo-mode frames are never stereo evidence
     jointStereo: having((f) => f.jointMsFrames + f.jointIntensityFrames > 0),
     cbr: having((f) => !f.vbr),
     vbr: having((f) => f.vbr),
@@ -173,7 +173,7 @@ for (const name of fixtures) {
       maxAbs: m?.maxAbs ?? null, rmsError: m?.rms ?? null, snrDb: m ? (m.exact ? 'exact' : Number(m.snrDb.toFixed(2))) : null,
       isoFullAccuracy: !!m && m.rms < ISO_RMS && m.maxAbs <= MAX_ABS,
       samplesCompared: covers ? n * ref.length : 0, decodedChannels: d.channels.length, referenceChannels: ref.length,
-      format: `${f.version} L3 ${f.sampleRate} Hz ${f.channels === 1 ? 'mono' : f.stereoModeFrames ? 'stereo' : 'joint stereo'} ${f.vbr ? 'VBR' : `CBR ${f.bitrateKbps}`}`,
+      format: `${f.version} L3 ${f.sampleRate} Hz ${f.channels === 1 ? 'mono' : f.stereoModeFrames === f.audioFrames ? 'stereo' : f.stereoModeFrames ? 'stereo + joint stereo' : 'joint stereo'} ${f.vbr ? 'VBR' : `CBR ${f.bitrateKbps}`}`,
     });
   } catch (e) { w.error('decodes-within-threshold', { path: p, inputs }, `the decode or the comparison did not complete: ${e?.message ?? e}`); }
 

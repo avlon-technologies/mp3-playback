@@ -126,7 +126,14 @@ and the truncation check. To decode sample N, \`Mp3Reader.seek\` starts at least
 MPEG-1 Layer III (32/44.1/48 kHz), MPEG-2 Layer III (16/22.05/24 kHz) and MPEG-2.5 Layer III (8/11.025/12 kHz; 8 and 11.025 tested); mono, stereo, joint stereo (MS and intensity), dual channel; CBR 8-320 kbps and VBR (Xing/Info/VBRI); ID3v2.3/2.4 (title/artist/album shown) and ID3v1 skipped; LAME gapless trimming.
 Files tested: ${n} (tables above). **Not supported:** Layer I/II (clear message), free-format bitrate (treated as not MP3), MPEG-2.5 12 kHz (untested, tables present), 8 kHz mixed blocks (untested).
 
-## 6. Known gaps and limitations
+## 6. Automated tests (\`npm test\`, no browser, no ffmpeg, works on a clean checkout)
+
+51 \`node --test\` tests in \`test/\`: decoder (fixtures, stored ffmpeg reference, seek exactness, corruption, tags), frame index and resync, decoder and overview worker protocols,
+the audio output processor (queue, pause fade, flush/epoch, underrun, end of track), the playback engine with stubbed browser APIs (read-ahead, failed open, stale epochs,
+no mixing, pause/resume, seek, end of track, Play again, overview off the playback path), and the from-scratch invariant (no platform or third-party decoder in \`web/\`, \`src/\`, \`server.mjs\`).
+Fixtures are committed (\`test/fixtures\`, provenance in its MANIFEST.json); a missing fixture fails the run, nothing is skipped.
+
+## 7. Known gaps and limitations
 
 - **MPEG-2 (LSF) intensity stereo**: output matches ffmpeg (114 dB) but differs from the 16-bit reference PCM shipped with \`l3-test45/46.bit\`. We tried the ISO-text rule for illegal positions and variants; the closest variant got 35 dB against the vector but broke agreement with ffmpeg. We follow ffmpeg (the designated reference). No real-world encoder is known to emit LSF intensity stereo. **MPEG-1 intensity stereo is implemented but untested**: none of the 38 files uses it (the joint-stereo files use mid/side only), so its correctness is unverified.
 - A stream that starts mid-reservoir (cut from a larger stream) has its first frame(s) concealed as silence.

@@ -1,16 +1,200 @@
-// S0 — the first authoritative architecture state of this repository,
-// created by `continuum install` (continuum-cli ADR-0004).
-//
-// It carries the structural minimum the language requires and NOT ONE CLAIM
-// MORE: a root system with an identity. There is no description, because what
-// this system IS is an architectural claim and installation does not make one.
-//
-// KEEP THE IDENTITY. Author the architecture into this system — by hand, with
-// the author-architecture skill, or by accepting a recovery — and every later
-// `continuum diff` will report a rename as a rename rather than as a delete
-// and an add. Replacing the identity throws that away.
+// mp3-playback architecture. Evidence basis: implementation commits 7727b1c (playback engine) and 284a2d9 (first working slice),
+// decoder core dcc9c29. Declared elements are OBSERVED from code unless a desc says "intended".
 document semantic at :: {
 
 system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
+  desc "Plays a local MP3 file on the user's own computer: open, hear, pause, resume, seek. The MP3 decoder and playback engine are built from scratch; the platform supplies only file access, UI and PCM output."
+
+  actor Listener #e55d06e5-9f80-4b6a-b524-0cbeac43f433 [person] {
+    desc "A person with MP3 files on local disk who wants ordinary transport control."
+    owns: Playback.ListenToLocalMp3
+  }
+
+  actor Developer #2d9190a3-2139-4704-8d57-99df4a6c3c42 [team] {
+    desc "Builds and owns the implementation; chose the platform and the internal architecture within the human's constraints."
+    owns: Playback.Decoding, Playback.Output, Playback.Control
+  }
+
+  external-system BrowserPlatform #7175e2df-84c7-4465-9268-de505d75a776 {
+    desc "The browser runtime. Permitted use is file access (File API), UI (DOM), threads (Worker) and PCM output (AudioContext and AudioWorklet destination). Its media decoders (decodeAudioData, audio and video elements, MediaSource) are deliberately never used."
+  }
+
+  external-system ReferenceDecoder #216ef3a2-0f00-4ec2-90a0-401fa9576f89 {
+    desc "A trusted third-party MP3 decoder (ffmpeg) used only by test tooling to measure the from-scratch decoder. It is never on the shipped playback path."
+  }
+
+  domain Playback #52ce2881-b15a-46d3-b391-3c2e635002f8 {
+    classification = core
+    capability ListenToLocalMp3 #80504648-260c-4f69-9638-8c67c5a820cb {
+      desc "Open a local MP3 file, hear it, pause, resume where it left off, and seek."
+
+      requirement ShippedPathDecodesItself #0a96684d-92fd-4ceb-846e-97c289e30775 {
+        desc "Hard constraint: the shipped playback path decodes the MP3 bitstream with the project's own decoder. No system codec, no decodeAudioData, no audio element, no media framework and no third-party decoder may sit on that path; a reference decoder is for tests only."
+      }
+      requirement PauseHoldsPosition #5d92b320-0a5f-4e61-b5cc-3687a88afb82 {
+        desc "Pause silences output promptly and holds the position; resume continues from that position, neither restarting nor skipping ahead."
+      }
+      requirement SeekedAudioMatchesPosition #979c1f36-3a2d-45c3-a8e4-fd9ff9124486 {
+        desc "After a seek, playback continues from the target and the displayed position and the heard audio agree within a stated tolerance."
+      }
+      requirement BadInputIsRecoverable #8fd36822-3ae0-48a8-9e9b-294a7655d655 {
+        desc "A file that is not a playable MP3 yields a clear message, never a crash or noise, and the user can open another file; corrupt frames inside a valid file are concealed instead of ending playback."
+      }
+      requirement TracksNeverMix #a775b7bd-5a1f-4b59-933b-b61d3653d7ec {
+        desc "Opening a second file during playback stops the first and makes the second current; audio from two files, or from before and after a seek, never mixes."
+      }
+      requirement DecoderMatchesReference #d18a71be-2449-42b7-9945-e1ba8b9fd76c {
+        desc "Decoded PCM is compared against a reference decoder per file on a stated set of formats; the measured differences, files tested and supported formats are reported against a stated, justified threshold. ISO 11172-4 full accuracy is a stretch goal, not an invariant (VISION revision b149118)."
+      }
+    }
+
+    bounded-context Decoding #96375eda-8803-467b-93b1-2b6f341c5533 {
+      desc "Turns MP3 bytes into PCM and answers seek requests. Runs in a worker; owns the file bytes, the frame index and all decoder state."
+      realizes: Playback.ListenToLocalMp3
+
+      record TrackInfo v1 #6f17d593-c40b-4212-84a8-c1e3d29b2780 { sampleRate: int32, channels: int32, totalSamples: int64, durationSeconds: float64, frameCount: int64, vbr: boolean, gapless: boolean }
+      record ReadRequest v1 #d01bf424-0d34-498c-983b-be8df9cf5219 { epoch: int64, frames: int32 }
+      record SeekRequest v1 #d3066716-72a8-49a7-81c3-839e29bb95ef { epoch: int64, sample: int64 }
+      record PcmChunk v1 #dcf0126a-d77f-4421-b9f8-fcea397100ba { epoch: int64, startSample: int64, left: list(float64), right: optional(list(float64)), done: boolean, concealedFrames: int64 }
+      record OpenRequest v1 #7fbb1ba1-7b32-487d-9c57-3148b029befc { fileBytes: list(int32) }
+
+      business-rule ConcealCorruptFrames #783fcdad-b5c0-4f2f-9dfb-f1f671a6ec4b {
+        statement "A frame that cannot be decoded is replaced by silence of the same length and counted; decoding continues with the next frame."
+      }
+      business-rule SeekWarmup #70a32180-56df-42a1-8b48-e5752b3ed73c {
+        statement "A seek rewinds decoding to at least 3 frames, and at least 1022 bytes of main data, before the target frame, resets the decoder state (bit reservoir, overlap and synthesis history), decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one."
+      }
+      business-rule FrameIndexUpFront #5ca9d2ab-cb60-4413-a744-51cb44a7a167 {
+        statement "Opening a file scans every frame header once to build a frame offset index (resynchronising past garbage, ID3 and tags); seek targets are resolved through that index and the Xing/Info/LAME tag only trims gapless delay and padding."
+      }
+
+      resource TrackData #dc803615-fbb1-4eb0-879e-2fb031ecb1d8 [cache] {
+        desc "The whole file's bytes, its frame index, and the decoder's bit reservoir and filterbank state; held in memory by the decoder worker only."
+      }
+
+      service Mp3Decoder #ea47cd5f-8eaa-4573-abee-574757ef6424 {
+        desc "The from-scratch Layer III decoder (src/decoder): frame scan, side info, Huffman, requantisation, stereo, IMDCT, polyphase synthesis, plus seek and concealment. Pull-driven: it decodes only when asked."
+        realizes: Playback.ListenToLocalMp3
+        satisfies: Playback.ListenToLocalMp3.ShippedPathDecodesItself, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.DecoderMatchesReference
+        applies: ConcealCorruptFrames, SeekWarmup, FrameIndexUpFront
+        writes: TrackData
+        reads: TrackData
+        deployedAs: ::Mp3Plackback.DecoderWorker
+        api DecoderApi #75357848-77d6-4f12-a23b-e4682b607349 {
+          operation OpenTrack #022f209e-88ae-46f3-a611-4b5af3c8e0c6 { in = OpenRequest out = TrackInfo }
+          operation SeekTo #ecc8d1a4-d518-4c20-bd4d-3a53bb677d5a { in = SeekRequest }
+          operation ReadChunk #3b3d5aac-f9cf-4e53-96b9-b22bc8b33d94 { in = ReadRequest out = PcmChunk }
+        }
+      }
+    }
+
+    bounded-context Output #811161d7-20a7-46cc-8278-dbc64a7c0b9d {
+      desc "Delivers PCM to the platform's audio output and is the authority on what has actually been consumed (the heard position). Runs on the audio rendering thread."
+      realizes: Playback.ListenToLocalMp3
+
+      record PositionReport v1 #0ec52a76-1b34-40fb-a06f-673794f2d752 { kind: text, epoch: int64, positionSample: int64, bufferedSamples: int64, underruns: int64 }
+      record PlayingFlag v1 #9ed8cd06-9e70-4c44-987e-576d6b878408 { playing: boolean }
+      record FlushRequest v1 #08e1480b-f998-4ef5-8709-eb42c89ac6b5 { epoch: int64, positionSample: int64, totalSamples: int64 }
+
+      business-rule EpochFencing #a96a2246-c3d6-410c-b559-681680c425bc {
+        statement "Open, seek and flush each start a new epoch. A chunk or position report stamped with an older epoch is discarded by its receiver, so audio from before a seek or from a previous file cannot be queued or displayed."
+      }
+      business-rule PauseKeepsQueue #d90e0b39-64e1-4b5b-a2f7-09ae30b3a18f {
+        statement "Pause fades output to silence over about 5 ms and stops consuming; queued PCM is retained, so resume continues from the head of the queue without skipping or repeating. Only seek, open or end-of-track flush the queue."
+      }
+
+      event PositionReported #dea060d8-4aa5-473d-9ed6-f98d5ec070c2 {
+        desc "Periodic and on-state-change report of the heard position, underruns and buffered amount."
+        payload = PositionReport
+      }
+
+      resource HeardPosition #a4754f5e-0a28-436d-801a-798c21147521 [cache] {
+        desc "The count of samples of the current track actually handed to the output device; the authoritative playback position."
+      }
+
+      service PcmOutput #685a5165-e318-4f34-b620-486ac969edef {
+        desc "The audio worklet (web/pcm-worklet.js): consumes queued PCM on the rendering thread, applies the pause fade, and reports consumption. No decoding happens here."
+        realizes: Playback.ListenToLocalMp3
+        satisfies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.TracksNeverMix
+        applies: EpochFencing, PauseKeepsQueue
+        publishes: PositionReported
+        writes: HeardPosition
+        reads: HeardPosition
+        dependsOn: BrowserPlatform
+        deployedAs: ::Mp3Plackback.PcmWorklet
+        api PcmOutputApi #e8b531ff-c6d1-407a-b177-7351539ed63d {
+          operation QueueChunk #d25fdd46-c1d3-4b82-86f4-52f4e967dcf3 { in = ::Mp3Plackback.Playback.Decoding.PcmChunk }
+          operation Flush #b3230698-8988-400b-b016-1a4a7134bb5b { in = FlushRequest }
+          operation SetPlaying #df0862c9-6e9c-4916-9f59-7ae92a3c030f { in = PlayingFlag }
+        }
+      }
+    }
+
+    bounded-context Control #cac4ccbd-d4e7-4c23-bb8c-4fd009fbd5a4 {
+      desc "The player the user drives: the UI, the transport state machine, and the loop that keeps the output fed. Runs on the main thread."
+      realizes: Playback.ListenToLocalMp3
+
+      record OpenFile v1 #3be660a1-93dd-425a-8b64-07aa596fbecb { fileName: text }
+      record SeekTarget v1 #e41f82cf-cd79-48ad-a41c-54c3c415b006 { seconds: float64 }
+
+      business-rule SingleWriterTransportState #7912bb40-f7fb-45e8-a51d-603fa993049a {
+        statement "Only the player service mutates the transport state (idle, loading, paused, playing, ended), the current track and the epoch; the UI issues requests and renders snapshots."
+      }
+      business-rule OpenReplacesOnlyOnSuccess #f6d5393e-78ba-426d-b730-e21d2f71c8e5 {
+        statement "A newly opened file is first decoded in a fresh worker; the current track is stopped and replaced only after that file opened successfully, so a bad file reports an error and leaves the current track undisturbed."
+      }
+      business-rule BoundedReadAhead #8f0bc25a-1869-41aa-80f4-9a94c59174a8 {
+        statement "The player requests another decode chunk only while less than about 1.5 s of PCM is queued ahead of the heard position, and has at most one request in flight."
+      }
+
+      resource PlaybackSession #0c1d036a-8215-4f92-8aa0-095c7e544910 [cache] {
+        desc "Transport state, current track, epoch and the displayed-position mirror. In memory; lost on reload."
+      }
+
+      service Player #4bf8a751-996d-442a-8dcb-2e2874eedd3c {
+        desc "The playback controller (web/player.js): sequences open, play, pause and seek; pulls PCM from the decoder and pushes it to the output; mirrors the heard position for display."
+        realizes: Playback.ListenToLocalMp3
+        satisfies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.TracksNeverMix
+        applies: SingleWriterTransportState, OpenReplacesOnlyOnSuccess, BoundedReadAhead, ::Mp3Plackback.Playback.Output.EpochFencing
+        subscribesTo: ::Mp3Plackback.Playback.Output.PositionReported
+        invokes: ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying
+        writes: PlaybackSession
+        reads: PlaybackSession
+        dependsOn: BrowserPlatform
+        deployedAs: ::Mp3Plackback.PlayerPage
+        api PlayerApi #b977b987-c2a4-4d57-94f2-b7669a014271 {
+          operation Open #742e6d1f-06a7-4857-87b4-c78e00984725 { in = OpenFile }
+          operation Play #4dde3604-4842-41b8-b9f6-151558c3d5b3 { }
+          operation Pause #5b3eda33-9428-4ddb-9029-45132c26431b { }
+          operation Seek #3c452fd8-86ee-489b-a8a0-290807c13fce { in = SeekTarget }
+        }
+      }
+
+      service PlayerUi #63189663-8d4d-4f27-987f-675cdddb0c53 {
+        desc "The page (web/app.js, index.html): open or drop a file, play and pause, seek bar, skip, status and error banner. Holds no playback state."
+        realizes: Playback.ListenToLocalMp3
+        invokes: ::Mp3Plackback.Playback.Control.Player.PlayerApi.Open, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Play, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Pause, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Seek
+        dependsOn: BrowserPlatform
+        deployedAs: ::Mp3Plackback.PlayerPage
+      }
+    }
+  }
+
+  deployable PlayerPage #e8d658e4-2643-4236-838d-61d06849e546 {
+    desc "The page's main thread: UI and the player."
+  }
+  deployable DecoderWorker #5e2662cc-a8c4-4eaf-b8d8-39c064881b4a {
+    desc "A dedicated Worker per opened file, running the decoder."
+  }
+  deployable PcmWorklet #02291ba1-ccae-485e-9a73-526057755be9 {
+    desc "The AudioWorklet global scope on the audio rendering thread."
+  }
+  test DecoderReferenceComparison #d37781fe-ac6f-4d2e-ade2-120450cbfa79 {
+    desc "tools/compare.mjs decodes generated MP3s with the from-scratch decoder and with ffmpeg and reports SNR and error per file. Observed: about 116 dB SNR on 17 generated files (commit dcc9c29 body); the acceptance threshold is the Developer's to state."
+    verifies: Playback.ListenToLocalMp3.DecoderMatchesReference, Playback.Decoding.Mp3Decoder
+  }
+  environment LocalBrowser #81bcf066-c145-45aa-b6ec-d5bc3c39a08d {
+    desc "A desktop browser on the user's machine, served by a dependency-free local static server (server.mjs)."
+  }
 }
 }

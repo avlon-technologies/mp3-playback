@@ -61,6 +61,9 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       business-rule ConcealCorruptFrames #783fcdad-b5c0-4f2f-9dfb-f1f671a6ec4b {
         statement "A frame that cannot be decoded is replaced by silence of the same length and counted; decoding continues with the next frame."
       }
+      business-rule TimelinePreservedAcrossDamage #0a1cc4d4-07f3-4516-b24d-e8d836ada10e {
+        statement "When resynchronisation skips bytes between two valid frames, the frame index inserts silent placeholder frames (at most 100 per gap) so the track keeps its length and later audio stays at its correct time, and the decoder drops its bit-reservoir and filterbank history at the gap."
+      }
       business-rule SeekWarmup #70a32180-56df-42a1-8b48-e5752b3ed73c {
         statement "A seek rewinds decoding to at least 3 frames, and at least 1022 bytes of main data, before the target frame, resets the decoder state (bit reservoir, overlap and synthesis history), decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one."
       }
@@ -76,7 +79,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
         desc "The from-scratch Layer III decoder (src/decoder): frame scan, side info, Huffman, requantisation, stereo, IMDCT, polyphase synthesis, plus seek and concealment. Pull-driven: it decodes only when asked."
         realizes: Playback.ListenToLocalMp3
         satisfies: Playback.ListenToLocalMp3.ShippedPathDecodesItself, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.DecoderMatchesReference
-        applies: ConcealCorruptFrames, SeekWarmup, FrameIndexUpFront
+        applies: ConcealCorruptFrames, TimelinePreservedAcrossDamage, SeekWarmup, FrameIndexUpFront
         writes: TrackData
         reads: TrackData
         deployedAs: ::Mp3Plackback.DecoderWorker
@@ -192,6 +195,10 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
   test DecoderReferenceComparison #d37781fe-ac6f-4d2e-ade2-120450cbfa79 {
     desc "tools/compare.mjs decodes generated MP3s with the from-scratch decoder and with ffmpeg and reports SNR and error per file. Observed: about 116 dB SNR on 17 generated files (commit dcc9c29 body); the acceptance threshold is the Developer's to state."
     verifies: Playback.ListenToLocalMp3.DecoderMatchesReference, Playback.Decoding.Mp3Decoder
+  }
+  test DecoderUnitTests #910c17d5-8cbc-4ce3-9f39-08b2be55367f {
+    desc "test/decoder.test.mjs (node --test): seek is sample-exact against a continuous decode for CBR joint stereo and VBR; trimmed length from the LAME tag; non-MP3 data rejected with a clear error; corrupt frames concealed and playback reaches the end; truncated file; Layer II reported unsupported; ID3 tags skipped. Decoder level only: it exercises Mp3Decoder and Mp3Reader, not the player, UI or audio output. 7 of 7 passed when the Architect ran it at e30fcf4."
+    verifies: Playback.Decoding.Mp3Decoder
   }
   environment LocalBrowser #81bcf066-c145-45aa-b6ec-d5bc3c39a08d {
     desc "A desktop browser on the user's machine, served by a dependency-free local static server (server.mjs)."

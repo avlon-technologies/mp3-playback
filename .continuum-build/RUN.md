@@ -23,9 +23,9 @@ Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
 - [x] .continuum-build/WORKFLOW.md copied
 - [x] `continuum install` (project scope): skills, project continuum-architect agent, hooks (core.hooksPath=.githooks), .mcp.json, decision space, S0 model
 - [x] CLAUDE.md reference
-- [ ] initial commit + private repo avlon-technologies/mp3-playback + push
-- [ ] Developer launched
-- [ ] Architect launched
+- [x] initial commit 0f7c623, private repo https://github.com/avlon-technologies/mp3-playback (visibility PRIVATE verified), pushed
+- [x] Developer launched 2026-11-25 (background, concurrent)
+- [x] Architect launched 2026-11-25 (background, concurrent)
 
 ### Notes
 - A user-scope `~/.claude/agents/continuum-architect.md` also exists. The project-scope copy installed by `continuum install` is the one used, and the user scope was not modified.
@@ -34,11 +34,15 @@ Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
 ## Agents
 | Role | Agent type | Requested | Observed | Session/agent ID | Notes |
 |---|---|---|---|---|---|
+| Developer | general-purpose + reads `.claude/agents/build-developer.md` by path | sonnet / high | requested via Agent tool params (model=sonnet, effort=high); the runtime does not echo the effective model back, so this is unverified | internal background agent (ID held by the calling session) | Workaround: the project agent type was not visible in this session because it was installed after the session started |
+| Architect | `continuum-architect` + reads the project `.claude/agents/continuum-architect.md` by path | sonnet / high | same as Developer; unverified | internal background agent | Told to prefer the project definition over the user-scope copy. Live Developer↔Architect messaging by name is not guaranteed because agents were launched without registered names, so the Architect polls git |
 
 ## Timeline
 | Time (UTC) | Phase | Role | Action / question | Decision owner | Outcome | Evidence | Next / blocker |
 |---|---|---|---|---|---|---|---|
 | 2026-11-25T11:27:35Z | setup | calling | kickoff, bootstrap | calling | done | this file | commit + repo |
+| 2026-11-25 | 1 | calling | vision: human outcome adopted verbatim; calling session added scope, exclusions, recovery cases and success criteria | calling (delegated) | committed | 0f7c623 VISION.md | launch agents |
+| 2026-11-25 | 2 | calling | one end-to-end assignment to the Developer; active-observer assignment to the Architect | calling | both running concurrently | this file | await first working slice |
 
 ## Architect inspections
 | Time | Impl revision inspected | Model revision covering it | Open discrepancies |

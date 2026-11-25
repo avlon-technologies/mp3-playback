@@ -1,0 +1,29 @@
+{
+  "acceptance-scenario": "1",
+  "name": "seek-lands-and-keeps-mode",
+  "purpose": "A seek lands exactly on the requested sample, only audio from the target onward is played, and the player keeps its mode: playing stays playing, paused stays paused and silent.",
+  "verifies": [
+    "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
+    "::Mp3Plackback.Playback.Control.TransportModeSemantics",
+    "::Mp3Plackback.Playback.Output.EpochFencing"
+  ],
+  "test": "::Mp3Plackback.EngineTests",
+  "environment": "LocalBrowser",
+  "given": [
+    { "step": "player.open", "args": { "track": "A" }, "text": "track A is open and playing" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "the output has consumed 500 ms of audio" }
+  ],
+  "when": [
+    { "step": "player.seek", "args": { "seconds": 2.0 }, "text": "the user seeks to 2.0 s while playing" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "500 ms of output are produced" },
+    { "step": "player.pause", "text": "the user pauses" },
+    { "step": "player.seek", "args": { "seconds": 3.0 }, "text": "the user seeks to 3.0 s while paused" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "500 ms of output time pass" }
+  ],
+  "then": [
+    { "step": "output.first-sample-after-seek", "args": { "seconds": 2.0 }, "text": "after the first seek the first sample played is the one at 2.0 s and no earlier audio is heard after it" },
+    { "step": "player.mode-is", "args": { "mode": "paused" }, "text": "after the second seek the player is still paused" },
+    { "step": "output.silent-since-pause", "text": "the paused seek produced no sound" },
+    { "step": "position.is", "args": { "seconds": 3.0 }, "text": "the position is exactly 3.0 s" }
+  ]
+}

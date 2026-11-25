@@ -1,0 +1,25 @@
+{
+  "acceptance-scenario": "1",
+  "name": "failed-open-leaves-track",
+  "purpose": "Opening a file that is not a playable MP3 reports a clear error and leaves the current track playing, undisturbed; a valid file can be opened afterwards.",
+  "verifies": [
+    "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
+    "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess"
+  ],
+  "test": "::Mp3Plackback.EngineTests",
+  "environment": "LocalBrowser",
+  "given": [
+    { "step": "player.open", "args": { "track": "A" }, "text": "track A is open and playing" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "the output has consumed 500 ms of audio" }
+  ],
+  "when": [
+    { "step": "player.open-bad-file", "args": { "kind": "not-mp3" }, "text": "the user opens a file that is not an MP3" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "500 ms of output are produced" }
+  ],
+  "then": [
+    { "step": "player.error-shown", "text": "the player reports a clear error message for that file" },
+    { "step": "player.current-track-is", "args": { "track": "A" }, "text": "track A is still the current track" },
+    { "step": "output.continues-from-previous", "text": "track A kept playing without a gap or restart" },
+    { "step": "player.can-open-valid-file", "args": { "track": "B" }, "text": "a valid file can be opened afterwards and plays" }
+  ]
+}

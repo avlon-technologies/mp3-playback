@@ -1,0 +1,13 @@
+diff --git a/src/decoder/mp3file.js b/src/decoder/mp3file.js
+index ee83729..8434c4f 100644
+--- a/src/decoder/mp3file.js
++++ b/src/decoder/mp3file.js
+@@ -106,7 +106,7 @@ export class Mp3Reader {
+     for (let i = start; i < frame; i++) this._decode(i);
+     this.next = frame;
+     // samples to drop at the start of the first read
+-    this.drop = Math.max(0, Math.min(f.totalSamples, sample) + f.skipStart - frame * f.samplesPerFrame);
++    this.drop = 0; // FAULT: leading warm-up samples are not dropped
+     return Math.min(f.totalSamples, sample);
+   }
+ 

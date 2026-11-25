@@ -1,0 +1,25 @@
+{
+  "acceptance-scenario": "1",
+  "name": "resume-continues-from-pause",
+  "purpose": "After a pause, resuming continues with the very next sample of the same track: not from the start, not skipping ahead, and nothing is repeated.",
+  "verifies": [
+    "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+    "::Mp3Plackback.Playback.Output.PauseKeepsQueue"
+  ],
+  "test": "::Mp3Plackback.EngineTests",
+  "environment": "LocalBrowser",
+  "given": [
+    { "step": "player.open", "args": { "track": "A" }, "text": "track A is open and playing" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "the output has consumed 500 ms of audio" },
+    { "step": "player.pause", "text": "the user pauses" },
+    { "step": "audio.run", "args": { "ms": 1000 }, "text": "one second passes while paused" }
+  ],
+  "when": [
+    { "step": "player.resume", "text": "the user presses play" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "500 ms of output are produced" }
+  ],
+  "then": [
+    { "step": "output.continues-from-pause", "args": { "maxSkippedSamples": 0, "maxRepeatedSamples": 0 }, "text": "the first sample played after resume is the sample after the last one played before the pause, with none skipped or repeated" },
+    { "step": "player.is-playing", "text": "the player is playing and the position is advancing" }
+  ]
+}

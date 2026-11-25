@@ -1,0 +1,104 @@
+{
+  "continuum-verification": "continuum-verification/0",
+  "name": "seek-warmup",
+  "verifies": ["::Mp3Plackback.Playback.Decoding.SeekWarmup"],
+  "expectation": "After a seek the first sample the decoder delivers is exactly the requested sample, and it equals the sample a continuous decode produces at that position: the warm-up output is decoded and discarded, never delivered.",
+  "run": {
+    "module": "continuum/verifiers/seek-warmup.mjs",
+    "args": [
+      "--implementation", "${IMPLEMENTATION}",
+      "--result", "${RESULT}",
+      "--out", "${OUT}",
+      "--commit", "${COMMIT}",
+      "--tree", "${TREE}",
+      "--attestation", "${ATTESTATION}",
+      "--change-state", "${CHANGE_STATE}"
+    ]
+  },
+  "attestation": {
+    "profile": "continuum-claim-spec/0",
+    "id": "seek-warmup",
+    "version": "1",
+    "rubric": "continuum-claim-rubric/3",
+    "claim": {
+      "language": "adl",
+      "kind": "business-rule",
+      "element": "70a32180-56df-42a1-8b48-e5752b3ed73c",
+      "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one"
+    },
+    "boundary": {
+      "statement": "Mp3Reader.seek followed by Mp3Reader.read on the committed fixtures in test/fixtures, one reader at a time, in one process, compared with a continuous decode of the same file.",
+      "excludes": [
+        { "what": "the Player, the worker protocol and the audio output", "why": "the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests" },
+        { "what": "files with corrupt or missing frames before the target", "why": "damage handling is the rule TimelinePreservedAcrossDamage, not this clause" }
+      ]
+    },
+    "scope": {
+      "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader (assigns this.next or this.drop); each is an entry point.",
+      "concurrency": false,
+      "concurrencyStatement": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
+    },
+    "polarities": {
+      "notApplicable": []
+    },
+    "assumptions": [
+      { "id": "A1-fixtures", "statement": "Each check decodes a committed fixture from test/fixtures with a new Mp3Reader and a new continuous decode as the reference." }
+    ],
+    "checks": [
+      {
+        "id": "seek-scope",
+        "kind": "scope",
+        "method": "static-lexical",
+        "qualifies": ["L2"],
+        "statement": "every method of Mp3Reader that positions the reader is known, and nothing is unresolved",
+        "criterion": { "scopeComplete": true }
+      },
+      {
+        "id": "seek-start-allowed",
+        "kind": "case",
+        "method": "executed-function-call",
+        "polarity": "allowed",
+        "qualifies": ["L1", "L2"],
+        "statement": "seeking to a sample in the middle of a CBR joint-stereo file delivers a first sample that is the requested sample and equals the continuous decode there",
+        "criterion": { "equals": { "startsAtTarget": true, "matchesContinuousDecode": true } }
+      },
+      {
+        "id": "seek-start-rejected",
+        "kind": "case",
+        "method": "executed-function-call",
+        "polarity": "rejected",
+        "control": "seek-start-allowed",
+        "qualifies": ["L1", "L2"],
+        "statement": "no warm-up sample is delivered: the delivered chunk starts at the requested sample, not at the start of the frame that contains it, and the number of delivered samples before the target is zero",
+        "criterion": { "equals": { "warmupSamplesDelivered": 0, "deliveredStartEqualsFrameStart": false } }
+      },
+      {
+        "id": "seek-start-boundary",
+        "kind": "case",
+        "method": "executed-function-call",
+        "polarity": "boundary",
+        "control": "seek-start-allowed",
+        "qualifies": ["L2"],
+        "statement": "seeking to sample 0 and to a sample inside the first three frames, where the full warm-up cannot be taken, still delivers exactly the requested sample and equals the continuous decode",
+        "criterion": { "equals": { "startsAtTarget": true, "matchesContinuousDecode": true } }
+      }
+    ],
+    "violations": [
+      { "class": "rule-bypass", "statement": "the leading warm-up samples of the first frame are delivered: the reader reports the target but plays audio from before it" }
+    ],
+    "challenges": [
+      {
+        "id": "seek-keeps-warmup-samples",
+        "kind": "deliberate-fault",
+        "class": "rule-bypass",
+        "statement": "Mp3Reader.seek no longer records how many leading samples to drop, so the first read delivers the whole frame that contains the target. Applied only to a scratch copy of the assessed commit.",
+        "change": {
+          "patch": "continuum/challenges/seek-keeps-warmup-samples.patch",
+          "digest": "sha256:706694d878d167bcacc86169e9e1f79acaa5b56b8dc7bd6b88c38fd38324d427",
+          "files": ["src/decoder/mp3file.js"]
+        },
+        "expect": { "check": "seek-start-allowed", "path": "src/decoder/mp3file.js#Mp3Reader.seek", "reason": "startsAtTarget is false, expected true" }
+      }
+    ]
+  }
+}

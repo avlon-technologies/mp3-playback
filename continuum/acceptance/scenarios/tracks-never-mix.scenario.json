@@ -1,0 +1,24 @@
+{
+  "acceptance-scenario": "1",
+  "name": "tracks-never-mix",
+  "purpose": "Opening a second file during playback stops the first and makes the second current: from the switch on, only samples of the second track reach the output.",
+  "verifies": [
+    "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
+    "::Mp3Plackback.Playback.Output.EpochFencing"
+  ],
+  "test": "::Mp3Plackback.EngineTests",
+  "environment": "LocalBrowser",
+  "given": [
+    { "step": "player.open", "args": { "track": "A" }, "text": "track A is open and playing" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "the output has consumed 500 ms of audio" }
+  ],
+  "when": [
+    { "step": "player.open", "args": { "track": "B" }, "text": "the user opens track B while A is playing" },
+    { "step": "late-chunk.deliver", "args": { "track": "A" }, "text": "a late chunk of track A arrives from the old decoder" },
+    { "step": "audio.run", "args": { "ms": 1000 }, "text": "one second of output is produced" }
+  ],
+  "then": [
+    { "step": "output.only-track-after-switch", "args": { "track": "B" }, "text": "from the switch point on every sample played belongs to track B, contiguously from its start" },
+    { "step": "player.current-track-is", "args": { "track": "B" }, "text": "track B is the current track" }
+  ]
+}

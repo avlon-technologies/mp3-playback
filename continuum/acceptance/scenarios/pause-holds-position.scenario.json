@@ -1,0 +1,24 @@
+{
+  "acceptance-scenario": "1",
+  "name": "pause-holds-position",
+  "purpose": "Pausing silences the output within 5 ms, keeps the queued audio and holds the position exactly for as long as the player stays paused.",
+  "verifies": [
+    "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+    "::Mp3Plackback.Playback.Output.PauseKeepsQueue"
+  ],
+  "test": "::Mp3Plackback.EngineTests",
+  "environment": "LocalBrowser",
+  "given": [
+    { "step": "player.open", "args": { "track": "A" }, "text": "track A is open and playing" },
+    { "step": "audio.run", "args": { "ms": 500 }, "text": "the output has consumed 500 ms of audio" }
+  ],
+  "when": [
+    { "step": "player.pause", "text": "the user presses pause" },
+    { "step": "audio.run", "args": { "ms": 2000 }, "text": "2 seconds of output time pass" }
+  ],
+  "then": [
+    { "step": "output.silent-after", "args": { "ms": 5 }, "text": "the output is silent from 5 ms after the pause" },
+    { "step": "position.held", "text": "the position is exactly the same at the end of the pause as when it started" },
+    { "step": "queue.retained", "text": "the queued audio ahead of the position was not discarded" }
+  ]
+}

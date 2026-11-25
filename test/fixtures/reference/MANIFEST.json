@@ -49,6 +49,14 @@
    "format": "f32le interleaved"
   },
   {
+   "fixture": "fx_stereo_44k_cbr128_stereo.mp3",
+   "fixtureSha256": "e5f4076155329b39c3a161d8cd2108141964d6b2391e96e008502fdbf8e7ad19",
+   "reference": "reference/fx_stereo_44k_cbr128_stereo.mp3.f32le",
+   "referenceSha256": "78e816163fbc0c18250092d55473ce938098e8680166ab86073ba740bc069280",
+   "bytes": 1058400,
+   "format": "f32le interleaved"
+  },
+  {
    "fixture": "fx_stereo_44k_vbr_v2.mp3",
    "fixtureSha256": "c6ab628bd7686fd8e1f83b6750a49b3d770b3357e4553c6564756619ee51a89b",
    "reference": "reference/fx_stereo_44k_vbr_v2.mp3.f32le",

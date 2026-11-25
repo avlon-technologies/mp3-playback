@@ -87,6 +87,7 @@ if FIXTURES:
       ('fx_stereo_22k_cbr64',        22050, 2, 3, ['-b:a','64k'], 'MPEG-2 stereo 22.05 kHz CBR 64, 3 s'),
       ('fx_mono_24k_cbr32',          24000, 1, 2, ['-b:a','32k'], 'MPEG-2 mono 24 kHz CBR 32, 2 s (has a committed ffmpeg reference PCM)'),
       ('fx_stereo_44k_cbr128_id3',   44100, 2, 3, ['-b:a','128k','-id3v2_version','3','-write_id3v1','1','-metadata','title=Test Tone Piece','-metadata','artist=mp3-playback fixtures'], 'ID3v2.3 + ID3v1 tags, 3 s'),
+      ('fx_stereo_44k_cbr128_stereo', 44100, 2, 3, ['-b:a','128k','-joint_stereo','0'], 'plain (L/R) stereo 44.1 kHz CBR 128, channel mode 0 in every audio frame, 3 s'),
     ]
 
 manifest = []

@@ -1,0 +1,652 @@
+{
+  "continuum-evidence": "continuum-evidence/1",
+  "normative": false,
+  "package": "mp3.plackback",
+  "anchored": {
+    "commit": "1ac67a64c194f5c5051033664fddac0a1bd46b54",
+    "attestation": null,
+    "commitCovers": true
+  },
+  "subject": {
+    "form": "continuum-evidence-subject/1",
+    "algorithm": "sha256",
+    "encoding": "path\\0bytes\\n/raw/1",
+    "digest": "sha256:1640e1df7c62d7e8fa63fd6e6905d30236048c74ca63195798077c7d76a35daa",
+    "surface": {
+      "include": [
+        "src/**",
+        "test/**",
+        "tools/**",
+        "web/**"
+      ],
+      "exclude": {
+        "continuum/**": "the package holding the map: the map, its model, generated proofs and derived artifacts",
+        "continuum/evidence.json": "the correspondence map itself",
+        ".continuum/**": "client-local observation, not anchored",
+        "**/node_modules/**": "installed dependencies are not the implementation"
+      }
+    },
+    "paths": [
+      "src/decoder/bitreader.js",
+      "src/decoder/decoder.js",
+      "src/decoder/header.js",
+      "src/decoder/mp3file.js",
+      "src/decoder/tables-data.js",
+      "src/decoder/tables.js",
+      "test/decoder.test.mjs",
+      "tools/compare-config.json",
+      "tools/compare.mjs",
+      "tools/e2e/design-shots.mjs",
+      "tools/e2e/harness.mjs",
+      "tools/e2e/journey.mjs",
+      "tools/e2e/loopback.py",
+      "tools/e2e/os-loopback.mjs",
+      "tools/e2e/slice.mjs",
+      "tools/fetch-testdata.mjs",
+      "tools/gen-tables.mjs",
+      "tools/make-badfiles.mjs",
+      "tools/make-testdata.py",
+      "tools/report.mjs",
+      "web/app.css",
+      "web/app.js",
+      "web/decoder-worker.js",
+      "web/index.html",
+      "web/overview-worker.js",
+      "web/pcm-worklet.js",
+      "web/player.js"
+    ],
+    "fileCount": 27
+  },
+  "elements": {
+    "a556cf20-d810-41cf-a6e2-f58c1cf4d61a": {
+      "name": "::Mp3Plackback",
+      "kind": "System",
+      "citations": [],
+      "status": "uncited"
+    },
+    "2d9190a3-2139-4704-8d57-99df4a6c3c42": {
+      "name": "::Mp3Plackback.Developer",
+      "kind": "Actor",
+      "citations": [],
+      "status": "uncited"
+    },
+    "e55d06e5-9f80-4b6a-b524-0cbeac43f433": {
+      "name": "::Mp3Plackback.Listener",
+      "kind": "Actor",
+      "citations": [],
+      "status": "uncited"
+    },
+    "5e2662cc-a8c4-4eaf-b8d8-39c064881b4a": {
+      "name": "::Mp3Plackback.DecoderWorker",
+      "kind": "Deployable",
+      "citations": [
+        {
+          "ref": "web/decoder-worker.js",
+          "digest": "sha256:21c440e8bae212b0b5a64fa74e101b9c357b2dee944969938488a344b09055a6"
+        }
+      ],
+      "status": "verified"
+    },
+    "edc16b81-1ae7-4cd4-87b9-3c0b3553dafc": {
+      "name": "::Mp3Plackback.OverviewWorker",
+      "kind": "Deployable",
+      "citations": [
+        {
+          "ref": "web/overview-worker.js",
+          "digest": "sha256:964241a91bb09ec95341eee0ab7145bfe874114fa89868c1f7218b9b8ae4e2df"
+        }
+      ],
+      "status": "verified"
+    },
+    "02291ba1-ccae-485e-9a73-526057755be9": {
+      "name": "::Mp3Plackback.PcmWorklet",
+      "kind": "Deployable",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js",
+          "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        }
+      ],
+      "status": "verified"
+    },
+    "e8d658e4-2643-4236-838d-61d06849e546": {
+      "name": "::Mp3Plackback.PlayerPage",
+      "kind": "Deployable",
+      "citations": [
+        {
+          "ref": "web/index.html",
+          "digest": "sha256:84d4a4cde3942c47cd78b2b9b1d24b2d964626a74c7b8bfdf9cd94c1ebe76b6d"
+        }
+      ],
+      "status": "verified"
+    },
+    "52ce2881-b15a-46d3-b391-3c2e635002f8": {
+      "name": "::Mp3Plackback.Playback",
+      "kind": "Domain",
+      "citations": [],
+      "status": "uncited"
+    },
+    "cac4ccbd-d4e7-4c23-bb8c-4fd009fbd5a4": {
+      "name": "::Mp3Plackback.Playback.Control",
+      "kind": "BoundedContext",
+      "citations": [],
+      "status": "uncited"
+    },
+    "8f0bc25a-1869-41aa-80f4-9a94c59174a8": {
+      "name": "::Mp3Plackback.Playback.Control.BoundedReadAhead",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/player.js",
+          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        }
+      ],
+      "status": "verified"
+    },
+    "f6d5393e-78ba-426d-b730-e21d2f71c8e5": {
+      "name": "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/player.js",
+          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        }
+      ],
+      "status": "verified"
+    },
+    "7912bb40-f7fb-45e8-a51d-603fa993049a": {
+      "name": "::Mp3Plackback.Playback.Control.SingleWriterTransportState",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/player.js",
+          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        }
+      ],
+      "status": "verified"
+    },
+    "db42498e-5226-4c99-93c1-6920e9e96177": {
+      "name": "::Mp3Plackback.Playback.Control.TransportModeSemantics",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/player.js",
+          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        }
+      ],
+      "status": "verified"
+    },
+    "0c1d036a-8215-4f92-8aa0-095c7e544910": {
+      "name": "::Mp3Plackback.Playback.Control.PlaybackSession",
+      "kind": "Resource",
+      "citations": [
+        {
+          "ref": "web/player.js",
+          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        }
+      ],
+      "status": "verified"
+    },
+    "4bf8a751-996d-442a-8dcb-2e2874eedd3c": {
+      "name": "::Mp3Plackback.Playback.Control.Player",
+      "kind": "Service",
+      "citations": [
+        {
+          "ref": "web/player.js",
+          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        }
+      ],
+      "status": "verified"
+    },
+    "b977b987-c2a4-4d57-94f2-b7669a014271": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi",
+      "kind": "API",
+      "citations": [],
+      "status": "uncited"
+    },
+    "742e6d1f-06a7-4857-87b4-c78e00984725": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.Open",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "5b3eda33-9428-4ddb-9029-45132c26431b": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.Pause",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "4dde3604-4842-41b8-b9f6-151558c3d5b3": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.Play",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "3c452fd8-86ee-489b-a8a0-290807c13fce": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.Seek",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "63189663-8d4d-4f27-987f-675cdddb0c53": {
+      "name": "::Mp3Plackback.Playback.Control.PlayerUi",
+      "kind": "Service",
+      "citations": [
+        {
+          "ref": "web/app.js",
+          "digest": "sha256:904cbf1aace2736c399f87c5a8ca87d4249598070a8871ba04693880b2affd5b"
+        }
+      ],
+      "status": "verified"
+    },
+    "3be660a1-93dd-425a-8b64-07aa596fbecb": {
+      "name": "::Mp3Plackback.Playback.Control.OpenFile",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "e41f82cf-cd79-48ad-a41c-54c3c415b006": {
+      "name": "::Mp3Plackback.Playback.Control.SeekTarget",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "96375eda-8803-467b-93b1-2b6f341c5533": {
+      "name": "::Mp3Plackback.Playback.Decoding",
+      "kind": "BoundedContext",
+      "citations": [],
+      "status": "uncited"
+    },
+    "783fcdad-b5c0-4f2f-9dfb-f1f671a6ec4b": {
+      "name": "::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "src/decoder/decoder.js",
+          "digest": "sha256:f181c403dcad0304ed6df1379793ea8431dc072e00b965f4752fad8f8c65b227"
+        },
+        {
+          "ref": "test/decoder.test.mjs:42-54",
+          "digest": "sha256:6da62b04ef58813f5f3e09362cf34c4b925db533fce5ab43bd6d5897733ace84"
+        }
+      ],
+      "status": "verified"
+    },
+    "5ca9d2ab-cb60-4413-a744-51cb44a7a167": {
+      "name": "::Mp3Plackback.Playback.Decoding.FrameIndexUpFront",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "src/decoder/header.js",
+          "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
+        }
+      ],
+      "status": "verified"
+    },
+    "e240d064-a5ce-48fb-bb4e-397631189a94": {
+      "name": "::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/overview-worker.js",
+          "digest": "sha256:964241a91bb09ec95341eee0ab7145bfe874114fa89868c1f7218b9b8ae4e2df"
+        }
+      ],
+      "status": "verified"
+    },
+    "70a32180-56df-42a1-8b48-e5752b3ed73c": {
+      "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "src/decoder/mp3file.js",
+          "digest": "sha256:8b942d46db2f7437eaa730d636bf5495263ff2a6db8c73a53b2fcc80b510e21e"
+        },
+        {
+          "ref": "test/decoder.test.mjs:12-28",
+          "digest": "sha256:48beaac4f172b0c119e75cc2709fd1c001bc9fd8e6d6fd94948a5cbc04d2cfbf"
+        }
+      ],
+      "status": "verified"
+    },
+    "0a1cc4d4-07f3-4516-b24d-e8d836ada10e": {
+      "name": "::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "src/decoder/header.js",
+          "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
+        },
+        {
+          "ref": "test/decoder.test.mjs:42-54",
+          "digest": "sha256:6da62b04ef58813f5f3e09362cf34c4b925db533fce5ab43bd6d5897733ace84"
+        }
+      ],
+      "status": "verified"
+    },
+    "dc803615-fbb1-4eb0-879e-2fb031ecb1d8": {
+      "name": "::Mp3Plackback.Playback.Decoding.TrackData",
+      "kind": "Resource",
+      "citations": [
+        {
+          "ref": "src/decoder/mp3file.js",
+          "digest": "sha256:8b942d46db2f7437eaa730d636bf5495263ff2a6db8c73a53b2fcc80b510e21e"
+        }
+      ],
+      "status": "verified"
+    },
+    "e60ef1a5-d043-444c-8572-e35bd10ae17b": {
+      "name": "::Mp3Plackback.Playback.Decoding.LoudnessOverview",
+      "kind": "Service",
+      "citations": [
+        {
+          "ref": "web/overview-worker.js",
+          "digest": "sha256:964241a91bb09ec95341eee0ab7145bfe874114fa89868c1f7218b9b8ae4e2df"
+        }
+      ],
+      "status": "verified"
+    },
+    "97b1f507-e2cd-4238-a2a8-114483f4462c": {
+      "name": "::Mp3Plackback.Playback.Decoding.LoudnessOverview.OverviewApi",
+      "kind": "API",
+      "citations": [],
+      "status": "uncited"
+    },
+    "fe479ab3-921f-462f-bbb8-e7c10d19a61c": {
+      "name": "::Mp3Plackback.Playback.Decoding.LoudnessOverview.OverviewApi.ComputeOverview",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "ea47cd5f-8eaa-4573-abee-574757ef6424": {
+      "name": "::Mp3Plackback.Playback.Decoding.Mp3Decoder",
+      "kind": "Service",
+      "citations": [
+        {
+          "ref": "src/decoder/mp3file.js",
+          "digest": "sha256:8b942d46db2f7437eaa730d636bf5495263ff2a6db8c73a53b2fcc80b510e21e"
+        },
+        {
+          "ref": "src/decoder/decoder.js",
+          "digest": "sha256:f181c403dcad0304ed6df1379793ea8431dc072e00b965f4752fad8f8c65b227"
+        },
+        {
+          "ref": "src/decoder/header.js",
+          "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
+        },
+        {
+          "ref": "web/decoder-worker.js",
+          "digest": "sha256:21c440e8bae212b0b5a64fa74e101b9c357b2dee944969938488a344b09055a6"
+        }
+      ],
+      "status": "verified"
+    },
+    "75357848-77d6-4f12-a23b-e4682b607349": {
+      "name": "::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi",
+      "kind": "API",
+      "citations": [],
+      "status": "uncited"
+    },
+    "022f209e-88ae-46f3-a611-4b5af3c8e0c6": {
+      "name": "::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "3b3d5aac-f9cf-4e53-96b9-b22bc8b33d94": {
+      "name": "::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "ecc8d1a4-d518-4c20-bd4d-3a53bb677d5a": {
+      "name": "::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "85cc969e-86d8-4793-bd2c-fc132c359c4e": {
+      "name": "::Mp3Plackback.Playback.Decoding.LoudnessProfile",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "7fbb1ba1-7b32-487d-9c57-3148b029befc": {
+      "name": "::Mp3Plackback.Playback.Decoding.OpenRequest",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "dcf0126a-d77f-4421-b9f8-fcea397100ba": {
+      "name": "::Mp3Plackback.Playback.Decoding.PcmChunk",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "d01bf424-0d34-498c-983b-be8df9cf5219": {
+      "name": "::Mp3Plackback.Playback.Decoding.ReadRequest",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "d3066716-72a8-49a7-81c3-839e29bb95ef": {
+      "name": "::Mp3Plackback.Playback.Decoding.SeekRequest",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "6f17d593-c40b-4212-84a8-c1e3d29b2780": {
+      "name": "::Mp3Plackback.Playback.Decoding.TrackInfo",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "811161d7-20a7-46cc-8278-dbc64a7c0b9d": {
+      "name": "::Mp3Plackback.Playback.Output",
+      "kind": "BoundedContext",
+      "citations": [],
+      "status": "uncited"
+    },
+    "a96a2246-c3d6-410c-b559-681680c425bc": {
+      "name": "::Mp3Plackback.Playback.Output.EpochFencing",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js",
+          "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        }
+      ],
+      "status": "verified"
+    },
+    "d90e0b39-64e1-4b5b-a2f7-09ae30b3a18f": {
+      "name": "::Mp3Plackback.Playback.Output.PauseKeepsQueue",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js",
+          "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        }
+      ],
+      "status": "verified"
+    },
+    "dea060d8-4aa5-473d-9ed6-f98d5ec070c2": {
+      "name": "::Mp3Plackback.Playback.Output.PositionReported",
+      "kind": "Event",
+      "citations": [],
+      "status": "uncited"
+    },
+    "a4754f5e-0a28-436d-801a-798c21147521": {
+      "name": "::Mp3Plackback.Playback.Output.HeardPosition",
+      "kind": "Resource",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js",
+          "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        }
+      ],
+      "status": "verified"
+    },
+    "685a5165-e318-4f34-b620-486ac969edef": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput",
+      "kind": "Service",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js",
+          "digest": "sha256:db0f2f860cf91fd9ef5fd7a5077b1a901b40b7ab4315f7edac178317585ec004"
+        }
+      ],
+      "status": "verified"
+    },
+    "e8b531ff-c6d1-407a-b177-7351539ed63d": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi",
+      "kind": "API",
+      "citations": [],
+      "status": "uncited"
+    },
+    "b3230698-8988-400b-b016-1a4a7134bb5b": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "d25fdd46-c1d3-4b82-86f4-52f4e967dcf3": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "df0862c9-6e9c-4916-9f59-7ae92a3c030f": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying",
+      "kind": "Operation",
+      "citations": [],
+      "status": "uncited"
+    },
+    "08e1480b-f998-4ef5-8709-eb42c89ac6b5": {
+      "name": "::Mp3Plackback.Playback.Output.FlushRequest",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "9ed8cd06-9e70-4c44-987e-576d6b878408": {
+      "name": "::Mp3Plackback.Playback.Output.PlayingFlag",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "0ec52a76-1b34-40fb-a06f-673794f2d752": {
+      "name": "::Mp3Plackback.Playback.Output.PositionReport",
+      "kind": "TypeDefinition",
+      "citations": [],
+      "status": "uncited"
+    },
+    "80504648-260c-4f69-9638-8c67c5a820cb": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3",
+      "kind": "Capability",
+      "citations": [],
+      "status": "uncited"
+    },
+    "8fd36822-3ae0-48a8-9e9b-294a7655d655": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
+      "kind": "Requirement",
+      "citations": [],
+      "status": "uncited"
+    },
+    "d18a71be-2449-42b7-9945-e1ba8b9fd76c": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference",
+      "kind": "Requirement",
+      "citations": [],
+      "status": "uncited"
+    },
+    "5d92b320-0a5f-4e61-b5cc-3687a88afb82": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+      "kind": "Requirement",
+      "citations": [],
+      "status": "uncited"
+    },
+    "979c1f36-3a2d-45c3-a8e4-fd9ff9124486": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
+      "kind": "Requirement",
+      "citations": [],
+      "status": "uncited"
+    },
+    "0a96684d-92fd-4ceb-846e-97c289e30775": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself",
+      "kind": "Requirement",
+      "citations": [],
+      "status": "uncited"
+    },
+    "a775b7bd-5a1f-4b59-933b-b61d3653d7ec": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
+      "kind": "Requirement",
+      "citations": [],
+      "status": "uncited"
+    },
+    "81bcf066-c145-45aa-b6ec-d5bc3c39a08d": {
+      "name": "::Mp3Plackback.LocalBrowser",
+      "kind": "Environment",
+      "citations": [],
+      "status": "uncited"
+    },
+    "7175e2df-84c7-4465-9268-de505d75a776": {
+      "name": "::Mp3Plackback.BrowserPlatform",
+      "kind": "ExternalSystem",
+      "citations": [],
+      "status": "uncited"
+    },
+    "216ef3a2-0f00-4ec2-90a0-401fa9576f89": {
+      "name": "::Mp3Plackback.ReferenceDecoder",
+      "kind": "ExternalSystem",
+      "citations": [],
+      "status": "uncited"
+    },
+    "d37781fe-ac6f-4d2e-ade2-120450cbfa79": {
+      "name": "::Mp3Plackback.DecoderReferenceComparison",
+      "kind": "Test",
+      "citations": [
+        {
+          "ref": "tools/compare.mjs",
+          "digest": "sha256:73c5a7f21fb1944e2e908b489b53118433b32a7ab83dff6e381ad2e700435758"
+        }
+      ],
+      "status": "verified"
+    },
+    "910c17d5-8cbc-4ce3-9f39-08b2be55367f": {
+      "name": "::Mp3Plackback.DecoderUnitTests",
+      "kind": "Test",
+      "citations": [
+        {
+          "ref": "test/decoder.test.mjs:12-28",
+          "digest": "sha256:48beaac4f172b0c119e75cc2709fd1c001bc9fd8e6d6fd94948a5cbc04d2cfbf"
+        },
+        {
+          "ref": "test/decoder.test.mjs:35-40",
+          "digest": "sha256:577903330c54fc08df6efe3e6e429b81b7ebae88567a6698b6a89f95b5cef81d"
+        },
+        {
+          "ref": "test/decoder.test.mjs:42-54",
+          "digest": "sha256:6da62b04ef58813f5f3e09362cf34c4b925db533fce5ab43bd6d5897733ace84"
+        },
+        {
+          "ref": "test/decoder.test.mjs:56-60",
+          "digest": "sha256:0b000fec6743c3779286ee585f9cbd1c507c17f5ace37cc933a131a1c7fb47ed"
+        },
+        {
+          "ref": "test/decoder.test.mjs:62-66",
+          "digest": "sha256:e2ae64f4de3369f67ffce3e5d29e009a3f9a17f823a9ecaff5b6a199f7f93633"
+        }
+      ],
+      "status": "verified"
+    },
+    "a826fd77-f08e-4656-9766-ff5ad308f4a7": {
+      "name": "::Mp3Plackback.JourneyThroughRealUi",
+      "kind": "Test",
+      "citations": [
+        {
+          "ref": "tools/e2e/journey.mjs",
+          "digest": "sha256:267b0a4b9a413ad1c3b9dcc77d6ef54a3f33b3a86e2b085b73c325e73a31480d"
+        }
+      ],
+      "status": "verified"
+    }
+  }
+}

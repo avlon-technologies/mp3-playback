@@ -60,16 +60,50 @@ Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
 | 2026-11-25 | 3 | Architect→calling→Developer | CONFORMS contract at ba71f21: 5 scenarios, a SeekWarmup business-rule claim verification (the claim spec admits only business-rule/resource-writers claims), and a deliberate-fault patch. Worktree state: ERROR ('the verifier ... does not exist at the baseline'; 'no acceptance adapter, 5 not run') | calling | relayed. Developer granted write on exactly continuum/acceptance/adapter.mjs and continuum/verifiers/seek-warmup.mjs. Ruling: no @avlon/continuum-conformance devDependency (private feed would break a clean `npm ci`); hand-written, validated result instead | continuum/acceptance/DEVELOPER-CONTRACT.md | Developer implementation, one attempt |
 | 2026-11-25 | 3 | Architect→calling | diagrams committed at 168d848 (01-structure, 02-behavior; PNG + editable SVG; verified-editable from model 188eb53; behaviour comm. exam 1.0, structure 0.69 vs 0.75 bar, 0 misleading) | calling | calling session reviewed both images. They answer the vision's architecture questions: the Player owns transport/track/epoch, PcmOutput owns the heard position, decoding is pulled on request by worker with epoch fencing, and seek rewinds ≥3 frames/≥1022 bytes to rebuild the reservoir and drop warm-up. Accepted with disclosed defects: (a) the decoder/overview return arrows are drawn dotted as 'proposed' although declared (a server-side revise failed); (b) the 'verifies' connector crosses the 'Test-only comparison' title text | continuum/diagrams/README.md | README links by the Developer |
 | 2026-11-25T13:01Z | 3 | Developer→calling | acceptance adapter (21 steps) and hand-written SeekWarmup verifier at d372f5b. The adapter work exposed a real defect, fixed in 3f4f70b (a seek during the 5 ms pause fade leaked 5 ms of new audio; position 132520 vs 132300); journey rerun 33/33; 60 tests. README architecture links at 61832ee. This resume: 31 tool calls, 6.5 min; runtime-reported subagent_tokens 812,534 (whether that is cumulative is unclear) | calling | independently confirmed: `continuum conformance check --commit d372f5b` → status CONFORMS, exit 0, executionComplete true, because [] | d372f5b | Architect: final report and closeout |
+| 2026-11-25T13:04Z | 3 | Architect→calling | final report. Observation: asynchronous git polling, every implementation revision dcc9c29..61832ee inspected; direct messaging to the Developer never reachable (the calling session relayed). Model: 3 contexts, 17 requirements/rules, compile 0/0. ADR-001..005 PROPOSED only (no lifecycle act, no adoption). Verdicts at c80076d: `conformance check` CONFORMS (60 tests, 5 scenarios, 17/17 L1, claim seek-warmup L2); `--static-only` CONFORMS; `conformance report --baseline c80076d --commit c80076d` RESULT PASS, 17 established, deliberate fault detected; Host-signed attestation 5a21335f6083… CONFORMS (continuum/conformance/final-c80076d/). d372f5b..c80076d has no code/test diff. Architect usage: 505,769 subagent tokens, 255 tool calls, 94.4 min | calling | accepted; independently re-ran `conformance check --commit c80076d` → CONFORMS, exit 0, because [] | 0dde453, 9ec397b | — |
+| 2026-11-25 | 3 | calling | the Architect's open discrepancy: a second file opened during playback lets the first play on until the second opens successfully, then cuts over (no mixing, tested). VISION said "the first stops" | calling (delegated) | ruled consistent with intent (the same rule as the bad-file recovery case); VISION.md clarified, rev 3. No code or model change | VISION.md | — |
 
 ## Architect inspections
 | Time | Impl revision inspected | Model revision covering it | Open discrepancies |
 |---|---|---|---|
+| 11:30Z–13:04Z | every revision 0f7c623 → 61832ee (one line per inspection, verbatim, in `continuum/OBSERVATIONS.md`) | model commits 1929c63, 28455ff, d22813b, 1ab846a, caf5ff3, 188eb53, 7ce65f7; evidence through 5d50d86; final c80076d | none open at close (the second-file timing was ruled consistent, VISION rev 3). Note: some OBSERVATIONS timestamps run ahead of commit times (the agent's clock was uneven); commit times are authoritative |
 
 ## Milestones
 | Milestone | Time (UTC) | Commit |
 |---|---|---|
 | First working slice: a real MP3 decodes through our own decoder and reaches audio output (human-defined, 2026-11-25) | 2026-11-25T11:54:18Z (27 min after kickoff) | 284a2d9 (engine 7727b1c, decoder dcc9c29) |
 | Full journey verification: open, play, pause, resume, seek and recovery exercised through the actual controls, plus the PCM reference comparison report | 2026-11-25T12:12:53Z (1 h 45 min after kickoff; 1 h 18 min after the first slice) | 82d0962 (docs/VERIFICATION.md) |
-| Delivery: design pass, model/diagrams/conformance, promo, README, experience report | | |
+| Delivery: design pass, model/diagrams/conformance, promo, README, experience report | 2026-11-25T13:05:05Z (product delivered; the experience report is published after this commit) | tested implementation d372f5b; architecture baseline c80076d; promo 8fe7eae; README 61832ee |
 
 ## Observations (what went well / friction / workarounds / interventions)
+
+**Durations (measured from the kickoff 11:27:35Z and commit times):** first working slice 27 min; journey verified 1 h 45 min; delivery 3 h 38 min. Promo and conformance hardening took most of the time after journey verification.
+
+**Usage (runtime-reported per agent; no cached/uncached split was exposed; the calling session's own usage is unknown):**
+- Developer: 812,534 subagent tokens (last reported figure; whether it is cumulative across resumes is unclear; an earlier report said 743,311 after 334 tool calls).
+- Architect: 505,769 subagent tokens, 255 tool calls, 94.4 min.
+- Cost: not measured.
+
+**Went well**
+- Human-defined slice in 27 min, with a real MP3 through the from-scratch decoder.
+- 38/38 PCM files within the threshold and ISO full accuracy.
+- Commit bodies carried the rationale, which the Architect used as its primary evidence.
+- Pursuing CONFORMS found two real defects: (1) a test suite that silently skipped on a clean checkout; (2) a 5 ms audio leak when seeking during the pause fade (3f4f70b).
+- The Architect refused to stretch a neighbouring test to cover a rule.
+
+**Friction**
+- Developer↔Architect messaging was unreachable, so the calling session relayed 6 handoffs.
+- The project agent types were not loadable in the launching session.
+- Claude in Chrome was not connected for any role (Playwright substitute).
+- The CONFORMS last mile was structural (scenarios + adapter + claim verifier), the same as the kilnlog report's R2.
+- The claim spec admits only business-rule claims, so DecoderMatchesReference could not be a claim.
+- The verification SDK is on a private feed (hand-written verifier).
+- A structure-diagram revise failed silently on the server (mislabelled dotted arrows remain).
+- The architecture repo cannot be checked out fully on Windows (long paths).
+
+**Human interventions**
+- Accuracy stretch goal and milestone definitions: changed criteria and the logging.
+- Commit granularity: improved commit bodies and evidence.
+- The human asked why a promo was made. It came from the pinned workflow; the calling session had not called it out prominently. Overhead without a ruling change.
+
+**Lost or preserved intent:** the vision outcome was preserved verbatim. Rev 2 (human) and rev 3 (calling, clarification) were reconciled. Nothing was weakened to pass conformance.

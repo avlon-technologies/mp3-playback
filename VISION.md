@@ -28,7 +28,7 @@ A person on their own computer who has MP3 files on local disk and wants to list
 - **A file that is not a playable MP3** (wrong format, truncated, corrupt frames, or an MPEG variant the decoder does not support): the user sees a clear message, the app does not crash or play noise, and they can open another file. Corrupt frames inside an otherwise valid file are skipped or concealed instead of ending playback.
 - **Seek while paused, seek near the end, seek to the start**: the position is honoured and the state (paused or playing) is preserved as the user would expect.
 - **Reaching the end of the track**: playback stops cleanly and the user can play again or seek back.
-- **Opening a second file during playback**: the first stops and the second becomes the current track. Audio from the two files must not mix.
+- **Opening a second file during playback**: the second becomes the current track and the first stops. Audio from the two files must not mix. *(Clarified 2026-11-25 by the calling session under delegated authority, rev 3.)* The first track may keep playing while the second file is being opened, and stops at the moment the second has opened successfully. If the second file turns out to be bad, the first keeps playing undisturbed, which is the same rule as the bad-file recovery case above.
 
 ## Scope
 

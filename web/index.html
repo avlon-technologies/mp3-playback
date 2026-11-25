@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mp3-playback</title>
+  <meta name="description" content="Play a local MP3 with a decoder written from scratch: pause, resume and seek.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5a524'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%2314110f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M12 9l12 7-12 7z" fill="var(--bg)"/></svg>
+        <span>mp3-playback</span>
+      </div>
+      <span class="tagline">Plays MP3 files with its own decoder</span>
+    </header>
+
+    <section class="card" id="stage" aria-label="Player">
+      <div id="empty" class="empty">
+        <div class="drop-art" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <h1>Play an MP3 from this computer</h1>
+        <p class="lede">Drop a file anywhere on this page, or choose one. It is decoded right here and never uploaded.</p>
+        <button class="btn primary" id="open-btn" type="button">Choose MP3 file…</button>
+      </div>
+
+      <div id="player" class="player" hidden>
+        <div class="meta">
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="artist" class="artist"></p>
+          <ul id="format" class="chips" aria-label="File format"></ul>
+        </div>
+
+        <canvas id="viz" class="viz" width="720" height="120" aria-hidden="true"></canvas>
+
+        <div class="seekrow">
+          <span id="time-current" class="time" aria-hidden="true">0:00</span>
+          <input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Seek" aria-valuetext="0:00 of 0:00">
+          <span id="time-total" class="time" aria-hidden="true">0:00</span>
+        </div>
+
+        <div class="transport">
+          <button class="btn round" id="back" type="button" aria-label="Back 10 seconds" title="Back 10 seconds (Left arrow = 5 s)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6.5 12 11V8a6 6 0 1 1-6 6H4a8 8 0 1 0 8-9z"/></svg><span>10</span>
+          </button>
+          <button class="btn play" id="play" type="button" aria-label="Play" title="Play / pause (Space)">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="btn round" id="fwd" type="button" aria-label="Forward 10 seconds" title="Forward 10 seconds (Right arrow = 5 s)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2l5 4.5L12 11V8a6 6 0 1 0 6 6h2a8 8 0 1 1-8-9z"/></svg><span>10</span>
+          </button>
+        </div>
+
+        <div class="foot-row">
+          <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+          <button class="btn ghost" id="open-another" type="button">Open another file…</button>
+        </div>
+      </div>
+
+      <div id="error" class="error" role="alert" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>
+        <div>
+          <strong id="error-title">That file can't be played</strong>
+          <p id="error-text"></p>
+          <p class="error-hint" id="error-hint"></p>
+        </div>
+        <button class="btn ghost" id="error-open" type="button">Choose another file…</button>
+      </div>
+    </section>
+
+    <p class="foot">Decoder: MPEG-1/2/2.5 Layer III, written from scratch. Audio goes straight from our decoder to your speakers.</p>
+  </main>
+
+  <div class="dropveil" id="dropveil" aria-hidden="true"><div>Drop to play</div></div>
+  <input id="file-input" type="file" accept=".mp3,audio/mpeg,audio/mp3" hidden>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

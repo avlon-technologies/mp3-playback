@@ -20,9 +20,9 @@ Narration is synthesised locally (Windows SAPI, voice "Microsoft Zira Desktop").
 
 ## Beat 3 - what changed
 
-- [00:58.97] Chorus found. No installer, no codec pack, nothing uploaded.
-- [01:06.70] Marta ticks it off, and picks up her guitar.
+- [00:58.97] Chorus found. No codec pack, and the file never leaves her computer.
+- [01:06.33] Marta ticks it off, and picks up her guitar.
 
 ## Beat 4 - the name
 
-- [01:13.16] mp3-playback. Open an MP3. Hear it. Pause, resume, jump.
+- [01:12.78] mp3-playback. Open an MP3. Hear it. Pause, resume, jump.

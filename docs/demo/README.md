@@ -1,4 +1,4 @@
-# Promo: "Find the chorus" (about 83 s, narrated)
+# Promo: "Find the chorus" (about 82 s, narrated)
 
 Files: `promo.mp4` (H.264 + AAC, 1280x720, 24 fps, soft subtitle track), `captions.vtt`, `transcript.md`, `storyboard.md`.
 Demonstrated implementation: `2e9381b` (last change to `src/`, `web/`, `server.mjs`; the app in beat 2 is that build).
@@ -26,12 +26,12 @@ node docs/demo/build.mjs mix && node docs/demo/build.mjs assemble
 Everything is paced from the measured length of each narration sentence (`plan.mjs`), so changing a sentence in `narration.json` and rerunning `build.mjs all` re-times the capture, the animation, the audio and the captions.
 Raw takes, frames and intermediate audio are written to `out/demo/` (gitignored). To replace one scene: edit its source and run its step, then `mix` and `assemble`.
 
-## Review log (what was actually checked, 82.5 s cut)
+## Review log (what was actually checked, 82.1 s cut)
 
 Run `node docs/demo/review.mjs` (writes frames to `out/demo/review/`).
 
-Machine checks, all passed: the MP4 fully decodes with no errors; H.264 1280x720 24 fps + AAC 48 kHz stereo + soft subtitle track; duration 82.51 s (within 60-90 s);
-no clipping and audible narration in every scene (max -2.2 to -4.3 dB, mean about -22 dB); all 12 caption intervals contain speech louder than the gap before them.
+Machine checks, all passed: the MP4 fully decodes with no errors; H.264 1280x720 24 fps + AAC 48 kHz stereo + soft subtitle track; duration 82.13 s (within 60-90 s);
+no clipping and audible narration in every scene (max -1.2 to -4.3 dB, mean about -22 dB); all 12 caption intervals contain speech louder than the gap before them.
 
 Frame review by the Developer (stills pulled from the final MP4): opening desk scene, the error dialog with the character's reaction, the camera dive into the laptop screen,
 the real app (open, pause with "Paused at 0:09" and a frozen time, seek click showing "Playing" at 0:43 inside the chorus), the pull-back to Marta in headphones, the tick on the sticky note with the guitar, and the title card.
@@ -39,6 +39,8 @@ The recording and the sound line up: the audio bed starts 0.3 s after the Choose
 
 Defects found and fixed during review: (1) the cross-fade filter graph hung ffmpeg, replaced by a two-step assemble; (2) a fade overlay was left opaque in scenes 3 and 4 (stills caught it);
 (3) the error dialog was drawn on a blank screen, now on top of the player window; (4) the app still on the laptop was letterboxed, now cropped to the app card.
+
+Claim review correction: beat 3 originally said "No installer, no codec pack, nothing uploaded."; "no installer" is not demonstrated (running the app needs Node and `node server.mjs`), so the line is now "Chorus found. No codec pack, and the file never leaves her computer." (supported: the page has its own decoder; the file is read locally and the upload endpoint exists only under `--test-hooks`). Only that sentence was re-synthesised; scenes 3 and 4 were re-rendered to the new timing, scene 2 (the recording) is unchanged.
 
 **Not checked by the Developer**: nobody listened to the exported cut with sound (the narrator is a basic SAPI voice and its intelligibility over the music bed was judged only by the loudness numbers above);
 caption timing was verified from the audio energy, not by watching the captions in a player; spoken claims are checked against the verified behaviour in `storyboard.md`, but the calling session has to accept the cut.

@@ -34,7 +34,7 @@ The sound under beat 2 is not a stock bed: the build replays exactly what the ap
 
 | Action | Voice | Gestures | Transition |
 |---|---|---|---|
-| Camera pulls back from the laptop (showing a still of the app) to Marta in headphones, nodding to the chorus, music notes floating from the screen. | "Chorus found. No installer, no codec pack, nothing uploaded." | happy eyes, smile, head bob on the beat, raised hand | cross-fade in from the app |
+| Camera pulls back from the laptop (showing a still of the app) to Marta in headphones, nodding to the chorus, music notes floating from the screen. | "Chorus found. No codec pack, and the file never leaves her computer." | happy eyes, smile, head bob on the beat, raised hand | cross-fade in from the app |
 | She reaches to the sticky note and ticks it; sparkles; the headphones come off, the guitar slides into her lap, she plays. | "Marta ticks it off, and picks up her guitar." | check mark draws, mouth opens (singing) | fade to the title colour |
 
 ## Beat 4: the name (1:12-1:23, title card)
@@ -43,4 +43,4 @@ The sound under beat 2 is not a stock bed: the build replays exactly what the ap
 |---|---|
 | Seven bars rise, "mp3-playback" fades up, then the line, then "Its MP3 decoder is written from scratch." | "mp3-playback. Open an MP3. Hear it. Pause, resume, jump." |
 
-Supported claims: no installer and no codec pack (a page plus its own decoder), nothing uploaded (the file never leaves the machine; the server only serves static files), "decoded by the page's own code" and "written from scratch" (`src/decoder`, no platform decoder), pause holds the position and resume continues from it, seek lands where displayed (`docs/VERIFICATION.md`, journey checks).
+Supported claims: no codec pack (the page carries its own decoder; "no installer" is NOT claimed, because running it needs Node and `node server.mjs`), the file never leaves her computer (the file is read with File.arrayBuffer and decoded in a worker; the server only serves static files, and its upload endpoint exists only under `--test-hooks`), "decoded by the page's own code" and "written from scratch" (`src/decoder`, no platform decoder), pause holds the position and resume continues from it, seek lands where displayed (`docs/VERIFICATION.md`, journey checks).

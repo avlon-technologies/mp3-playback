@@ -128,9 +128,9 @@ Files tested: ${n} (tables above). **Not supported:** Layer I/II (clear message)
 
 ## 6. Automated tests (\`npm test\`, no browser, no ffmpeg, works on a clean checkout)
 
-51 \`node --test\` tests in \`test/\`: decoder (fixtures, stored ffmpeg reference, seek exactness, corruption, tags), frame index and resync, decoder and overview worker protocols,
+58 \`node --test\` tests in \`test/\`: decoder (fixtures, stored ffmpeg reference, seek exactness, corruption, tags), frame index and resync, decoder and overview worker protocols,
 the audio output processor (queue, pause fade, flush/epoch, underrun, end of track), the playback engine with stubbed browser APIs (read-ahead, failed open, stale epochs,
-no mixing, pause/resume, seek, end of track, Play again, overview off the playback path), and the from-scratch invariant (no platform or third-party decoder in \`web/\`, \`src/\`, \`server.mjs\`).
+no mixing, pause/resume, seek, end of track, Play again, overview off the playback path), and the single-writer rule (the UI only issues requests and renders snapshots), and the from-scratch invariant (no platform or third-party decoder in \`web/\`, \`src/\`, \`server.mjs\`).
 Fixtures are committed (\`test/fixtures\`, provenance in its MANIFEST.json); a missing fixture fails the run, nothing is skipped.
 
 ## 7. Known gaps and limitations

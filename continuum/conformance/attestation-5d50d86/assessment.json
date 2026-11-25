@@ -1,0 +1,1065 @@
+{
+  "profile": "continuum-conformance-assessment/1",
+  "assessedBy": "continuum-cli 0.48.4",
+  "revision": {
+    "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+    "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8",
+    "mode": "same-commit",
+    "model": {
+      "attestation": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
+      "changeState": "sha256:8f7e6626f8e25e9d0278b05052cc75d2de59e6967135e507479b9942e59a6874",
+      "manifest": "continuum/model/mp3-plackback.adl-manifest.json"
+    },
+    "snapshot": "committed"
+  },
+  "snapshot": {
+    "kind": "commit",
+    "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+    "head": "7e13ad67bc410f67c17f95c7e9ec6d29e0d805e5",
+    "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8",
+    "workingTree": {
+      "assessed": false,
+      "tracked": null,
+      "untracked": null
+    },
+    "statement": "Committed snapshot 5d50d86, read from git."
+  },
+  "layout": {
+    "package": "continuum",
+    "packageFrom": "default",
+    "invokedFrom": ".",
+    "application": ".",
+    "applicationFrom": "the folder that holds the package",
+    "intent": "continuum",
+    "descriptor": "derived",
+    "diagnostics": []
+  },
+  "resolution": {
+    "package": "mp3.plackback",
+    "descriptor": "derived",
+    "inputs": [
+      {
+        "role": "claim",
+        "path": "continuum/verification/seek-warmup.verification.json",
+        "status": "resolved",
+        "digest": "sha256:b19beb45599bdfd0495ca6daeaad8c439b9eeb9900c1ff16a5b174b9cb9efcee"
+      },
+      {
+        "role": "decisions",
+        "path": "continuum/decisions.jsonl",
+        "status": "resolved",
+        "digest": "sha256:9b10fdbd8dd9248ca6824377041531e2d258a0e2cfd013d416c1c923b7a42407"
+      },
+      {
+        "role": "evidence",
+        "path": "continuum/evidence.json",
+        "status": "resolved",
+        "digest": "sha256:6331d0cc17f0d1cd7d4a8ccf38d66f48fc2148d970ab37008649c29bed1438b7"
+      },
+      {
+        "role": "handoff",
+        "path": "continuum/handoff.json",
+        "status": "resolved",
+        "digest": "sha256:88d6a72bd34ad41b451af33b800ff2fcf81fbacd2df091da86c55c68f43d5a30",
+        "derived": true,
+        "why": "no continuum/handoff.json at the snapshot"
+      },
+      {
+        "role": "model",
+        "path": "continuum/model/mp3-plackback.adl-manifest.json",
+        "status": "resolved",
+        "digest": "sha256:b801a8616a908c3dd5e77c558e17aa4d1e946ea6eb72c356707e9d8a44ae4c1a"
+      },
+      {
+        "role": "principles",
+        "path": "(principle registries)",
+        "status": "unretrievable",
+        "why": "principle registries are Host-kept signed records, resolved by `continuum principle resolve`; this package does not pin one"
+      }
+    ],
+    "handoff": {
+      "source": "derived",
+      "path": null,
+      "digest": "sha256:88d6a72bd34ad41b451af33b800ff2fcf81fbacd2df091da86c55c68f43d5a30",
+      "why": "no continuum/handoff.json at the snapshot",
+      "boundTo": {
+        "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+        "model": {
+          "manifest": "continuum/model/mp3-plackback.adl-manifest.json",
+          "contentDigest": "sha256:a3f5e79db64b2f8c0482e50b63115c236791ff40e0bc6f0bc151ec7e97256339",
+          "changeState": "sha256:8f7e6626f8e25e9d0278b05052cc75d2de59e6967135e507479b9942e59a6874",
+          "attestation": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b"
+        },
+        "inputs": [
+          {
+            "role": "decisions",
+            "path": "continuum/decisions.jsonl",
+            "digest": "sha256:9b10fdbd8dd9248ca6824377041531e2d258a0e2cfd013d416c1c923b7a42407"
+          },
+          {
+            "role": "model",
+            "path": "continuum/model/mp3-plackback.adl-manifest.json",
+            "digest": "sha256:b801a8616a908c3dd5e77c558e17aa4d1e946ea6eb72c356707e9d8a44ae4c1a"
+          }
+        ]
+      }
+    }
+  },
+  "sources": {
+    "static": {
+      "state": "judged"
+    },
+    "scenarios": {
+      "state": "judged"
+    },
+    "tests": {
+      "state": "judged",
+      "runner": "node-test"
+    },
+    "claims": {
+      "state": "judged",
+      "executesProjectCode": true
+    }
+  },
+  "assessment": {
+    "ok": true,
+    "surface": "continuum-platform-assessment-judgment/1",
+    "revision": {
+      "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+      "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8",
+      "mode": "same-commit",
+      "model": {
+        "attestation": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
+        "changeState": "sha256:8f7e6626f8e25e9d0278b05052cc75d2de59e6967135e507479b9942e59a6874",
+        "manifest": "continuum/model/mp3-plackback.adl-manifest.json"
+      },
+      "snapshot": "committed"
+    },
+    "status": "CONFORMS",
+    "exit": 0,
+    "contradictions": [],
+    "errors": [],
+    "gaps": [],
+    "coverage": {
+      "commitments": {
+        "total": 17,
+        "established": 17,
+        "byVerdict": {
+          "established": 17
+        },
+        "notEstablished": []
+      },
+      "static": {
+        "verified": 0,
+        "violated": 0,
+        "unverified": 4,
+        "unsupported": 1,
+        "outcome": "CONFORMS"
+      },
+      "tests": {
+        "passed": 60,
+        "failed": 0,
+        "error": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "runner": "node-test"
+      },
+      "claims": {
+        "declared": 1,
+        "judged": 1
+      }
+    },
+    "levels": {
+      "distribution": {
+        "L0": 0,
+        "L1": 0,
+        "L2": 1,
+        "L3": 0
+      },
+      "assigned": 1,
+      "unassigned": 0,
+      "rubrics": [
+        "continuum-claim-rubric/3"
+      ],
+      "statement": "Overall L2 — Verified in scope across 1 claim · 1 at L2",
+      "overall": {
+        "level": "L2",
+        "name": "Verified in scope",
+        "rubric": "continuum-claim-rubric/3"
+      }
+    },
+    "claims": [
+      {
+        "verification": "seek-warmup",
+        "claim": {
+          "language": "adl",
+          "kind": "business-rule",
+          "id": "70a32180-56df-42a1-8b48-e5752b3ed73c",
+          "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+          "statement": "::Mp3Plackback.Playback.Decoding.SeekWarmup: \"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\" — a clause of the compiled statement, applied by ::Mp3Plackback.Playback.Decoding.Mp3Decoder"
+        },
+        "rubric": "continuum-claim-rubric/3",
+        "verdict": "MATCH",
+        "level": "L2",
+        "levelName": "Verified in scope",
+        "judged": true,
+        "scope": {
+          "established": true,
+          "paths": 1,
+          "method": "lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)"
+        },
+        "binding": {
+          "model": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
+          "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+          "specDigest": "sha256:0b790ebc22fbec15f292c595cc6d36c93754960d241c8c11353b7308c7253d81",
+          "rubric": "continuum-claim-rubric/3"
+        },
+        "judgmentDigest": "sha256:0fce935af45eec4f2e06e918ba9fd492a0d92091f961ed518544e20c91f7fb73",
+        "evidence": {
+          "results": 4,
+          "passed": 4
+        },
+        "evidenceState": {
+          "state": "observed"
+        },
+        "earnedBy": {
+          "level": "L2",
+          "reasons": [
+            "scope established (1 path(s)), each checked by passing executed/formal verification; allowed, rejected, boundary behaviour checked"
+          ],
+          "evidence": [
+            {
+              "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+              "by": [
+                {
+                  "check": "seek-start-allowed",
+                  "kind": "case",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "method": "executed-function-call",
+                  "polarity": "allowed"
+                },
+                {
+                  "check": "seek-start-boundary",
+                  "kind": "case",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "method": "executed-function-call",
+                  "polarity": "boundary"
+                },
+                {
+                  "check": "seek-start-rejected",
+                  "kind": "case",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "method": "executed-function-call",
+                  "polarity": "rejected"
+                }
+              ]
+            }
+          ]
+        },
+        "sensitivity": {
+          "required": [
+            "boundary-shift",
+            "rule-bypass"
+          ],
+          "removedByScope": [
+            {
+              "class": "concurrent-race",
+              "by": "scope.concurrency: false",
+              "why": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
+            }
+          ],
+          "classes": [
+            {
+              "class": "boundary-shift",
+              "required": true,
+              "met": false
+            },
+            {
+              "class": "rule-bypass",
+              "required": true,
+              "met": true
+            }
+          ]
+        },
+        "materialExclusions": [
+          {
+            "what": "concurrent execution",
+            "removes": "concurrent-race",
+            "by": "scope.concurrency: false",
+            "why": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
+          },
+          {
+            "what": "the Player, the worker protocol and the audio output",
+            "removes": null,
+            "by": "boundary.excludes",
+            "why": "the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests"
+          },
+          {
+            "what": "files with corrupt or missing frames before the target",
+            "removes": null,
+            "by": "boundary.excludes",
+            "why": "damage handling is the rule TimelinePreservedAcrossDamage, not this clause"
+          }
+        ],
+        "limits": [
+          "assumed (A1-fixtures): Each check decodes a committed fixture from test/fixtures with a new Mp3Reader and a new continuous decode as the reference.",
+          "concurrent execution is outside the verified scope (scope.concurrency: false)",
+          "outside the boundary: files with corrupt or missing frames before the target — damage handling is the rule TimelinePreservedAcrossDamage, not this clause",
+          "outside the boundary: the Player, the worker protocol and the audio output — the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests",
+          "sensitivity is demonstrated only for the violation classes boundary-shift, rule-bypass: another way of violating the claim is not covered"
+        ],
+        "next": {
+          "action": "raise-level",
+          "level": "L3",
+          "detail": "violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "source": "static",
+        "state": "judged",
+        "next": null
+      },
+      {
+        "source": "scenarios",
+        "state": "judged",
+        "next": null
+      },
+      {
+        "source": "tests",
+        "state": "judged",
+        "runner": "node-test",
+        "next": null
+      },
+      {
+        "source": "claims",
+        "state": "judged",
+        "executesProjectCode": true,
+        "next": null
+      }
+    ],
+    "gates": null,
+    "governance": [],
+    "headline": {
+      "kind": "none",
+      "text": "every source ran, every commitment is established and every declared claim has a level",
+      "detail": null,
+      "next": {
+        "action": "raise-level",
+        "level": "L3",
+        "detail": "violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere"
+      }
+    },
+    "evaluator": {
+      "coverage": "continuum-coverage/2",
+      "rubric": "continuum-claim-rubric/3",
+      "subjects": true
+    },
+    "subjects": [
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Control.BoundedReadAhead",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/engine.test.mjs › read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario failed-open-leaves-track: when player.open-bad-file, audio.run",
+          "test test/engine.test.mjs › a failed open leaves the current track playing and untouched",
+          "test test/engine.test.mjs › opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Control.SingleWriterTransportState",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/ui-single-writer.test.mjs › the UI is wired to the Player only through its public methods and a change listener",
+          "test test/ui-single-writer.test.mjs › each UI action issues exactly the matching Player request and nothing else",
+          "test test/ui-single-writer.test.mjs › Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)",
+          "test test/ui-single-writer.test.mjs › the UI never assigns, defines or deletes anything on the Player",
+          "test test/ui-single-writer.test.mjs › the UI reads the Player only through snapshot(), info/duration guards and its public methods",
+          "test test/ui-single-writer.test.mjs › what the UI shows is a pure function of the latest snapshot (no state copy that could drift)",
+          "test test/ui-single-writer.test.mjs › static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Control.TransportModeSemantics",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario seek-lands-and-keeps-mode: when player.seek, audio.run, player.pause, player.seek, audio.run",
+          "test test/engine.test.mjs › seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
+          "test test/engine.test.mjs › integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+          "test test/engine.test.mjs › integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused",
+          "test test/engine.test.mjs › play() resumes a suspended AudioContext (autoplay policy) and tells the output to play"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/decoder.test.mjs › corrupt frames are concealed and playback continues to the end"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Decoding.FrameIndexUpFront",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/index.test.mjs › the frame index is complete before any audio is decoded",
+          "test test/index.test.mjs › index entries are contiguous valid frames with their main_data_begin (CBR and VBR)",
+          "test test/index.test.mjs › scanFile resynchronises over leading garbage and trailing garbage"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/engine.test.mjs › the loudness overview runs in its own worker and never blocks or alters playback",
+          "test test/worker-overview.test.mjs › progress messages grow to a complete 480-bucket loudness profile",
+          "test test/worker-overview.test.mjs › an unusable file is reported as failed, not thrown"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "parts": [
+          {
+            "verification": "seek-warmup",
+            "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one",
+            "verdict": "MATCH",
+            "level": "L2",
+            "rubric": "continuum-claim-rubric/3",
+            "counts": "shown"
+          }
+        ],
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/decoder.test.mjs › seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+          "test test/index.test.mjs › seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank",
+          "test test/worker-decoder.test.mjs › seek then read starts exactly at the target sample with the same audio as continuous decode"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/decoder.test.mjs › corrupt frames are concealed and playback continues to the end",
+          "test test/index.test.mjs › bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
+        "language": "adl",
+        "kind": "requirement",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario failed-open-leaves-track: when player.open-bad-file, audio.run",
+          "test test/decoder.test.mjs › non-MP3 data is rejected with a clear error",
+          "test test/decoder.test.mjs › corrupt frames are concealed and playback continues to the end",
+          "test test/decoder.test.mjs › truncated file plays what is there and says it is cut off",
+          "test test/decoder.test.mjs › Layer II is reported as unsupported",
+          "test test/engine.test.mjs › a failed open leaves the current track playing and untouched",
+          "test test/engine.test.mjs › bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported",
+          "test test/index.test.mjs › a file with no usable audio is refused with a typed error and a human message",
+          "test test/worker-decoder.test.mjs › opening unusable data answers with a typed error and the request id"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference",
+        "language": "adl",
+        "kind": "requirement",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/decoder.test.mjs › PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)",
+          "test test/reference.test.mjs › reference metrics exist for every fixture and record a passing comparison",
+          "test test/reference.test.mjs › decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+        "language": "adl",
+        "kind": "requirement",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario pause-holds-position: when player.pause, audio.run",
+          "scenario resume-continues-from-pause: when player.resume, audio.run",
+          "test test/engine.test.mjs › integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held",
+          "test test/engine.test.mjs › integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+          "test test/worklet.test.mjs › pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
+        "language": "adl",
+        "kind": "requirement",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario seek-lands-and-keeps-mode: when player.seek, audio.run, player.pause, player.seek, audio.run",
+          "test test/decoder.test.mjs › seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+          "test test/engine.test.mjs › integrated: tracks never mix after opening a second file or after a seek",
+          "test test/engine.test.mjs › seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
+          "test test/engine.test.mjs › integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+          "test test/worker-decoder.test.mjs › seek then read starts exactly at the target sample with the same audio as continuous decode"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself",
+        "language": "adl",
+        "kind": "requirement",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "test test/from-scratch.test.mjs › shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder",
+          "test test/from-scratch.test.mjs › the only audio output primitive in the page is an AudioWorklet fed with our PCM"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
+        "language": "adl",
+        "kind": "requirement",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario tracks-never-mix: when player.open, late-chunk.deliver, audio.run",
+          "test test/engine.test.mjs › integrated: tracks never mix after opening a second file or after a seek",
+          "test test/engine.test.mjs › opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Output.EpochFencing",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario seek-lands-and-keeps-mode: when player.seek, audio.run, player.pause, player.seek, audio.run",
+          "scenario tracks-never-mix: when player.open, late-chunk.deliver, audio.run",
+          "test test/engine.test.mjs › stale-epoch chunks and stale position reports are dropped",
+          "test test/engine.test.mjs › integrated: tracks never mix after opening a second file or after a seek",
+          "test test/worklet.test.mjs › flush drops the queue and old chunks; chunks of a stale epoch are ignored"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      },
+      {
+        "profile": "continuum-assessment-subject/1",
+        "subject": "::Mp3Plackback.Playback.Output.PauseKeepsQueue",
+        "language": "adl",
+        "kind": "business-rule",
+        "source": "model",
+        "rubric": "continuum-claim-rubric/3",
+        "coverage": "established",
+        "verdict": "MATCH",
+        "level": "L1",
+        "levelName": "Supported",
+        "evidenceState": {
+          "state": "observed"
+        },
+        "basis": [
+          "scenario pause-holds-position: when player.pause, audio.run",
+          "scenario resume-continues-from-pause: when player.resume, audio.run",
+          "test test/engine.test.mjs › integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held",
+          "test test/worklet.test.mjs › pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues"
+        ],
+        "next": {
+          "level": "L2",
+          "action": "declare-claim",
+          "missing": [
+            "no scope is established: no specification states which paths can affect it, so no path is shown to be every path",
+            "no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows",
+            "the scenario run records the steps it executed, not the code paths it reached"
+          ]
+        }
+      }
+    ],
+    "subjectLevels": {
+      "over": "subjects",
+      "subjects": 17,
+      "distribution": {
+        "L0": 0,
+        "L1": 17,
+        "L2": 0,
+        "L3": 0
+      },
+      "rubrics": [
+        "continuum-claim-rubric/3"
+      ],
+      "overall": {
+        "level": "L1",
+        "name": "Supported",
+        "rubric": "continuum-claim-rubric/3",
+        "rule": "the lowest level across every subject"
+      }
+    },
+    "digest": "sha256:b9430a4a26aa288171daa7bcf31ac6e51472edf23ebe8cd84b6973c9dba0d92e"
+  },
+  "timing": {
+    "elapsedMs": 6297,
+    "processors": 8,
+    "stages": [
+      {
+        "stage": "static (checkout, facts, handoff)",
+        "startMs": 878,
+        "ms": 1018,
+        "busyProcessors": 4.7,
+        "freeMemoryMb": 2063
+      },
+      {
+        "stage": "install",
+        "startMs": 2391,
+        "ms": 943,
+        "busyProcessors": 4.9,
+        "freeMemoryMb": 1997,
+        "status": "installed"
+      },
+      {
+        "stage": "tests",
+        "startMs": 3460,
+        "ms": 577,
+        "busyProcessors": 6.9,
+        "freeMemoryMb": 1983
+      },
+      {
+        "stage": "scenarios",
+        "startMs": 4038,
+        "ms": 143,
+        "busyProcessors": 4.4,
+        "freeMemoryMb": 1985
+      },
+      {
+        "stage": "claims",
+        "startMs": 4181,
+        "ms": 651,
+        "busyProcessors": 4,
+        "freeMemoryMb": 1987,
+        "runs": 2,
+        "atOnce": 2
+      }
+    ],
+    "host": [
+      {
+        "operation": "conformance.judge",
+        "startMs": 1271,
+        "ms": 133,
+        "answered": true
+      },
+      {
+        "operation": "model.compile",
+        "startMs": 1347,
+        "ms": 413,
+        "answered": true
+      },
+      {
+        "operation": "behaviour.preview",
+        "startMs": 1761,
+        "ms": 132,
+        "answered": true
+      },
+      {
+        "operation": "conformance.judgeReport",
+        "startMs": 5067,
+        "ms": 240,
+        "answered": true
+      },
+      {
+        "operation": "conformance.attest",
+        "startMs": 5748,
+        "ms": 549,
+        "answered": true
+      }
+    ]
+  },
+  "deprecated": [
+    {
+      "field": "assessment.subjectLevels.overall",
+      "since": "0.44.0",
+      "why": "a level belongs to one requirement, rule or scoped claim; this aggregate is not the application's conformance level and is no longer presented. Read the status, the coverage counts and each subject's own level."
+    },
+    {
+      "field": "assessment.levels.overall",
+      "since": "0.44.0",
+      "why": "a level belongs to one requirement, rule or scoped claim; this aggregate is not the application's conformance level and is no longer presented. Read the status, the coverage counts and each subject's own level."
+    },
+    {
+      "field": "assessment.levels.statement",
+      "since": "0.44.0",
+      "why": "a level belongs to one requirement, rule or scoped claim; this aggregate is not the application's conformance level and is no longer presented. Read the status, the coverage counts and each subject's own level."
+    }
+  ],
+  "attestation": {
+    "space": "sha256:4c76205d64452156222ce04a2c0ecf5f21998b32d049b8ca791dd21fa1fdaa85",
+    "id": "sha256:5d6efae4eb68f49eae2a84617195348ede1ae75ee2882347f230e58241c6e2fa",
+    "idempotent": false,
+    "line": "{\"at\":\"2026-11-25T13:02:36.558Z\",\"attestation\":{\"alg\":\"ES256\",\"kid\":\"decisions-dev-2026-11-04\",\"sig\":\"ZNmveYgsiQqB23NuN-kS8oBHS3kXcJ5b8XscoSEh9RJBCSeesWTxevMgyN8hCC9LFvGoY_qOal409rbb6kyoNw\"},\"id\":\"sha256:5d6efae4eb68f49eae2a84617195348ede1ae75ee2882347f230e58241c6e2fa\",\"previous\":null,\"profile\":\"continuum-conformance-attestation-record/2\",\"requester\":{\"issuer\":\"https://login.microsoftonline.com/f7ef9e19-20fa-47ac-91dd-47890978afe8/v2.0\",\"kind\":\"principal\",\"profile\":\"continuum-requester/1\",\"subject\":\"2605c7a8-5120-4edb-98cc-76d563601c0f\",\"tenant\":\"f7ef9e19-20fa-47ac-91dd-47890978afe8\",\"via\":\"bearer\"},\"seq\":1,\"space\":\"sha256:4c76205d64452156222ce04a2c0ecf5f21998b32d049b8ca791dd21fa1fdaa85\",\"statement\":{\"evidence\":[{\"digest\":\"sha256:50ca6161b28eb6f2a0c8908203ee5bf1d35eda01dcac164ebcf2f67bd873bd46\",\"name\":\"report/challenges/seek-keeps-warmup-samples/verification/seek-warmup/observations.json\"},{\"digest\":\"sha256:efe499fa30afa7eeee387d929158c7c81e26f04270276859e3209ee5b49064e8\",\"name\":\"report/challenges/seek-keeps-warmup-samples/verification/seek-warmup/result.json\"},{\"digest\":\"sha256:88d6a72bd34ad41b451af33b800ff2fcf81fbacd2df091da86c55c68f43d5a30\",\"name\":\"report/derived/handoff.json\"},{\"digest\":\"sha256:a6bae0886db21e6331c2f306fc7985125f1ecc51dc565b3a9043053cfad19f5c\",\"name\":\"report/junit.xml\"},{\"digest\":\"sha256:c3abdc9fb3303b05eca9aff51588bcc80e6b4b4a43a3c168c4445c7bbdbe9220\",\"name\":\"report/report.json\"},{\"digest\":\"sha256:bbcdb3f7827b1b92e647c052cbf1b476d996d1c3b242798675876d14aed1bdf9\",\"name\":\"report/scenario-results.json\"},{\"digest\":\"sha256:79d3ffbec3e5fc3739508ac73515179bdb5e65e20b87630174315d4f878590d7\",\"name\":\"report/scenarios.json\"},{\"digest\":\"sha256:662dc87f3d0981575a19926c62b4c23e7d537f10b2d7afa5dd9b7bf7bca50f1a\",\"name\":\"report/verification-results.json\"},{\"digest\":\"sha256:4c93c7f311ed7833f029aec79d1617eb5524583146060bfac110fe28bdac2c67\",\"name\":\"report/verification/seek-warmup/observations.json\"},{\"digest\":\"sha256:c27ac0728b7b7cd1931b8ae117d059046c4a7ab0868d6f8264053321b6d6e9d1\",\"name\":\"report/verification/seek-warmup/result.json\"}],\"judgment\":{\"claims\":[{\"claim\":{\"id\":\"70a32180-56df-42a1-8b48-e5752b3ed73c\",\"kind\":\"business-rule\",\"language\":\"adl\",\"name\":\"::Mp3Plackback.Playback.Decoding.SeekWarmup\",\"statement\":\"::Mp3Plackback.Playback.Decoding.SeekWarmup: \\\"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\\\" — a clause of the compiled statement, applied by ::Mp3Plackback.Playback.Decoding.Mp3Decoder\"},\"evidence\":{\"passed\":4,\"results\":4},\"judgmentDigest\":\"sha256:0fce935af45eec4f2e06e918ba9fd492a0d92091f961ed518544e20c91f7fb73\",\"level\":\"L2\",\"rubric\":\"continuum-claim-rubric/3\",\"scope\":{\"established\":true,\"method\":\"lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)\",\"paths\":1},\"specDigest\":\"sha256:0b790ebc22fbec15f292c595cc6d36c93754960d241c8c11353b7308c7253d81\",\"verdict\":\"MATCH\",\"verification\":\"seek-warmup\"}],\"commitments\":[{\"commitment\":\"::Mp3Plackback.Playback.Control.BoundedReadAhead\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Control.SingleWriterTransportState\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Control.TransportModeSemantics\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Decoding.FrameIndexUpFront\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Decoding.SeekWarmup\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Output.EpochFencing\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.Output.PauseKeepsQueue\",\"kind\":\"business-rule\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable\",\"kind\":\"requirement\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference\",\"kind\":\"requirement\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition\",\"kind\":\"requirement\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition\",\"kind\":\"requirement\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself\",\"kind\":\"requirement\",\"verdict\":\"established\"},{\"commitment\":\"::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix\",\"kind\":\"requirement\",\"verdict\":\"established\"}],\"contradictions\":[],\"coverage\":{\"claims\":{\"declared\":1,\"judged\":1},\"commitments\":{\"byVerdict\":{\"established\":17},\"established\":17,\"notEstablished\":[],\"total\":17},\"static\":{\"outcome\":\"CONFORMS\",\"unsupported\":1,\"unverified\":4,\"verified\":0,\"violated\":0},\"tests\":{\"blocked\":0,\"error\":0,\"failed\":0,\"passed\":60,\"runner\":\"node-test\",\"skipped\":0}},\"digest\":\"sha256:b9430a4a26aa288171daa7bcf31ac6e51472edf23ebe8cd84b6973c9dba0d92e\",\"errors\":[],\"evaluator\":{\"coverage\":\"continuum-coverage/2\",\"rubric\":\"continuum-claim-rubric/3\",\"subjects\":true},\"evidence\":[{\"next\":null,\"source\":\"static\",\"state\":\"judged\"},{\"next\":null,\"source\":\"scenarios\",\"state\":\"judged\"},{\"next\":null,\"runner\":\"node-test\",\"source\":\"tests\",\"state\":\"judged\"},{\"executesProjectCode\":true,\"next\":null,\"source\":\"claims\",\"state\":\"judged\"}],\"governance\":[],\"incomplete\":[],\"levels\":{\"assigned\":1,\"distribution\":{\"L0\":0,\"L1\":0,\"L2\":1,\"L3\":0},\"overall\":{\"level\":\"L2\",\"name\":\"Verified in scope\",\"rubric\":\"continuum-claim-rubric/3\"},\"rubrics\":[\"continuum-claim-rubric/3\"],\"statement\":\"Overall L2 — Verified in scope across 1 claim · 1 at L2\",\"unassigned\":0},\"static\":{\"byStatus\":{\"unsupported\":1,\"unverified\":4,\"verified\":0,\"violated\":0},\"outcome\":\"CONFORMS\",\"violated\":[]},\"status\":\"CONFORMS\",\"subjectLevels\":{\"distribution\":{\"L0\":0,\"L1\":17,\"L2\":0,\"L3\":0},\"over\":\"subjects\",\"overall\":{\"level\":\"L1\",\"name\":\"Supported\",\"rubric\":\"continuum-claim-rubric/3\",\"rule\":\"the lowest level across every subject\"},\"rubrics\":[\"continuum-claim-rubric/3\"],\"subjects\":17},\"subjects\":[{\"basis\":[\"test test/engine.test.mjs › read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Control.BoundedReadAhead\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario failed-open-leaves-track: when player.open-bad-file, audio.run\",\"test test/engine.test.mjs › a failed open leaves the current track playing and untouched\",\"test test/engine.test.mjs › opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/ui-single-writer.test.mjs › the UI is wired to the Player only through its public methods and a change listener\",\"test test/ui-single-writer.test.mjs › each UI action issues exactly the matching Player request and nothing else\",\"test test/ui-single-writer.test.mjs › Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)\",\"test test/ui-single-writer.test.mjs › the UI never assigns, defines or deletes anything on the Player\",\"test test/ui-single-writer.test.mjs › the UI reads the Player only through snapshot(), info/duration guards and its public methods\",\"test test/ui-single-writer.test.mjs › what the UI shows is a pure function of the latest snapshot (no state copy that could drift)\",\"test test/ui-single-writer.test.mjs › static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Control.SingleWriterTransportState\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario seek-lands-and-keeps-mode: when player.seek, audio.run, player.pause, player.seek, audio.run\",\"test test/engine.test.mjs › seek keeps the play/pause mode, clamps to the track, and flushes with the target position\",\"test test/engine.test.mjs › integrated: seek while paused is silent, holds the target, and Play starts exactly there\",\"test test/engine.test.mjs › integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused\",\"test test/engine.test.mjs › play() resumes a suspended AudioContext (autoplay policy) and tells the output to play\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Control.TransportModeSemantics\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/decoder.test.mjs › corrupt frames are concealed and playback continues to the end\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/index.test.mjs › the frame index is complete before any audio is decoded\",\"test test/index.test.mjs › index entries are contiguous valid frames with their main_data_begin (CBR and VBR)\",\"test test/index.test.mjs › scanFile resynchronises over leading garbage and trailing garbage\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Decoding.FrameIndexUpFront\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/engine.test.mjs › the loudness overview runs in its own worker and never blocks or alters playback\",\"test test/worker-overview.test.mjs › progress messages grow to a complete 480-bucket loudness profile\",\"test test/worker-overview.test.mjs › an unusable file is reported as failed, not thrown\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/decoder.test.mjs › seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)\",\"test test/index.test.mjs › seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank\",\"test test/worker-decoder.test.mjs › seek then read starts exactly at the target sample with the same audio as continuous decode\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"parts\":[{\"clause\":\"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\",\"counts\":\"shown\",\"level\":\"L2\",\"rubric\":\"continuum-claim-rubric/3\",\"verdict\":\"MATCH\",\"verification\":\"seek-warmup\"}],\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Decoding.SeekWarmup\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/decoder.test.mjs › corrupt frames are concealed and playback continues to the end\",\"test test/index.test.mjs › bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario failed-open-leaves-track: when player.open-bad-file, audio.run\",\"test test/decoder.test.mjs › non-MP3 data is rejected with a clear error\",\"test test/decoder.test.mjs › corrupt frames are concealed and playback continues to the end\",\"test test/decoder.test.mjs › truncated file plays what is there and says it is cut off\",\"test test/decoder.test.mjs › Layer II is reported as unsupported\",\"test test/engine.test.mjs › a failed open leaves the current track playing and untouched\",\"test test/engine.test.mjs › bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported\",\"test test/index.test.mjs › a file with no usable audio is refused with a typed error and a human message\",\"test test/worker-decoder.test.mjs › opening unusable data answers with a typed error and the request id\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"requirement\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/decoder.test.mjs › PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)\",\"test test/reference.test.mjs › reference metrics exist for every fixture and record a passing comparison\",\"test test/reference.test.mjs › decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"requirement\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario pause-holds-position: when player.pause, audio.run\",\"scenario resume-continues-from-pause: when player.resume, audio.run\",\"test test/engine.test.mjs › integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held\",\"test test/engine.test.mjs › integrated: seek while paused is silent, holds the target, and Play starts exactly there\",\"test test/worklet.test.mjs › pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"requirement\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario seek-lands-and-keeps-mode: when player.seek, audio.run, player.pause, player.seek, audio.run\",\"test test/decoder.test.mjs › seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)\",\"test test/engine.test.mjs › integrated: tracks never mix after opening a second file or after a seek\",\"test test/engine.test.mjs › seek keeps the play/pause mode, clamps to the track, and flushes with the target position\",\"test test/engine.test.mjs › integrated: seek while paused is silent, holds the target, and Play starts exactly there\",\"test test/worker-decoder.test.mjs › seek then read starts exactly at the target sample with the same audio as continuous decode\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"requirement\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition\",\"verdict\":\"MATCH\"},{\"basis\":[\"test test/from-scratch.test.mjs › shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder\",\"test test/from-scratch.test.mjs › the only audio output primitive in the page is an AudioWorklet fed with our PCM\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"requirement\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario tracks-never-mix: when player.open, late-chunk.deliver, audio.run\",\"test test/engine.test.mjs › integrated: tracks never mix after opening a second file or after a seek\",\"test test/engine.test.mjs › opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"requirement\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario seek-lands-and-keeps-mode: when player.seek, audio.run, player.pause, player.seek, audio.run\",\"scenario tracks-never-mix: when player.open, late-chunk.deliver, audio.run\",\"test test/engine.test.mjs › stale-epoch chunks and stale position reports are dropped\",\"test test/engine.test.mjs › integrated: tracks never mix after opening a second file or after a seek\",\"test test/worklet.test.mjs › flush drops the queue and old chunks; chunks of a stale epoch are ignored\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Output.EpochFencing\",\"verdict\":\"MATCH\"},{\"basis\":[\"scenario pause-holds-position: when player.pause, audio.run\",\"scenario resume-continues-from-pause: when player.resume, audio.run\",\"test test/engine.test.mjs › integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held\",\"test test/worklet.test.mjs › pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues\"],\"coverage\":\"established\",\"evidenceState\":{\"state\":\"observed\"},\"kind\":\"business-rule\",\"language\":\"adl\",\"level\":\"L1\",\"levelName\":\"Supported\",\"next\":{\"action\":\"declare-claim\",\"level\":\"L2\",\"missing\":[\"no scope is established: no specification states which paths can affect it, so no path is shown to be every path\",\"no allowed, rejected and boundary cases are declared: the scenarios state outcomes, not which polarity each case shows\",\"the scenario run records the steps it executed, not the code paths it reached\"]},\"profile\":\"continuum-assessment-subject/1\",\"rubric\":\"continuum-claim-rubric/3\",\"source\":\"model\",\"subject\":\"::Mp3Plackback.Playback.Output.PauseKeepsQueue\",\"verdict\":\"MATCH\"}],\"surface\":\"continuum-platform-assessment-judgment/1\"},\"profile\":\"continuum-conformance-attestation/1\",\"rubrics\":[\"continuum-claim-rubric/3\"],\"subject\":{\"architecture\":{\"descriptor\":\"derived\",\"inputs\":[{\"digest\":\"sha256:b19beb45599bdfd0495ca6daeaad8c439b9eeb9900c1ff16a5b174b9cb9efcee\",\"path\":\"continuum/verification/seek-warmup.verification.json\",\"role\":\"claim\",\"status\":\"resolved\"},{\"digest\":\"sha256:9b10fdbd8dd9248ca6824377041531e2d258a0e2cfd013d416c1c923b7a42407\",\"path\":\"continuum/decisions.jsonl\",\"role\":\"decisions\",\"status\":\"resolved\"},{\"digest\":\"sha256:6331d0cc17f0d1cd7d4a8ccf38d66f48fc2148d970ab37008649c29bed1438b7\",\"path\":\"continuum/evidence.json\",\"role\":\"evidence\",\"status\":\"resolved\"},{\"derived\":true,\"digest\":\"sha256:88d6a72bd34ad41b451af33b800ff2fcf81fbacd2df091da86c55c68f43d5a30\",\"path\":\"continuum/handoff.json\",\"role\":\"handoff\",\"status\":\"resolved\",\"why\":\"no continuum/handoff.json at the snapshot\"},{\"digest\":\"sha256:b801a8616a908c3dd5e77c558e17aa4d1e946ea6eb72c356707e9d8a44ae4c1a\",\"path\":\"continuum/model/mp3-plackback.adl-manifest.json\",\"role\":\"model\",\"status\":\"resolved\"},{\"path\":\"(principle registries)\",\"role\":\"principles\",\"status\":\"unretrievable\",\"why\":\"principle registries are Host-kept signed records, resolved by `continuum principle resolve`; this package does not pin one\"}],\"model\":{\"attestation\":\"sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b\",\"changeState\":\"sha256:8f7e6626f8e25e9d0278b05052cc75d2de59e6967135e507479b9942e59a6874\",\"manifest\":\"continuum/model/mp3-plackback.adl-manifest.json\"},\"package\":\"mp3.plackback\",\"source\":{\"commit\":\"5d50d865a56a996cf265b19a06e41a33e431d7c3\",\"tree\":\"c7c25c075f98815db4665f6e7eed31e989ec78d8\"}},\"implementation\":{\"commit\":\"5d50d865a56a996cf265b19a06e41a33e431d7c3\",\"snapshot\":\"committed\",\"tree\":\"c7c25c075f98815db4665f6e7eed31e989ec78d8\"},\"package\":\"mp3.plackback\",\"repository\":\"root:0f7c6231eed8e81cf923da1ec69fac367ac32de6\"},\"toolchain\":{\"cli\":\"0.48.4\"}}}\n",
+    "kid": "decisions-dev-2026-11-04"
+  },
+  "out": "C:\\Users\\kangm\\AppData\\Local\\Temp\\attest",
+  "execution": {
+    "complete": true,
+    "incomplete": [],
+    "application": {
+      "dir": ".",
+      "from": "the folder that holds the package"
+    },
+    "setup": {
+      "status": "installed",
+      "dir": ".",
+      "manager": "npm",
+      "lockfile": "package-lock.json",
+      "command": "npm ci --no-audit --no-fund",
+      "ms": 943
+    },
+    "sources": {
+      "static": {
+        "result": "passed",
+        "outcome": "CONFORMS",
+        "complete": true
+      },
+      "scenarios": {
+        "result": "passed",
+        "complete": true,
+        "total": 5,
+        "counts": {
+          "passed": 5,
+          "failed": 0,
+          "error": 0,
+          "not-run": 0
+        },
+        "adapter": "continuum/acceptance/adapter.mjs",
+        "dir": "."
+      },
+      "tests": {
+        "result": "passed",
+        "runner": "node-test",
+        "script": "node --test \"test/**/*.test.mjs\"",
+        "dir": ".",
+        "counts": {
+          "passed": 60,
+          "failed": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "complete": true
+      },
+      "claims": {
+        "result": "passed",
+        "declared": 1,
+        "complete": true
+      }
+    },
+    "retries": []
+  },
+  "conclusion": {
+    "status": "CONFORMS",
+    "exit": 0,
+    "executionComplete": true,
+    "kinds": [],
+    "because": []
+  },
+  "evidenceGaps": {
+    "scenariosWithoutVerifies": [],
+    "scenariosVerifyingNoCommitment": [],
+    "commitmentsWithoutEvidence": [],
+    "tests": {
+      "ran": 60,
+      "evidenceMap": "continuum/evidence.json",
+      "commitmentsWithPinnedTests": 17,
+      "commitmentsWithUnpinnedCitations": 0,
+      "commitments": 17
+    }
+  }
+}

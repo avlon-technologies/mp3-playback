@@ -1,1 +1,15 @@
-{"type":"module"}
+{
+  "name": "mp3-playback",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plays local MP3 files with a from-scratch Layer III decoder",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "compare": "node tools/compare.mjs testdata/generated/*.mp3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

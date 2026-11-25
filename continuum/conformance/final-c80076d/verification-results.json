@@ -3,7 +3,7 @@
     "name": "seek-warmup",
     "declaration": {
       "path": "continuum/verification/seek-warmup.verification.json",
-      "digest": "sha256:b19beb45599bdfd0495ca6daeaad8c439b9eeb9900c1ff16a5b174b9cb9efcee"
+      "digest": "sha256:af0f4fccaaf19a99293ba673b91631f708cf0b16e30f5035abd11174946f8e7e"
     },
     "verifies": [
       "::Mp3Plackback.Playback.Decoding.SeekWarmup"
@@ -11,7 +11,7 @@
     "expectationDeclared": "After a seek the first sample the decoder delivers is exactly the requested sample, and it equals the sample a continuous decode produces at that position: the warm-up output is decoded and discarded, never delivered.",
     "run": {
       "exit": 0,
-      "ms": 287
+      "ms": 285
     },
     "result": {
       "path": "verification/seek-warmup/result.json"
@@ -33,8 +33,8 @@
       ]
     },
     "implementation": {
-      "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-      "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8"
+      "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+      "tree": "906c09764c532de05a6f69bb82e45744fab4ce6f"
     },
     "expectation": {
       "statement": "\"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\" - one clause, not the whole rule",
@@ -75,8 +75,8 @@
         "version": "1"
       },
       "boundTo": {
-        "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-        "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8",
+        "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+        "tree": "906c09764c532de05a6f69bb82e45744fab4ce6f",
         "attestation": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
         "spec": {
           "id": "seek-warmup",
@@ -159,7 +159,7 @@
         ]
       },
       "scope": {
-        "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader (assigns this.next or this.drop); each is an entry point.",
+        "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader at a requested sample, i.e. assigns this.next or this.drop a computed target; each is an entry point. The constructor (initial position) and read() (advances and consumes the drop count) only initialise or consume that state and are not entry points; the first read without a seek calls seek(0).",
         "concurrency": false,
         "concurrencyStatement": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
       },
@@ -269,13 +269,13 @@
       {
         "id": "seek-keeps-warmup-samples",
         "baseline": {
-          "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-          "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8"
+          "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+          "tree": "906c09764c532de05a6f69bb82e45744fab4ce6f"
         },
         "variant": {
-          "commit": "0f2cb69dd467dfb31bf47a1417aeeb6f4cc35b2d",
-          "tree": "43ebb583e8d6d78db68f733f027f1154e01fa5f7",
-          "parent": "5d50d865a56a996cf265b19a06e41a33e431d7c3"
+          "commit": "9ea23f8036c276d97a9b77f360bbef5b53f924e5",
+          "tree": "aff8f399c31909d11093988a1fd108041c4f5515",
+          "parent": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032"
         },
         "change": {
           "patch": "continuum/challenges/seek-keeps-warmup-samples.patch",
@@ -291,8 +291,8 @@
             "version": "1"
           },
           "boundTo": {
-            "commit": "0f2cb69dd467dfb31bf47a1417aeeb6f4cc35b2d",
-            "tree": "43ebb583e8d6d78db68f733f027f1154e01fa5f7",
+            "commit": "9ea23f8036c276d97a9b77f360bbef5b53f924e5",
+            "tree": "aff8f399c31909d11093988a1fd108041c4f5515",
             "attestation": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
             "spec": {
               "id": "seek-warmup",

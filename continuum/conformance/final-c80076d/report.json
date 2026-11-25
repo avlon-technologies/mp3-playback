@@ -2,10 +2,10 @@
   "profile": "continuum-conformance-report/0",
   "experimental": true,
   "assessedBy": "continuum-cli 0.48.4",
-  "at": "2026-11-25T13:02:13.703Z",
+  "at": "2026-11-25T13:03:28.794Z",
   "question": "did the implementation at the commit build the architecture accepted at the baseline?",
   "baseline": {
-    "rev": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+    "rev": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
     "intent": "continuum",
     "handoff": {
       "digest": "sha256:88d6a72bd34ad41b451af33b800ff2fcf81fbacd2df091da86c55c68f43d5a30",
@@ -53,7 +53,7 @@
     "scenariosFrom": "continuum/acceptance/"
   },
   "implementation": {
-    "rev": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+    "rev": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
     "package": "continuum",
     "application": ".",
     "adapter": "continuum/acceptance/adapter.mjs",
@@ -63,7 +63,7 @@
       "manager": "npm",
       "lockfile": "package-lock.json",
       "command": "npm ci --no-audit --no-fund",
-      "ms": 700
+      "ms": 790
     },
     "adapterLoaded": {
       "loaded": true,
@@ -100,14 +100,14 @@
     },
     "tests": {
       "status": "ran",
-      "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
+      "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
       "source": "assessor",
       "script": "node --test \"test/**/*.test.mjs\"",
       "exit": 0,
-      "ms": 558,
+      "ms": 524,
       "junit": {
         "path": "junit.xml",
-        "digest": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+        "digest": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
       },
       "totals": {
         "passed": 60,
@@ -146,8 +146,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -186,8 +186,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)",
@@ -197,8 +197,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -237,8 +237,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "each UI action issues exactly the matching Player request and nothing else",
@@ -248,8 +248,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)",
@@ -259,8 +259,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "the UI never assigns, defines or deletes anything on the Player",
@@ -270,8 +270,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "the UI reads the Player only through snapshot(), info/duration guards and its public methods",
@@ -281,8 +281,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "what the UI shows is a pure function of the latest snapshot (no state copy that could drift)",
@@ -292,8 +292,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state",
@@ -303,8 +303,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -343,8 +343,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
@@ -354,8 +354,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused",
@@ -365,8 +365,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "play() resumes a suspended AudioContext (autoplay policy) and tells the output to play",
@@ -376,8 +376,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -410,8 +410,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -446,8 +446,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "index entries are contiguous valid frames with their main_data_begin (CBR and VBR)",
@@ -457,8 +457,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "scanFile resynchronises over leading garbage and trailing garbage",
@@ -468,8 +468,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -504,8 +504,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "progress messages grow to a complete 480-bucket loudness profile",
@@ -515,8 +515,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "an unusable file is reported as failed, not thrown",
@@ -526,8 +526,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -562,8 +562,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank",
@@ -573,8 +573,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
@@ -584,8 +584,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -631,8 +631,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap",
@@ -642,8 +642,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -688,8 +688,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "integrated: tracks never mix after opening a second file or after a seek",
@@ -699,8 +699,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "flush drops the queue and old chunks; chunks of a stale epoch are ignored",
@@ -710,8 +710,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -756,8 +756,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues",
@@ -767,8 +767,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -807,8 +807,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "corrupt frames are concealed and playback continues to the end",
@@ -818,8 +818,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "truncated file plays what is there and says it is cut off",
@@ -829,8 +829,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "Layer II is reported as unsupported",
@@ -840,8 +840,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "a failed open leaves the current track playing and untouched",
@@ -851,8 +851,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported",
@@ -862,8 +862,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "a file with no usable audio is refused with a typed error and a human message",
@@ -873,8 +873,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "opening unusable data answers with a typed error and the request id",
@@ -884,8 +884,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -927,8 +927,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "reference metrics exist for every fixture and record a passing comparison",
@@ -938,8 +938,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)",
@@ -949,8 +949,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -1001,8 +1001,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
@@ -1012,8 +1012,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues",
@@ -1023,8 +1023,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -1070,8 +1070,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "integrated: tracks never mix after opening a second file or after a seek",
@@ -1081,8 +1081,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
@@ -1092,8 +1092,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
@@ -1103,8 +1103,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
@@ -1114,8 +1114,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -1156,8 +1156,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "the only audio output primitive in the page is an AudioWorklet fed with our PCM",
@@ -1167,8 +1167,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -1213,8 +1213,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             },
             {
               "name": "opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)",
@@ -1224,8 +1224,8 @@
               "outcome": "passed",
               "ran": "passed",
               "reason": null,
-              "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-              "junit": "sha256:fdf02fb32d21f568d21a10a3b139dcda0d3ab39fe55b01c9b97c8d740e3cb383"
+              "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+              "junit": "sha256:082519e8dbfc1973f836454f3828235e144d1cb75852942163054a689fab2aab"
             }
           ]
         },
@@ -1263,7 +1263,7 @@
       "spec": {
         "id": "seek-warmup",
         "version": "1",
-        "digest": "sha256:0b790ebc22fbec15f292c595cc6d36c93754960d241c8c11353b7308c7253d81"
+        "digest": "sha256:fcbc4f5da042500c0356bf49c4abcb972da9d6a1b071d4207864f18632975a39"
       },
       "model": {
         "attestation": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
@@ -1271,8 +1271,8 @@
         "compiled": "passed"
       },
       "implementation": {
-        "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-        "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8"
+        "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+        "tree": "906c09764c532de05a6f69bb82e45744fab4ce6f"
       },
       "claim": {
         "language": "adl",
@@ -1318,10 +1318,10 @@
       },
       "binding": {
         "model": "sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b",
-        "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-        "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8",
+        "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+        "tree": "906c09764c532de05a6f69bb82e45744fab4ce6f",
         "spec": "seek-warmup@1",
-        "specDigest": "sha256:0b790ebc22fbec15f292c595cc6d36c93754960d241c8c11353b7308c7253d81",
+        "specDigest": "sha256:fcbc4f5da042500c0356bf49c4abcb972da9d6a1b071d4207864f18632975a39",
         "rubric": "continuum-claim-rubric/3",
         "configuration": {
           "node": "v24.22.1",
@@ -1528,7 +1528,7 @@
                   "why": "matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
                 },
                 "reasons": [
-                  "seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at 5d50d865a56a and failed at the variant: sensitive to rule-bypass",
+                  "seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at c80076d4c6f4 and failed at the variant: sensitive to rule-bypass",
                   "the deliberate fault continuum/challenges/seek-keeps-warmup-samples.patch was detected: seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
                 ]
               }
@@ -1577,19 +1577,19 @@
             "reason": "startsAtTarget is false, expected true"
           },
           "baseline": {
-            "commit": "5d50d865a56a996cf265b19a06e41a33e431d7c3",
-            "tree": "c7c25c075f98815db4665f6e7eed31e989ec78d8"
+            "commit": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032",
+            "tree": "906c09764c532de05a6f69bb82e45744fab4ce6f"
           },
           "variant": {
-            "commit": "0f2cb69dd467dfb31bf47a1417aeeb6f4cc35b2d",
-            "tree": "43ebb583e8d6d78db68f733f027f1154e01fa5f7",
-            "parent": "5d50d865a56a996cf265b19a06e41a33e431d7c3"
+            "commit": "9ea23f8036c276d97a9b77f360bbef5b53f924e5",
+            "tree": "aff8f399c31909d11093988a1fd108041c4f5515",
+            "parent": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032"
           },
           "relationshipVerified": true,
           "variantResult": {
             "verdict": "MISMATCH",
             "level": null,
-            "judgmentDigest": "sha256:83fbf5787eff3643dc9451f22166c3e42f3ba5070e410c234aada4cea87e3043",
+            "judgmentDigest": "sha256:e986d688528bae886673602c36c7d757a1f5b9375c04ec9370af731ba4ef18d1",
             "counterexamples": [
               {
                 "check": "seek-start-allowed",
@@ -1615,7 +1615,7 @@
           },
           "qualifies": true,
           "reasons": [
-            "seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at 5d50d865a56a and failed at the variant: sensitive to rule-bypass",
+            "seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at c80076d4c6f4 and failed at the variant: sensitive to rule-bypass",
             "the deliberate fault continuum/challenges/seek-keeps-warmup-samples.patch was detected: seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
           ],
           "class": "rule-bypass"
@@ -1630,13 +1630,13 @@
           "src/decoder/mp3file.js#Mp3Reader.seek"
         ],
         "unresolved": [],
-        "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader (assigns this.next or this.drop); each is an entry point.",
+        "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader at a requested sample, i.e. assigns this.next or this.drop a computed target; each is an entry point. The constructor (initial position) and read() (advances and consumes the drop count) only initialise or consume that state and are not entry points; the first read without a seek calls seek(0).",
         "concurrency": false
       },
       "declarations": {
         "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one",
         "boundary": "Mp3Reader.seek followed by Mp3Reader.read on the committed fixtures in test/fixtures, one reader at a time, in one process, compared with a continuous decode of the same file.",
-        "scopeDiscovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader (assigns this.next or this.drop); each is an entry point.",
+        "scopeDiscovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader at a requested sample, i.e. assigns this.next or this.drop a computed target; each is an entry point. The constructor (initial position) and read() (advances and consumes the drop count) only initialise or consume that state and are not entry points; the first read without a seek calls seek(0).",
         "checks": [
           {
             "id": "seek-scope",
@@ -1748,13 +1748,13 @@
           "violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere"
         ]
       },
-      "judgmentDigest": "sha256:0fce935af45eec4f2e06e918ba9fd492a0d92091f961ed518544e20c91f7fb73",
+      "judgmentDigest": "sha256:7a384cd08e692866d41fefed811e20a939c7cdf5bdfd354a4ad8ec1e9cae8736",
       "judged": true,
       "informational": true,
       "ran": {
         "declaration": {
           "path": "continuum/verification/seek-warmup.verification.json",
-          "digest": "sha256:b19beb45599bdfd0495ca6daeaad8c439b9eeb9900c1ff16a5b174b9cb9efcee"
+          "digest": "sha256:af0f4fccaaf19a99293ba673b91631f708cf0b16e30f5035abd11174946f8e7e"
         },
         "verifier": {
           "name": "seek-warmup",
@@ -1763,7 +1763,7 @@
         },
         "run": {
           "exit": 0,
-          "ms": 287
+          "ms": 285
         },
         "result": {
           "path": "verification/seek-warmup/result.json"
@@ -1772,9 +1772,9 @@
           {
             "id": "seek-keeps-warmup-samples",
             "variant": {
-              "commit": "0f2cb69dd467dfb31bf47a1417aeeb6f4cc35b2d",
-              "tree": "43ebb583e8d6d78db68f733f027f1154e01fa5f7",
-              "parent": "5d50d865a56a996cf265b19a06e41a33e431d7c3"
+              "commit": "9ea23f8036c276d97a9b77f360bbef5b53f924e5",
+              "tree": "aff8f399c31909d11093988a1fd108041c4f5515",
+              "parent": "c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032"
             },
             "change": {
               "patch": "continuum/challenges/seek-keeps-warmup-samples.patch",
@@ -1862,12 +1862,12 @@
     "independence": "scenarios and runner are the assessor's and are read at the baseline; step bindings, tests and their citations are the implementation's"
   },
   "overhead": {
-    "ms": 4600,
-    "checkoutMs": 208,
-    "setupMs": 700,
-    "scenarioMs": 165,
-    "testsMs": 558,
-    "verificationMs": 616,
+    "ms": 4327,
+    "checkoutMs": 240,
+    "setupMs": 790,
+    "scenarioMs": 142,
+    "testsMs": 524,
+    "verificationMs": 618,
     "concurrency": {
       "jobs": 3,
       "from": "default",
@@ -1875,7 +1875,7 @@
       "verifierRuns": 2,
       "isolation": "checkouts",
       "checkouts": 2,
-      "checkoutsMs": 396,
+      "checkoutsMs": 418,
       "retries": []
     },
     "timing": {
@@ -1883,32 +1883,32 @@
       "stages": [
         {
           "stage": "install",
-          "startMs": 1841,
-          "ms": 701,
-          "busyProcessors": 4.9,
-          "freeMemoryMb": 2104,
+          "startMs": 1745,
+          "ms": 791,
+          "busyProcessors": 5.1,
+          "freeMemoryMb": 2350,
           "status": "installed"
         },
         {
           "stage": "tests",
-          "startMs": 2841,
-          "ms": 601,
-          "busyProcessors": 6.7,
-          "freeMemoryMb": 2059
+          "startMs": 2697,
+          "ms": 586,
+          "busyProcessors": 6.4,
+          "freeMemoryMb": 2339
         },
         {
           "stage": "scenarios",
-          "startMs": 3443,
-          "ms": 172,
-          "busyProcessors": 4,
-          "freeMemoryMb": 2092
+          "startMs": 3283,
+          "ms": 144,
+          "busyProcessors": 3.2,
+          "freeMemoryMb": 2348
         },
         {
           "stage": "claims",
-          "startMs": 3615,
-          "ms": 616,
-          "busyProcessors": 3.9,
-          "freeMemoryMb": 2152,
+          "startMs": 3427,
+          "ms": 618,
+          "busyProcessors": 3.2,
+          "freeMemoryMb": 2360,
           "runs": 2,
           "atOnce": 2
         }
@@ -1916,31 +1916,31 @@
       "host": [
         {
           "operation": "model.compile",
-          "startMs": 952,
-          "ms": 125,
+          "startMs": 863,
+          "ms": 97,
           "answered": true
         },
         {
           "operation": "behaviour.preview",
-          "startMs": 1077,
-          "ms": 101,
+          "startMs": 960,
+          "ms": 144,
           "answered": true
         },
         {
           "operation": "conformance.judgeReport",
-          "startMs": 4451,
-          "ms": 146,
+          "startMs": 4185,
+          "ms": 139,
           "answered": true
         }
       ],
       "verifierRunMs": [
         {
           "run": "seek-warmup",
-          "ms": 287
+          "ms": 285
         },
         {
           "run": "seek-warmup, fault seek-keeps-warmup-samples",
-          "ms": 244
+          "ms": 274
         }
       ]
     }

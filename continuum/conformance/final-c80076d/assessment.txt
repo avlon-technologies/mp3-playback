@@ -1,10 +1,10 @@
-MP3.PLACKBACK - 5d50d86 - CONFORMS
+MP3.PLACKBACK - c80076d - CONFORMS
 SIGNED ATTESTATION RECORDED
 
   New signed record added to the package's attestation record.
 
-  Attestation   5d6efae4eb68... - line 1 of the package's record
-  Recorded      2026-11-25 13:02 UTC
+  Attestation   5a21335f6083... - line 2 of the package's record
+  Recorded      2026-11-25 13:03 UTC
   Signed by     Continuum Host continuum.dev.avlon.ca - key decisions-dev-2026-11-04
   Requested by  2605c7a8-5120-4edb-98cc-76d563601c0f (https://login.microsoftonline.com/f7ef9e19-20fa-47ac-91dd-47890978afe8/v2.0)
   Signature     verified here against the Host's published key
@@ -24,9 +24,9 @@ Next actions
   Then assess again (add --worktree to include uncommitted and untracked files):
     continuum conformance check
 
-Attestation 5d6efae4eb68... recorded (rubric v3).
-Signed record: C:\Users\kangm\AppData\Local\Temp\attest\attestation.jsonl
+Attestation 5a21335f6083... recorded (rubric v3).
+Signed record: C:\Users\kangm\AppData\Local\Temp\at2\attestation.jsonl
 Compare a later revision with it:
-  continuum conformance check --since C:\Users\kangm\AppData\Local\Temp\attest\attestation.jsonl
-Assessment: C:\Users\kangm\AppData\Local\Temp\attest\assessment.json
+  continuum conformance check --since C:\Users\kangm\AppData\Local\Temp\at2\attestation.jsonl
+Assessment: C:\Users\kangm\AppData\Local\Temp\at2\assessment.json
 Details: --verbose - Machine-readable report: --json

@@ -1,8 +1,8 @@
-CONFORMANCE REPORT (continuum-conformance-report/0, experimental) — continuum-cli 0.48.4, 2026-11-25T13:02:13.703Z
+CONFORMANCE REPORT (continuum-conformance-report/0, experimental) — continuum-cli 0.48.4, 2026-11-25T13:03:28.794Z
   question     did the implementation at the commit build the architecture accepted at the baseline?
-  baseline     5d50d865a56a  mp3.plackback changeState sha256:8f7e6626f8e25e9d0278b05052cc75d2de59e6967135e507479b9942e59a6874  (5 acceptance scenario(s) from continuum/acceptance/, handoff sha256:88d6a72bd34a…)
+  baseline     c80076d4c6f4  mp3.plackback changeState sha256:8f7e6626f8e25e9d0278b05052cc75d2de59e6967135e507479b9942e59a6874  (5 acceptance scenario(s) from continuum/acceptance/, handoff sha256:88d6a72bd34a…)
   handoff      derived for this report (no continuum/handoff.json at the snapshot); nothing was written to the repository
-  commit       5d50d865a56a  application (repository root)  setup installed (npm ci --no-audit --no-fund)
+  commit       c80076d4c6f4  application (repository root)  setup installed (npm ci --no-audit --no-fund)
   tests        ran — 60 passed (exit 0; "node --test "test/**/*.test.mjs"")
   test map     continuum/evidence.json (70 element(s))
   adapter      continuum/acceptance/adapter.mjs — binds 21 step(s)
@@ -118,7 +118,7 @@ CONFORMANCE REPORT (continuum-conformance-report/0, experimental) — continuum-
   CLAIM ATTESTATION (experimental, informational — never sets the exit; continuum-claim-attestation/0)
   1 claim · 1 at L2
   model     sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b
-  commit    5d50d865a56a996cf265b19a06e41a33e431d7c3
+  commit    c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032
   rubric    continuum-claim-rubric/3: L0 — Assessed · L1 — Supported · L2 — Verified in scope · L3 — Violation-sensitive
   claim set 1 claim, the claims this report includes — not the model's full set of requirements and obligations:
             · ADL 70a32180-56df-42a1-8b48-e5752b3ed73c ::Mp3Plackback.Playback.Decoding.SeekWarmup (seek-warmup)
@@ -141,25 +141,25 @@ CONFORMANCE REPORT (continuum-conformance-report/0, experimental) — continuum-
                evidence  verification/seek-warmup/result.json
                          4 result(s): 4 counted pass, 0 fail, 0 unresolved, 0 conflicted
                model     sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b (compile passed)
-               commit    5d50d865a56a996cf265b19a06e41a33e431d7c3 tree c7c25c075f98815db4665f6e7eed31e989ec78d8
-               spec      seek-warmup@1 sha256:0b790ebc22fbec15f292c595cc6d36c93754960d241c8c11353b7308c7253d81
+               commit    c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032 tree 906c09764c532de05a6f69bb82e45744fab4ce6f
+               spec      seek-warmup@1 sha256:fcbc4f5da042500c0356bf49c4abcb972da9d6a1b071d4207864f18632975a39
                verifier  seek-warmup 1 sha256:a63a3073f374f62204a3a0830bd03e40ee7131453d359ef71fbf30e4fe3be694 (0.3 s)
                scope     ESTABLISHED · 1 in-scope path(s) · lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)
                  · src/decoder/mp3file.js#Mp3Reader.seek
                challenge QUALIFIED · seek-keeps-warmup-samples (deliberate-fault)
                  change   continuum/challenges/seek-keeps-warmup-samples.patch sha256:706694d878d167bcacc86169e9e1f79acaa5b56b8dc7bd6b88c38fd38324d427 → src/decoder/mp3file.js
-                 variant  0f2cb69dd467dfb31bf47a1417aeeb6f4cc35b2d tree 43ebb583e8d6d78db68f733f027f1154e01fa5f7 (parent 5d50d865a56a996cf265b19a06e41a33e431d7c3); relationship verified
+                 variant  9ea23f8036c276d97a9b77f360bbef5b53f924e5 tree aff8f399c31909d11093988a1fd108041c4f5515 (parent c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032); relationship verified
                  expects  seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek: "startsAtTarget is false, expected true"
                  detected seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true
-                 seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at 5d50d865a56a and failed at the variant: sensitive to rule-bypass
+                 seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at c80076d4c6f4 and failed at the variant: sensitive to rule-bypass
                  the deliberate fault continuum/challenges/seek-keeps-warmup-samples.patch was detected: seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true
                GAP       L3 — Violation-sensitive needs: violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere
                L0 met      Assessed: judged: the claim resolved in the model compiled at sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b; evidence observed
                L1 met      Supported: seek-start-allowed (executed-function-call) passed on src/decoder/mp3file.js#Mp3Reader.seek; seek-start-rejected (executed-function-call) passed on src/decoder/mp3file.js#Mp3Reader.seek
                L2 met      Verified in scope: scope established (1 path(s)), each checked by passing executed/formal verification; allowed, rejected, boundary behaviour checked
                L3 not met  Violation-sensitive: violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere
-               bound to  model sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b · commit 5d50d865a56a996cf265b19a06e41a33e431d7c3 · seek-warmup@1 sha256:0b790ebc22fbec15f292c595cc6d36c93754960d241c8c11353b7308c7253d81 · continuum-claim-rubric/3 · configuration sha256:8ebbe38ced65fdd52c8229d32b3147999494a5d80394e18b8d944535ba352dcc
-               judgment  sha256:0fce935af45eec4f2e06e918ba9fd492a0d92091f961ed518544e20c91f7fb73
+               bound to  model sha256:11ad4ed3c108ae719896b3dfe1d54dd0bd91418c731526f2e0edf53f65393b8b · commit c80076d4c6f4faace7ab2fcdf6fcdf19b7f4c032 · seek-warmup@1 sha256:fcbc4f5da042500c0356bf49c4abcb972da9d6a1b071d4207864f18632975a39 · continuum-claim-rubric/3 · configuration sha256:8ebbe38ced65fdd52c8229d32b3147999494a5d80394e18b8d944535ba352dcc
+               judgment  sha256:7a384cd08e692866d41fefed811e20a939c7cdf5bdfd354a4ad8ec1e9cae8736
 
   RESULT       PASS (exit 0)
 
@@ -181,4 +181,4 @@ CONFORMANCE REPORT (continuum-conformance-report/0, experimental) — continuum-
                whether a declared verifier checks what it says it checks: its method, coverage and uncovered paths are relayed as it states them; a deployment-level outcome is the verifier's statement, never this report's
                attempts that left no record: a refused act journals nothing, so the record shows what happened, not what was prevented (scenarios assert refusals)
                a journal the adapter misreports, beyond the completeness check against reported states; paths no scenario drove
-  time         4.6 s (checkout 0.2 s, setup 0.7 s, scenarios 0.2 s, tests 0.6 s, verification 0.6 s)
+  time         4.3 s (checkout 0.2 s, setup 0.8 s, scenarios 0.1 s, tests 0.5 s, verification 0.6 s)

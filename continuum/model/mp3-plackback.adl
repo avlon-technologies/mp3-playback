@@ -56,6 +56,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       record ReadRequest v1 #d01bf424-0d34-498c-983b-be8df9cf5219 { epoch: int64, frames: int32 }
       record SeekRequest v1 #d3066716-72a8-49a7-81c3-839e29bb95ef { epoch: int64, sample: int64 }
       record PcmChunk v1 #dcf0126a-d77f-4421-b9f8-fcea397100ba { epoch: int64, startSample: int64, left: list(float64), right: optional(list(float64)), done: boolean, concealedFrames: int64 }
+      record LoudnessProfile v1 #85cc969e-86d8-4793-bd2c-fc132c359c4e { fraction: float64, rmsBuckets: list(float64) }
       record OpenRequest v1 #7fbb1ba1-7b32-487d-9c57-3148b029befc { fileBytes: list(int32) }
 
       business-rule ConcealCorruptFrames #783fcdad-b5c0-4f2f-9dfb-f1f671a6ec4b {
@@ -69,6 +70,10 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       }
       business-rule FrameIndexUpFront #5ca9d2ab-cb60-4413-a744-51cb44a7a167 {
         statement "Opening a file scans every frame header once to build a frame offset index (resynchronising past garbage, ID3 and tags); seek targets are resolved through that index and the Xing/Info/LAME tag only trims gapless delay and padding."
+      }
+
+      business-rule OverviewNeverBlocksPlayback #e240d064-a5ce-48fb-bb4e-397631189a94 {
+        statement "The waveform overview of the seek bar is computed by a separate worker from its own copy of the file bytes, using the same from-scratch decoder; playback never waits for it, and the player ignores an overview failure."
       }
 
       resource TrackData #dc803615-fbb1-4eb0-879e-2fb031ecb1d8 [cache] {
@@ -87,6 +92,16 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
           operation OpenTrack #022f209e-88ae-46f3-a611-4b5af3c8e0c6 { in = OpenRequest out = TrackInfo }
           operation SeekTo #ecc8d1a4-d518-4c20-bd4d-3a53bb677d5a { in = SeekRequest }
           operation ReadChunk #3b3d5aac-f9cf-4e53-96b9-b22bc8b33d94 { in = ReadRequest out = PcmChunk }
+        }
+      }
+      service LoudnessOverview #e60ef1a5-d043-444c-8572-e35bd10ae17b {
+        desc "The overview worker (web/overview-worker.js): decodes the whole file in the background with src/decoder and reports a 480-bucket loudness profile, progressively, for the seek-bar waveform. Purely visual."
+        realizes: Playback.ListenToLocalMp3
+        satisfies: Playback.ListenToLocalMp3.ShippedPathDecodesItself
+        applies: OverviewNeverBlocksPlayback
+        deployedAs: ::Mp3Plackback.OverviewWorker
+        api OverviewApi #97b1f507-e2cd-4238-a2a8-114483f4462c {
+          operation ComputeOverview #fe479ab3-921f-462f-bbb8-e7c10d19a61c { in = OpenRequest out = LoudnessProfile }
         }
       }
     }
@@ -160,7 +175,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
         satisfies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.TracksNeverMix
         applies: SingleWriterTransportState, OpenReplacesOnlyOnSuccess, BoundedReadAhead, ::Mp3Plackback.Playback.Output.EpochFencing
         subscribesTo: ::Mp3Plackback.Playback.Output.PositionReported
-        invokes: ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying
+        invokes: ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying, ::Mp3Plackback.Playback.Decoding.LoudnessOverview.OverviewApi.ComputeOverview
         writes: PlaybackSession
         reads: PlaybackSession
         dependsOn: BrowserPlatform
@@ -188,6 +203,9 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
   }
   deployable DecoderWorker #5e2662cc-a8c4-4eaf-b8d8-39c064881b4a {
     desc "A dedicated Worker per opened file, running the decoder."
+  }
+  deployable OverviewWorker #edc16b81-1ae7-4cd4-87b9-3c0b3553dafc {
+    desc "A second dedicated Worker per opened file that computes the loudness overview."
   }
   deployable PcmWorklet #02291ba1-ccae-485e-9a73-526057755be9 {
     desc "The AudioWorklet global scope on the audio rendering thread."

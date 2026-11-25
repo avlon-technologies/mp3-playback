@@ -1,0 +1,10 @@
+{
+  "l3-sin1k0db.bit": {
+    "skip": [[0, 3456]],
+    "why": "Stream starts mid-reservoir (first frames reference bytes that are not in the file). We conceal the first 2 frames as silence; ffmpeg partially decodes them. Metric excludes the first 3 frames."
+  },
+  "l3-he_mode.bit": {
+    "skip": [[0, 11520], [126720, 147456]],
+    "why": "Channel mode changes mono/dual/stereo/joint mid-stream. Mono frames are played as dual mono at full level; ffmpeg -ac 2 mixes mono down by -3 dB (ratio 0.7071 measured), a reference convention, not a decoding difference. Metric excludes the mono frames."
+  }
+}

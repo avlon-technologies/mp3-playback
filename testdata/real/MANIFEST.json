@@ -1,0 +1,45 @@
+{
+ "note": "Real-world recordings from Wikimedia Commons; licence per file. Binaries not committed.",
+ "files": [
+  {
+   "file": "medley_1921_recording.mp3",
+   "title": "Medley (Oh me! Oh my!, Two little girls in blue, Dolly) 1921 recording",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Medley_(Oh_me!_Oh_my!,_Two_little_girls_in_blue,_Dolly)_1921_recording.mp3",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Medley_%28Oh_me%21_Oh_my%21%2C_Two_little_girls_in_blue%2C_Dolly%29_1921_recording.mp3",
+   "bytes": 1337699,
+   "sha256": "9e4ed9f2c8281befd47ab72f808451e2d05d4e64913650ca06152cbf45a3c68a",
+   "fetched": "2026-11-25"
+  },
+  {
+   "file": "amethyst_to_be_free.mp3",
+   "title": "Amethyst - To be free",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amethyst-tobefree.mp3",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Amethyst-tobefree.mp3",
+   "bytes": 1976837,
+   "sha256": "7d777862eb89ff8fdebd00c331414289a7ec6fb2ee54fa5b850fcdb8af57c28f",
+   "fetched": "2026-11-25"
+  },
+  {
+   "file": "caspian_tern_xc432679.mp3",
+   "title": "Hydroprogne caspia - Caspian Tern XC432679",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hydroprogne_caspia_-_Caspian_Tern_XC432679.mp3",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Hydroprogne_caspia_-_Caspian_Tern_XC432679.mp3",
+   "bytes": 623869,
+   "sha256": "eb63c2bad7e85922a6842813961f0689cc8d797a7edb9d4246e08ada1665a4a8",
+   "fetched": "2026-11-25"
+  },
+  {
+   "file": "lb_jarretelle1.mp3",
+   "title": "Lb-jarretelle1 (spoken word)",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lb-jarretelle1.mp3",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Lb-jarretelle1.mp3",
+   "bytes": 23823,
+   "sha256": "44a2f31da787ae4925f9c5cea5c108a4ca39c4d815ce79f1ebc58774e6f3b3a1",
+   "fetched": "2026-11-25"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "generator": "tools/make-testdata.py",
+ "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "files": [
+  {
+   "file": "fx_stereo_44k_cbr128_joint.mp3",
+   "description": "stereo 44.1 kHz CBR 128 joint stereo, 3 s",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "128k"
+   ],
+   "sha256": "48acd74e90e895aea0459f6475b568bdc4624f17c4af4a890d603acddf6916bd",
+   "bytes": 48944
+  },
+  {
+   "file": "fx_stereo_44k_vbr_v2.mp3",
+   "description": "stereo 44.1 kHz VBR (Xing header + TOC), 3 s",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-q:a",
+    "2"
+   ],
+   "sha256": "c6ab628bd7686fd8e1f83b6750a49b3d770b3357e4553c6564756619ee51a89b",
+   "bytes": 85012
+  },
+  {
+   "file": "fx_mono_44k_cbr32.mp3",
+   "description": "mono 44.1 kHz CBR 32 (deep bit reservoir), 3 s",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "32k"
+   ],
+   "sha256": "32d38f9ebe9015c088b969854e88cbe0365e4b5d5ebfee14a7989972296a9f78",
+   "bytes": 12347
+  },
+  {
+   "file": "fx_stereo_22k_cbr64.mp3",
+   "description": "MPEG-2 stereo 22.05 kHz CBR 64, 3 s",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "64k"
+   ],
+   "sha256": "e4ef55a1624e201e29fc1414ce595ce3f8f80fb20ebbd28bad53ed3efec1c488",
+   "bytes": 24702
+  },
+  {
+   "file": "fx_mono_24k_cbr32.mp3",
+   "description": "MPEG-2 mono 24 kHz CBR 32, 2 s (has a committed ffmpeg reference PCM)",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "32k"
+   ],
+   "sha256": "6fa6da83e063f6d83653be33f7ebe29978f81a75f9af56b339524872239bb4ef",
+   "bytes": 8492
+  },
+  {
+   "file": "fx_stereo_44k_cbr128_id3.mp3",
+   "description": "ID3v2.3 + ID3v1 tags, 3 s",
+   "source": "synthetic (tools/make-testdata.py), encoded with libmp3lame via ffmpeg",
+   "encoder_args": [
+    "-b:a",
+    "128k",
+    "-id3v2_version",
+    "3",
+    "-write_id3v1",
+    "1",
+    "-metadata",
+    "title=Test Tone Piece",
+    "-metadata",
+    "artist=mp3-playback fixtures"
+   ],
+   "sha256": "47f30a7e5d5cbb1e3aafcbec1668b229985fd4cbee1a0cff32d10fcd5f4bbf50",
+   "bytes": 49132
+  }
+ ]
+}

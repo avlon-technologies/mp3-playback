@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate deterministic test MP3s with a REAL encoder (libmp3lame inside an ffmpeg build; test-only tool).
 
-Usage: python tools/make-testdata.py [ffmpeg-path]
+Usage: python tools/make-testdata.py [ffmpeg-path]            -> testdata/generated (17 files, gitignored)
+       python tools/make-testdata.py --fixtures [ffmpeg-path]  -> test/fixtures (tiny files committed for the unit tests)
 Source audio is synthesised (seeded, deterministic): harmonic notes with envelopes, a chirp, noise,
 and sharp percussive transients (which make the encoder choose short/start/stop blocks).
 Output: testdata/generated/*.mp3 plus testdata/generated/MANIFEST.json (provenance + sha256).
@@ -9,8 +10,10 @@ Output: testdata/generated/*.mp3 plus testdata/generated/MANIFEST.json (provenan
 import json, hashlib, os, subprocess, sys, wave
 import numpy as np
 
-FFMPEG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '.tools', 'ffmpeg.exe')
-OUT = os.path.join(os.path.dirname(__file__), '..', 'testdata', 'generated')
+FIXTURES = '--fixtures' in sys.argv
+if FIXTURES: sys.argv.remove('--fixtures')
+FFMPEG = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '.tools', 'ffmpeg.exe'))
+OUT = os.path.join(os.path.dirname(__file__), '..', 'test', 'fixtures') if FIXTURES else os.path.join(os.path.dirname(__file__), '..', 'testdata', 'generated')
 os.makedirs(OUT, exist_ok=True)
 TMP = os.path.join(OUT, '_src')
 os.makedirs(TMP, exist_ok=True)
@@ -76,6 +79,16 @@ CASES = [
   ('stereo_44k_cbr128_id3',    44100, 2, 8,  ['-b:a','128k','-id3v2_version','3','-write_id3v1','1','-metadata','title=Test Tone Piece','-metadata','artist=mp3-playback fixtures'], 'stereo 44.1 kHz CBR 128 with ID3v2.3 + ID3v1 tags'),
 ]
 
+if FIXTURES:
+    CASES = [
+      ('fx_stereo_44k_cbr128_joint', 44100, 2, 3, ['-b:a','128k'], 'stereo 44.1 kHz CBR 128 joint stereo, 3 s'),
+      ('fx_stereo_44k_vbr_v2',       44100, 2, 3, ['-q:a','2'], 'stereo 44.1 kHz VBR (Xing header + TOC), 3 s'),
+      ('fx_mono_44k_cbr32',          44100, 1, 3, ['-b:a','32k'], 'mono 44.1 kHz CBR 32 (deep bit reservoir), 3 s'),
+      ('fx_stereo_22k_cbr64',        22050, 2, 3, ['-b:a','64k'], 'MPEG-2 stereo 22.05 kHz CBR 64, 3 s'),
+      ('fx_mono_24k_cbr32',          24000, 1, 2, ['-b:a','32k'], 'MPEG-2 mono 24 kHz CBR 32, 2 s (has a committed ffmpeg reference PCM)'),
+      ('fx_stereo_44k_cbr128_id3',   44100, 2, 3, ['-b:a','128k','-id3v2_version','3','-write_id3v1','1','-metadata','title=Test Tone Piece','-metadata','artist=mp3-playback fixtures'], 'ID3v2.3 + ID3v1 tags, 3 s'),
+    ]
+
 manifest = []
 for name, sr, ch, secs, args, desc in CASES:
     wavp = os.path.join(TMP, name + '.wav')
@@ -90,4 +103,9 @@ for name, sr, ch, secs, args, desc in CASES:
 os.rmdir(TMP)
 ver = subprocess.run([FFMPEG, '-version'], capture_output=True, text=True).stdout.splitlines()[0]
 json.dump({'generator': 'tools/make-testdata.py', 'encoder': ver, 'files': manifest}, open(os.path.join(OUT, 'MANIFEST.json'), 'w'), indent=1)
+if FIXTURES:
+    # committed reference PCM: ffmpeg's decode of fx_mono_24k_cbr32.mp3 as 16-bit little-endian mono (gapless-trimmed by ffmpeg)
+    ref = os.path.join(OUT, 'fx_mono_24k_cbr32.ref.s16')
+    subprocess.run([FFMPEG, '-y', '-hide_banner', '-loglevel', 'error', '-c:a', 'mp3float', '-i', os.path.join(OUT, 'fx_mono_24k_cbr32.mp3'), '-f', 's16le', '-acodec', 'pcm_s16le', ref], check=True)
+    manifest.append({'file': 'fx_mono_24k_cbr32.ref.s16', 'description': 'reference PCM (ffmpeg mp3float decoder, 16-bit LE mono 24 kHz) for fx_mono_24k_cbr32.mp3', 'sha256': hashlib.sha256(open(ref, 'rb').read()).hexdigest(), 'bytes': os.path.getsize(ref)})
 print('generated', len(manifest), 'files')

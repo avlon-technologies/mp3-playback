@@ -29,6 +29,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       desc "Open a local MP3 file, hear it, pause, resume where it left off, and seek."
 
       requirement ShippedPathDecodesItself #0a96684d-92fd-4ceb-846e-97c289e30775 {
+        statement "The shipped playback path decodes the MP3 bitstream with the project's own decoder; no system codec, decodeAudioData, audio element, media framework or third-party decoder sits on that path, and a reference decoder is used for tests only."
         desc "Hard constraint: the shipped playback path decodes the MP3 bitstream with the project's own decoder. No system codec, no decodeAudioData, no audio element, no media framework and no third-party decoder may sit on that path; a reference decoder is for tests only."
       }
       requirement PauseHoldsPosition #5d92b320-0a5f-4e61-b5cc-3687a88afb82 {
@@ -44,6 +45,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
         desc "Opening a second file during playback stops the first and makes the second current; audio from two files, or from before and after a seek, never mixes."
       }
       requirement DecoderMatchesReference #d18a71be-2449-42b7-9945-e1ba8b9fd76c {
+        statement "For a set of MP3 files covering mono, stereo, joint stereo, CBR, VBR and at least two sample rates, the PCM decoded by the project's own decoder is compared per file with the PCM of a trusted reference decoder, after accounting for decoder delay, alignment and rounding, and matches it on every file: max abs error at most 2^-14 and SNR at least 90 dB. The measured differences per file, the files tested and the formats supported are reported, together with whether each file meets the ISO 11172-4 full-accuracy stretch goal, which is not required."
         desc "Decoded PCM is compared against a reference decoder per file on a stated set of formats; the measured differences, files tested and supported formats are reported against a stated, justified threshold. ISO 11172-4 full accuracy is a stretch goal, not an invariant (VISION revision b149118). The Developer-stated acceptance threshold is max abs error at most 2^-14 and SNR at least 90 dB on every file tested."
       }
     }

@@ -3,3 +3,10 @@
 # The development package in continuum/ IS committed; this is not.
 .continuum/
 # <<< continuum <<<
+
+# mp3-playback local
+.tools/
+testdata/cache/
+node_modules/
+*.log
+out/

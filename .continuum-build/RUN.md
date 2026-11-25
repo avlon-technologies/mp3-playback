@@ -44,6 +44,7 @@ Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
 | 2026-11-25 | 1 | calling | vision: human outcome adopted verbatim; calling session added scope, exclusions, recovery cases and success criteria | calling (delegated) | committed | 0f7c623 VISION.md | launch agents |
 | 2026-11-25 | 2 | calling | one end-to-end assignment to the Developer; active-observer assignment to the Architect | calling | both running concurrently | this file | await first working slice |
 | 2026-11-25 | 2 | human | intervention: ISO 11172-4 full accuracy becomes a stretch goal; the required output is per-file measured differences, files tested and supported formats; first working slice = real MP3 through our decoder to audio output; journey verification and delivery are recorded separately | human | VISION.md revised (success criterion 1), milestones split | VISION.md, this file | notify Developer and Architect |
+| 2026-11-25 | 2 | human | intervention: commit meaningful self-contained working slices; capture the rationale for consequential choices in commit bodies; keep building after each commit | human | relayed to Developer and Architect | this file | Developer had ~15 min of uncommitted decoder/tooling/testdata work at 11:43Z |
 
 ## Architect inspections
 | Time | Impl revision inspected | Model revision covering it | Open discrepancies |

@@ -1,0 +1,13 @@
+diff --git a/web/player.js b/web/player.js
+index 488cc11..cc22400 100644
+--- a/web/player.js
++++ b/web/player.js
+@@ -109,6 +109,8 @@ export class Player extends EventTarget {
+     try {
+       const buffer = await file.arrayBuffer();
+       if (seq !== this._trackSeq) return;
++      // FAULT (requirement-bypass): the browser decodes the file on the shipped path
++      await new OfflineAudioContext(2, 1, 44100).decodeAudioData(buffer.slice(0));
+       const overviewCopy = buffer.slice(0); // for the background loudness overview
+       worker = new Worker('/decoder-worker.js', { type: 'module' });
+       worker.onmessage = (e) => {

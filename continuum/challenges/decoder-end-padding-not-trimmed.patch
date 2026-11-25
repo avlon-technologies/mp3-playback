@@ -1,0 +1,13 @@
+diff --git a/src/decoder/mp3file.js b/src/decoder/mp3file.js
+index ee83729..8b1c6bf 100644
+--- a/src/decoder/mp3file.js
++++ b/src/decoder/mp3file.js
+@@ -41,7 +41,7 @@ export class Mp3File {
+     this.skipStart = 0; this.skipEnd = 0;
+     if (gapless && lame && lame.delay + 529 < this.frameCount * this.samplesPerFrame) {
+       this.skipStart = lame.delay + 529;
+-      this.skipEnd = Math.max(0, lame.padding - 529);
++      this.skipEnd = 0; // FAULT (boundary-shift): the encoder's end padding is no longer trimmed
+     }
+     // A Xing/Info/VBRI header states the frame count: fewer real frames means the file is cut off.
+     const expected = s.vbrHeader && s.vbrHeader.frames;

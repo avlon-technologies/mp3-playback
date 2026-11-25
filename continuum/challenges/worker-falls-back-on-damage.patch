@@ -1,0 +1,15 @@
+diff --git a/web/decoder-worker.js b/web/decoder-worker.js
+index 6361ab5..07476db 100644
+--- a/web/decoder-worker.js
++++ b/web/decoder-worker.js
+@@ -27,6 +27,10 @@ self.onmessage = (e) => {
+       self.postMessage({ type: 'seeked', epoch: m.epoch });
+     } else if (m.type === 'read') {
+       const r = reader.read(m.frames);
++      if (reader.errors > 0 && typeof AudioDecoder === 'function') { // FAULT (boundary-shift): damaged frames go to the platform decoder
++        const platform = new AudioDecoder({ output() {}, error() {} });
++        platform.configure({ codec: 'mp3', sampleRate: file.sampleRate, numberOfChannels: file.channels });
++      }
+       const l = r.channels[0].slice(), rr = r.channels[1] ? r.channels[1].slice() : null;
+       self.postMessage({ type: 'chunk', epoch: m.epoch, start: r.start, l, r: rr, done: r.done, concealed: reader.errors }, rr ? [l.buffer, rr.buffer] : [l.buffer]);
+     }

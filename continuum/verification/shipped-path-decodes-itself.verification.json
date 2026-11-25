@@ -1,0 +1,120 @@
+{
+  "continuum-verification": "continuum-verification/0",
+  "name": "shipped-path-decodes-itself",
+  "verifies": ["::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself"],
+  "expectation": "When the shipped page code opens and plays a local MP3, the bytes are decoded only by the project's decoder in its workers. No platform decoder, media element, media framework or module from outside web/ and src/ is touched on the way, and what reaches the audio output and the overview is exactly the project decoder's output.",
+  "run": {
+    "module": "continuum/verifiers/shipped-path-decodes-itself.mjs",
+    "args": [
+      "--implementation", "${IMPLEMENTATION}",
+      "--result", "${RESULT}",
+      "--out", "${OUT}",
+      "--commit", "${COMMIT}",
+      "--tree", "${TREE}",
+      "--attestation", "${ATTESTATION}",
+      "--change-state", "${CHANGE_STATE}"
+    ]
+  },
+  "attestation": {
+    "profile": "continuum-claim-spec/0",
+    "id": "shipped-path-decodes-itself",
+    "version": "1",
+    "rubric": "continuum-claim-rubric/4",
+    "claim": {
+      "language": "adl",
+      "kind": "requirement",
+      "element": "0a96684d-92fd-4ceb-846e-97c289e30775",
+      "clause": "The shipped playback path decodes the MP3 bitstream with the project's own decoder; no system codec, decodeAudioData, audio element, media framework or third-party decoder sits on that path, and a reference decoder is used for tests only."
+    },
+    "boundary": {
+      "statement": "The shipped page code as committed (web/player.js, web/decoder-worker.js, web/overview-worker.js, web/pcm-worklet.js and the src/decoder modules they import), loaded unmodified and run in Node with a stand-in browser. Its Worker, AudioContext and AudioWorklet stand-ins run the real scripts. Every platform decoding entry point and media element is trapped and recorded: decodeAudioData on any audio context, AudioDecoder, Audio, HTMLMediaElement and its subclasses, document.createElement('audio'|'video'), MediaSource, createMediaElementSource, createMediaStreamSource and WebAssembly compilation. Every module a shipped module imports is recorded. The page's URL space is mapped to files exactly as server.mjs serves it: /src/ from src/, everything else from web/.",
+      "excludes": [
+        { "what": "a real browser, its audio device and its own scheduling", "why": "The claim is about which decoder sits on the path, which the stand-in observes directly. Audible output on a real browser and device is the journey and loopback evidence (docs/VERIFICATION.md §2), outside this claim." },
+        { "what": "web/app.js and index.html's DOM", "why": "The UI only calls the Player (UiSingleWriterTests). It never reads the file's bytes: the scope check's static byte-read scan of the whole page graph would report it as unresolved if it did." },
+        { "what": "browser-provided code below the stand-ins (the real AudioContext, Worker and worklet implementations)", "why": "The vision permits platform APIs for file access, UI and PCM output (hard constraint 2). Those stand-ins carry no decoder." }
+      ]
+    },
+    "scope": {
+      "discovery": "Executed, with a static completeness check. Every committed fixture is opened and played through the shipped Player. Each shipped file the run observes reading the opened file's bytes (File.arrayBuffer, by call stack) or being handed them (a Worker or worklet posted an ArrayBuffer whose sha256 equals the file's) is a decode path. A handoff of the bytes to anything that is not a shipped file, such as a trapped platform decoder, is unresolved. Then the page's module graph is read from web/index.html (script src, static and dynamic imports, new Worker, audioWorklet.addModule). Every module in it that can read a file's bytes (arrayBuffer(), FileReader, stream(), bytes()) must be among the observed paths, or it is unresolved.",
+      "concurrency": false,
+      "concurrencyStatement": "Each context (the page's main thread, each worker, the worklet) is single-threaded, and which decoder sits on the path does not depend on how they interleave. Two files at once is TracksNeverMix's subject, not this claim's."
+    },
+    "polarities": {
+      "notApplicable": []
+    },
+    "assumptions": [
+      { "id": "A1-stand-in", "statement": "A platform decoder that the shipped code reaches goes through one of the trapped entry points, or through an import, which is recorded. Code that reaches a decoder by another route, such as eval of fetched text, is not observed." },
+      { "id": "A2-worker-scope", "statement": "Each worker script is given its own `self`, as a browser's worker global scope is. The harness prepends one binding (`const self = ...`) when loading it, and its bytes are otherwise unchanged." },
+      { "id": "A3-oracle", "statement": "\"The project's own decoder\" is src/decoder/mp3file.js decodeAll, run directly on the same bytes in the same process. The PCM handed to the audio output and the PCM the decoder worker returns must equal it sample for sample. The overview must equal the 480-bucket RMS of its channel mean within 1e-6." }
+    ],
+    "checks": [
+      {
+        "id": "shipped-decode-paths",
+        "kind": "scope",
+        "method": "executed-shipped-path-trace",
+        "qualifies": ["L2"],
+        "statement": "every shipped file that reads or receives the opened file's bytes is found by running the shipped path, every static byte-read site in the page graph is among them, and the bytes reach nothing else",
+        "criterion": { "scopeComplete": true }
+      },
+      {
+        "id": "own-decoder-on-shipped-path",
+        "kind": "case",
+        "method": "executed-shipped-path",
+        "polarity": "allowed",
+        "qualifies": ["L1", "L2"],
+        "statement": "every committed fixture is opened and played to its end through the shipped path. On this decode path no platform decoder or media element is called, no module from outside web/ and src/ is imported, and what the path produces equals the project decoder's output",
+        "criterion": { "equals": { "platformDecoderCalls": [], "foreignImports": [], "outputEqualsProjectDecoder": true, "everyFilePlayedToEnd": true } }
+      },
+      {
+        "id": "unsupported-file-no-fallback",
+        "kind": "case",
+        "method": "executed-shipped-path",
+        "polarity": "rejected",
+        "control": "own-decoder-on-shipped-path",
+        "qualifies": ["L1", "L2"],
+        "statement": "a file the project's decoder does not support (a fixture with every frame header marked Layer II) is refused on this path as unsupported, and the path does not fall back to a platform decoder: nothing is called and no PCM reaches the output",
+        "criterion": { "equals": { "refused": true, "platformDecoderCalls": [], "samplesDelivered": 0 } }
+      },
+      {
+        "id": "damaged-file-still-own-decoder",
+        "kind": "case",
+        "method": "executed-shipped-path",
+        "polarity": "boundary",
+        "control": "own-decoder-on-shipped-path",
+        "qualifies": ["L2"],
+        "statement": "a damaged file, at the edge of what the decoder can decode (noise over three stretches of a fixture), is concealed and played to its end on this path by the project's decoder, with no platform decoder called, and its output still equals the project decoder's",
+        "criterion": { "equals": { "platformDecoderCalls": [], "outputEqualsProjectDecoder": true, "concealed": true, "playedToEnd": true } }
+      }
+    ],
+    "violations": [
+      { "class": "requirement-bypass", "statement": "the shipped path hands the file to a platform decoder (decodeAudioData) while it still plays: the browser decodes on the shipped path" },
+      { "class": "boundary-shift", "statement": "at the edge of what the project's decoder can decode, damaged frames, the shipped path falls back to a platform decoder (WebCodecs AudioDecoder) while undamaged files are still decoded by the project" }
+    ],
+    "challenges": [
+      {
+        "id": "player-decodes-with-decodeaudiodata",
+        "kind": "deliberate-fault",
+        "class": "requirement-bypass",
+        "statement": "Player.open passes the opened file to OfflineAudioContext.decodeAudioData before handing it to the decoder worker: an injected decodeAudioData on the shipped path. Applied only to a scratch copy of the assessed commit.",
+        "change": {
+          "patch": "continuum/challenges/player-decodes-with-decodeaudiodata.patch",
+          "digest": "sha256:e1e43b90cd441a75a54488f37bcd6e8724350f13470b91c867c1b3b3442a843a",
+          "files": ["web/player.js"]
+        },
+        "expect": { "check": "own-decoder-on-shipped-path", "path": "web/player.js", "reason": "platformDecoderCalls is [\"decodeAudioData\"], expected []" }
+      },
+      {
+        "id": "worker-falls-back-on-damage",
+        "kind": "deliberate-fault",
+        "class": "boundary-shift",
+        "statement": "The decoder worker hands decoding to WebCodecs AudioDecoder once it has concealed a damaged frame. Applied only to a scratch copy of the assessed commit.",
+        "change": {
+          "patch": "continuum/challenges/worker-falls-back-on-damage.patch",
+          "digest": "sha256:3d7924a53c2488117e97e7237d82bba2ffc86941610266f1fa0fe96f6b564df3",
+          "files": ["web/decoder-worker.js"]
+        },
+        "expect": { "check": "damaged-file-still-own-decoder", "path": "web/decoder-worker.js", "reason": "platformDecoderCalls is [\"AudioDecoder\"], expected []" }
+      }
+    ]
+  }
+}

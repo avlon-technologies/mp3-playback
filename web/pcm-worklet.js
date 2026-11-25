@@ -9,7 +9,7 @@ class PcmPlayer extends AudioWorkletProcessor {
     this.port.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'chunk') { if (m.epoch === this.epoch) this.q.push({ start: m.start, l: m.l, r: m.r, n: m.l.length, i: 0 }); }
-      else if (m.type === 'flush') { this.epoch = m.epoch; this.q = []; this.pos = m.position; this.total = m.total; this.eof = false; this.ended = false; this.post('flushed'); }
+      else if (m.type === 'flush') { this.epoch = m.epoch; this.q = []; this.pos = m.position; this.total = m.total; this.eof = false; this.ended = false; if (!this.playing) this.gain = 0; /* a paused output must not play the new audio while its pause fade finishes */ this.post('flushed'); }
       else if (m.type === 'eof') { if (m.epoch === this.epoch) this.eof = true; }
       else if (m.type === 'play') { this.playing = true; this.ended = false; this.pauseAck = false; }
       else if (m.type === 'pause') { this.playing = false; this.pauseAck = true; }

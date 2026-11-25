@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-11-25T12:45:29.085Z",
+ "startedAt": "2026-11-25T13:00:11.118Z",
  "main": "testdata/real/amethyst_to_be_free.mp3",
  "second": "testdata/real/caspian_tern_xc432679.mp3",
  "checks": [
@@ -10,7 +10,7 @@
    "measured": {
     "state": "playing",
     "ctx": "running",
-    "position": 0.44117913832199546
+    "position": 0.4179591836734694
    },
    "tolerance": "state=playing"
   },
@@ -19,8 +19,8 @@
    "desc": "PCM handed to the audio output is non-silent",
    "pass": true,
    "measured": {
-    "rms": 0.095935672693913,
-    "frames": 132736
+    "rms": 0.09628187495374015,
+    "frames": 132224
    },
    "tolerance": "rms > 0.005"
   },
@@ -30,12 +30,12 @@
    "pass": true,
    "measured": {
     "found": true,
-    "offsetSamples": 19456,
-    "refIndexOfCaptureStart": 19456,
-    "matchErr": 7.53814954035888e-12,
+    "offsetSamples": 19072,
+    "refIndexOfCaptureStart": 19072,
+    "matchErr": 6.011060694880756e-12,
     "maxAbsDiff": 5.662441253662109e-7,
-    "rms": 6.785707854776088e-8,
-    "snrDb": 124.20263707805961,
+    "rms": 6.800199084326685e-8,
+    "snrDb": 124.20468935482603,
     "samplesOver1e3": 0
    },
    "tolerance": "max diff < 2e-3 (5 ms fade at start allowed), SNR > 60 dB"
@@ -64,8 +64,8 @@
    "desc": "displayed/engine position is unchanged for 1.9 s of pause",
    "pass": true,
    "measured": {
-    "at60ms": 4.466122448979592,
-    "at1960ms": 4.466122448979592
+    "at60ms": 4.396462585034014,
+    "at1960ms": 4.396462585034014
    },
    "tolerance": "exactly equal"
   },
@@ -74,7 +74,7 @@
    "desc": "output is silent for the whole pause",
    "pass": true,
    "measured": {
-    "silentMs": 2096
+    "silentMs": 2076
    },
    "tolerance": ">= 1800 ms"
   },
@@ -83,8 +83,8 @@
    "desc": "after Resume the audio continues from the held position (not restarted, nothing skipped)",
    "pass": true,
    "measured": {
-    "pausePosSamples": 196956,
-    "refIndexAtResume": 196956,
+    "pausePosSamples": 193884,
+    "refIndexAtResume": 193884,
     "deltaSamples": 0,
     "deltaMs": 0,
     "resumeLatencyMs": 0,
@@ -97,8 +97,8 @@
    "desc": "state returns to playing and position advances after resume",
    "pass": true,
    "measured": {
-    "paused": 4.466122448979592,
-    "afterResume": 6.2627664399092975
+    "paused": 4.396462585034014,
+    "afterResume": 6.190204081632653
    },
    "tolerance": "advances >= 1 s in 1.8 s"
   },
@@ -108,8 +108,8 @@
    "pass": true,
    "measured": {
     "targetSeconds": 42.88,
-    "displayedPositionAtEnd": 44.197,
-    "heardPositionAtEnd": 44.198,
+    "displayedPositionAtEnd": 44.171,
+    "heardPositionAtEnd": 44.189,
     "snrDb": 123.6
    },
    "tolerance": "|heard - displayed| < 150 ms (display refreshed every ~23 ms; capture tail alignment +-1 window)"
@@ -120,7 +120,7 @@
    "pass": true,
    "measured": {
     "target": 42.88,
-    "positionAfter": 44.2,
+    "positionAfter": 44.17,
     "state": "playing"
    },
    "tolerance": "+-0.5 s (slider pixel resolution ~ duration/width)"
@@ -130,9 +130,9 @@
    "desc": "ArrowRight on the seek bar jumps +5 s",
    "pass": true,
    "measured": {
-    "before": 44.42961451247166,
-    "after": 49.7227664399093,
-    "delta": 5.293151927437641
+    "before": 44.40349206349207,
+    "after": 49.69083900226757,
+    "delta": 5.2873469387755065
    },
    "tolerance": "5 s +- 0.5 (300 ms of playback elapsed)"
   },
@@ -141,8 +141,8 @@
    "desc": "+10 s button jumps forward 10 s",
    "pass": true,
    "measured": {
-    "before": 49.7227664399093,
-    "after": 60.06235827664399
+    "before": 49.69083900226757,
+    "after": 60.03333333333333
    },
    "tolerance": "10 s +- 0.5"
   },
@@ -151,8 +151,8 @@
    "desc": "-10 s button jumps back 10 s",
    "pass": true,
    "measured": {
-    "before": 60.06235827664399,
-    "after": 50.36131519274377
+    "before": 60.03333333333333,
+    "after": 50.349705215419505
    },
    "tolerance": "-10 s +- 0.5"
   },
@@ -161,7 +161,7 @@
    "desc": "Home seeks to the start and keeps playing; audio is the beginning of the track",
    "pass": true,
    "measured": {
-    "positionAfter": 1.3003174603174603,
+    "positionAfter": 1.2858049886621314,
     "heardEndSeconds": 1.2980498866213153,
     "state": "playing"
    },
@@ -172,7 +172,7 @@
    "desc": "seeking while paused keeps it paused and moves the position",
    "pass": true,
    "measured": {
-    "before": 1.5549206349206348,
+    "before": 1.51718820861678,
     "after": 21.5,
     "target": 21.43828231292517,
     "state": "paused"
@@ -205,13 +205,13 @@
    "pass": true,
    "measured": {
     "nearEnd": {
-     "position": 84.79895691609977,
+     "position": 84.78444444444445,
      "duration": 85.75312925170068,
      "state": "playing"
     },
     "state": "ended",
     "position": 85.75312925170068,
-    "tailSilentMs": 830
+    "tailSilentMs": 862
    },
    "tolerance": "ended; |position-duration| < 50 ms; >= 700 ms silence"
   },
@@ -240,7 +240,7 @@
    "pass": true,
    "measured": {
     "before": "amethyst_to_be_free.mp3",
-    "beforePosition": 30.597913832199545,
+    "beforePosition": 30.600816326530612,
     "after": "medley_1921_recording.mp3",
     "state": "playing"
    },
@@ -251,9 +251,9 @@
    "desc": "same-rate switch: from the switch point on, the output equals the second file only (max diff vs its reference PCM)",
    "pass": true,
    "measured": {
-    "switchAtMsIntoCapture": 247.32426303854874,
+    "switchAtMsIntoCapture": 258.9342403628118,
     "maxDiffAfterSwitch": 6.556510925292969e-7,
-    "tailSnrDb": 123.01624986336206
+    "tailSnrDb": 122.96771425566617
    },
    "tolerance": "max diff < 1e-3 over every sample after the switch"
   },
@@ -263,7 +263,7 @@
    "pass": true,
    "measured": {
     "sampleRate": 48000,
-    "snrDb": 106.55631774241067,
+    "snrDb": 106.48485855795535,
     "maxAbsDiff": 8.055940270423889e-8
    },
    "tolerance": "48 kHz; max diff < 2e-3"
@@ -276,8 +276,8 @@
     "message": "not-audio.mp3: This file does not contain MP3 audio (no valid MPEG audio frames were found).",
     "state": "playing",
     "currentTrack": "caspian_tern_xc432679.mp3",
-    "positionBefore": 2.56,
-    "positionAfter": 3.2213333333333334
+    "positionBefore": 2.496,
+    "positionAfter": 3.136
    },
    "tolerance": "message shown; previous track still current"
   },
@@ -289,8 +289,8 @@
     "message": "empty.mp3: The file is empty.",
     "state": "playing",
     "currentTrack": "caspian_tern_xc432679.mp3",
-    "positionBefore": 3.2853333333333334,
-    "positionAfter": 3.9466666666666668
+    "positionBefore": 3.2,
+    "positionAfter": 3.8613333333333335
    },
    "tolerance": "message shown; previous track still current"
   },
@@ -302,8 +302,8 @@
     "message": "picture.mp3: This file does not contain MP3 audio (no valid MPEG audio frames were found).",
     "state": "playing",
     "currentTrack": "caspian_tern_xc432679.mp3",
-    "positionBefore": 3.9466666666666668,
-    "positionAfter": 4.586666666666667
+    "positionBefore": 3.8613333333333335,
+    "positionAfter": 4.501333333333333
    },
    "tolerance": "message shown; previous track still current"
   },
@@ -315,8 +315,8 @@
     "message": "layer2.mp3: This is MPEG audio, but not Layer III (MP3). Layer I and II files are not supported.",
     "state": "playing",
     "currentTrack": "caspian_tern_xc432679.mp3",
-    "positionBefore": 4.586666666666667,
-    "positionAfter": 5.226666666666667
+    "positionBefore": 4.501333333333333,
+    "positionAfter": 5.141333333333334
    },
    "tolerance": "message shown; previous track still current"
   },
@@ -328,7 +328,7 @@
     "status": "Playing This file is cut off: it ends earlier than its header says.",
     "concealedFrames": 0,
     "peak": 0.4822447597980499,
-    "rms": 0.048629641665511564
+    "rms": 0.04868261062491959
    },
    "tolerance": "plays; finite samples; |peak| <= 1"
   },
@@ -340,7 +340,7 @@
     "status": "Playing (4 damaged frames skipped)",
     "concealedFrames": 4,
     "peak": 0.4822447597980499,
-    "rms": 0.048554189149831437
+    "rms": 0.048479637499373576
    },
    "tolerance": "plays; finite samples; |peak| <= 1"
   },
@@ -379,25 +379,25 @@
   {
    "label": "click50",
    "expectSeconds": 42.87656462585034,
-   "displayedAfter": 44.1974149659864,
-   "heardEndSeconds": 44.19804988662131,
+   "displayedAfter": 44.171292517006805,
+   "heardEndSeconds": 44.18934240362812,
    "stateAfter": "playing",
    "found": true,
-   "snrDb": 123.59398611927084,
+   "snrDb": 123.60055812648702,
    "maxAbsDiff": 5.960464477539062e-7
   },
   {
    "label": "home",
    "expectSeconds": 0,
-   "displayedAfter": 1.3003174603174603,
+   "displayedAfter": 1.2858049886621314,
    "heardEndSeconds": 1.2980498866213153,
    "stateAfter": "playing",
    "found": true,
-   "snrDb": 123.39192167990728,
+   "snrDb": 123.3895813537564,
    "maxAbsDiff": 5.662441253662109e-7
   }
  ],
- "finishedAt": "2026-11-25T12:46:16.799Z",
+ "finishedAt": "2026-11-25T13:00:58.455Z",
  "summary": {
   "total": 33,
   "passed": 33,

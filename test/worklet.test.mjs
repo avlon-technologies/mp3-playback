@@ -139,3 +139,25 @@ test('output tap passes audio through unchanged and records exactly what it pass
   assert.deepEqual([...cap.r.slice(256)], [...inp[0][1]]);
   assert.equal(cap.sampleRate, SR);
 });
+
+test('a seek issued during the pause fade is silent and holds the target position (found by the acceptance scenario seek-lands-and-keeps-mode)', () => {
+  const p = newProcessor(); flush(p); chunk(p, 1, 0, 20000);
+  send(p, { type: 'play' }); render(p, 20);
+  send(p, { type: 'pause' });                    // fade not yet rendered: a flush arrives at once, as in "pause, then seek"
+  flush(p, 2, 50000); chunk(p, 2, 50000, 20000);
+  const out = render(p, 20);
+  assert.ok([...out.l].every((v) => v === 0), 'no sound of the new position while paused');
+  assert.equal(p.pos, 50000, 'position is exactly the seek target (nothing consumed)');
+  assert.equal(last(p, 'paused').pos, 50000);
+  send(p, { type: 'play' });                     // resuming plays from the target
+  const res = render(p, 4);
+  assert.equal(decodeSample(res.l[400]).n, 50000 + 400);
+});
+
+test('a flush while playing keeps playing at full gain (seek during playback has no dip)', () => {
+  const p = newProcessor(); flush(p); chunk(p, 1, 0, 20000);
+  send(p, { type: 'play' }); render(p, 20);
+  flush(p, 2, 9000); chunk(p, 2, 9000, 5000);
+  const out = render(p, 2);
+  assert.equal(decodeSample(out.l[0]).n, 9000, 'first sample after the flush is played at gain 1');
+});

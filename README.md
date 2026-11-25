@@ -20,6 +20,14 @@ Choose a file, or drop one on the page. Space plays/pauses, the arrow keys move 
 MPEG-1/2/2.5 Layer III, mono / stereo / joint stereo (mid-side; intensity implemented, see limits) / dual channel, CBR and VBR (Xing/Info/VBRI), 8-48 kHz, ID3v2/ID3v1 tags skipped (title and artist shown),
 LAME gapless trimming. Layer I/II and non-MP3 files are refused with a clear message; corrupt frames are concealed and playback continues.
 
+## Architecture
+
+Diagrams of the structure and of the behaviour, drawn from the Continuum model that the Architect maintains in `continuum/`:
+
+- [Structure](continuum/diagrams/01-structure.png): the parts (UI, Player, decoder worker, overview worker, output worklet, decoder) and who owns what.
+- [Behaviour](continuum/diagrams/02-behavior.png): open, play, pause, resume, seek, end of track, opening a second file during playback, and the bad-file case.
+- [Review notes and known limits](continuum/diagrams/README.md), written by the Architect. The `.svg` files next to the PNGs are the editable sources.
+
 ## Promo
 
 [`docs/demo/promo.mp4`](docs/demo/promo.mp4) (82 s, narrated; beat 2 is a recording of the real app), [captions](docs/demo/captions.vtt), [transcript](docs/demo/transcript.md), [storyboard](docs/demo/storyboard.md), [how it is built and reviewed](docs/demo/README.md).

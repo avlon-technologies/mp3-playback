@@ -3,15 +3,15 @@
   "normative": false,
   "package": "mp3.plackback",
   "anchored": {
-    "commit": "c63e4248c744a57e27c7a2bee0d6614ff614eb30",
+    "commit": "9bd18568404a0765210142434caafd6abf8e59ce",
     "attestation": null,
-    "commitCovers": true
+    "commitCovers": false
   },
   "subject": {
     "form": "continuum-evidence-subject/1",
     "algorithm": "sha256",
     "encoding": "path\\0bytes\\n/raw/1",
-    "digest": "sha256:9ce1abda5d0226ff99028a13918b881965b7a1cbda6a6d392adcea4d8447550c",
+    "digest": "sha256:0c8c145c3ad5e6b2a2d4af85676df942aafea13c815fa97a44b2997f1f373381",
     "surface": {
       "include": [
         "src/**",
@@ -46,9 +46,12 @@
       "test/fixtures/reference-metrics.json",
       "test/from-scratch.test.mjs",
       "test/helpers/env.mjs",
+      "test/helpers/fake-dom.mjs",
+      "test/helpers/player-spy.mjs",
       "test/helpers/worker-module.mjs",
       "test/index.test.mjs",
       "test/reference.test.mjs",
+      "test/ui-single-writer.test.mjs",
       "test/worker-decoder.test.mjs",
       "test/worker-overview.test.mjs",
       "test/worklet.test.mjs",
@@ -74,7 +77,7 @@
       "web/pcm-worklet.js",
       "web/player.js"
     ],
-    "fileCount": 46
+    "fileCount": 49
   },
   "elements": {
     "a556cf20-d810-41cf-a6e2-f58c1cf4d61a": {
@@ -211,9 +214,74 @@
         {
           "ref": "web/player.js",
           "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:27-31",
+          "digest": "sha256:8b2eca1a9ec561a0eadcf8bd2dc0b459e655c268613d5ae8fcf46ad909f99d1d"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:33-59",
+          "digest": "sha256:a52244564a14bc6c93db06c4556a2c19ce60f41ba0c50c8f6d2f3eaf90b89428"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:61-67",
+          "digest": "sha256:d75ea4ffc37f580ea9b6f44f8ba942a23e2857876c38e7be2a5ce6dd2ff7c270"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:69-71",
+          "digest": "sha256:8cdaad64c7a019075d79f9ff04a17b1832f9a4453ad26ebec091ea05607bb643"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:73-78",
+          "digest": "sha256:dd013fb374ca6eb4ec1808efbf8c90f4dd78d444bafed01e13ed986a5cfc5547"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:80-104",
+          "digest": "sha256:8e9bac57977ad43988548eb9338015b64d175a0440da005c31340ba480c2876a"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:106-113",
+          "digest": "sha256:2eb57b54d370052b2a93bd8d8f9cdca5fb6ac8164f8aa42a44d8f0cd7d6dc4d9"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "the UI is wired to the Player only through its public methods and a change listener",
+          "fingerprint": "sha256:ac37f23c845033d4df60238d655745e251eee9534122b131ef827fcbe37a25d7"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "each UI action issues exactly the matching Player request and nothing else",
+          "fingerprint": "sha256:7c55ae429e157a7b81e4141dce33e50aefe812d4939c6dcad1fc6fb4410ac1d6"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)",
+          "fingerprint": "sha256:4ca128301033c0a425fcb4722a1c9135535b649f7b27b76f1ff16c867f74d3a5"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "the UI never assigns, defines or deletes anything on the Player",
+          "fingerprint": "sha256:33de7a809e6d6321c9fcdc7a52a13ae6c45bea419b943b87f7223d82761260fa"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "the UI reads the Player only through snapshot(), info/duration guards and its public methods",
+          "fingerprint": "sha256:5a0f9776f539f388188a93d2c4314b83fc416e0d39a6e35106fa4e9a23bba0c3"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "what the UI shows is a pure function of the latest snapshot (no state copy that could drift)",
+          "fingerprint": "sha256:a2c17208fb64bb88c0c1130437819cecbe581a1b39116113fa01a62146c6bf19"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state",
+          "fingerprint": "sha256:b4988a73cf1e57b8e81477d9b32515fc9751a740d3f08a45adc2c6c975fe28c8"
+        }
+      ]
     },
     "db42498e-5226-4c99-93c1-6920e9e96177": {
       "name": "::Mp3Plackback.Playback.Control.TransportModeSemantics",

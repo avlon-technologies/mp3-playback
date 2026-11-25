@@ -1,0 +1,54 @@
+# Continuum build run log: mp3-playback
+
+## Run 1: initial build
+
+| Field | Value |
+|---|---|
+| Kickoff (UTC) | 2026-11-25T11:27:35Z |
+| Template | avlon-technologies/continuum-builds@5bd21d24a04824bcae02c58288d46e0e3e587838 (main) |
+| Starting revision | none (empty folder apart from an empty VISION.md placeholder) |
+| Continuum CLI | 0.48.3, Project Kit 2.0.0-alpha.25, installed at project scope |
+| Calling session model | claude-opus-5-5. The kickoff doc recommends Sonnet 5.5/high for the calling session, but the human launched this session on Opus 5.5. This is recorded as an observed deviation, not a substitute chosen by the build. |
+| Requested agent settings | Developer and Architect: model `sonnet` (Sonnet 5.5), effort `high`, passed explicitly in each Agent launch |
+| Observed agent settings | see the Agents table |
+| Session IDs | calling session: not exposed to the model (unknown) |
+| Usage baseline | not exposed to the model. Uncached input, output, cache write and cache read are all **unknown** |
+| Vision | VISION.md, the human-provided outcome plus the calling session's scope/criteria (commit in the Timeline) |
+
+Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
+
+### Setup steps
+- [x] git init
+- [x] template copied (.claude/agents, .claude/skills, workflows/continuum-build.md), REVISION recorded
+- [x] .continuum-build/WORKFLOW.md copied
+- [x] `continuum install` (project scope): skills, project continuum-architect agent, hooks (core.hooksPath=.githooks), .mcp.json, decision space, S0 model
+- [x] CLAUDE.md reference
+- [ ] initial commit + private repo avlon-technologies/mp3-playback + push
+- [ ] Developer launched
+- [ ] Architect launched
+
+### Notes
+- A user-scope `~/.claude/agents/continuum-architect.md` also exists. The project-scope copy installed by `continuum install` is the one used, and the user scope was not modified.
+- ffmpeg was not found on PATH at kickoff. The Developer must obtain a reference decoder for tests and an encoder for the promo, and record how.
+
+## Agents
+| Role | Agent type | Requested | Observed | Session/agent ID | Notes |
+|---|---|---|---|---|---|
+
+## Timeline
+| Time (UTC) | Phase | Role | Action / question | Decision owner | Outcome | Evidence | Next / blocker |
+|---|---|---|---|---|---|---|---|
+| 2026-11-25T11:27:35Z | setup | calling | kickoff, bootstrap | calling | done | this file | commit + repo |
+
+## Architect inspections
+| Time | Impl revision inspected | Model revision covering it | Open discrepancies |
+|---|---|---|---|
+
+## Milestones
+| Milestone | Time (UTC) | Commit |
+|---|---|---|
+| First working journey | | |
+| Verified product | | |
+| Final delivery (incl. promo) | | |
+
+## Observations (what went well / friction / workarounds / interventions)

@@ -1,0 +1,16 @@
+// S0 — the first authoritative architecture state of this repository,
+// created by `continuum install` (continuum-cli ADR-0004).
+//
+// It carries the structural minimum the language requires and NOT ONE CLAIM
+// MORE: a root system with an identity. There is no description, because what
+// this system IS is an architectural claim and installation does not make one.
+//
+// KEEP THE IDENTITY. Author the architecture into this system — by hand, with
+// the author-architecture skill, or by accepting a recovery — and every later
+// `continuum diff` will report a rename as a rename rather than as a delete
+// and an add. Replacing the identity throws that away.
+document semantic at :: {
+
+system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
+}
+}

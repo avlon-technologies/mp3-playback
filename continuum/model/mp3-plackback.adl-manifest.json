@@ -1,0 +1,13 @@
+{
+  "adl-json": "adl-json/1.0",
+  "manifest": {
+    "name": "mp3.plackback",
+    "version": "package-1",
+    "core": "adl/1.7",
+    "imports": [],
+    "extensions": [],
+    "documents": [
+      "mp3-plackback.adl"
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "normative": false,
   "package": "mp3.plackback",
   "anchored": {
-    "commit": "1ac67a64c194f5c5051033664fddac0a1bd46b54",
+    "commit": "b0acc4ded1bfc1941682eb0f6cc2df559d788643",
     "attestation": null,
     "commitCovers": true
   },
@@ -11,7 +11,7 @@
     "form": "continuum-evidence-subject/1",
     "algorithm": "sha256",
     "encoding": "path\\0bytes\\n/raw/1",
-    "digest": "sha256:1640e1df7c62d7e8fa63fd6e6905d30236048c74ca63195798077c7d76a35daa",
+    "digest": "sha256:f959789d5b936829f81cef1d0efe382dce568ebacb0d24e91d8adba86e4fbd73",
     "surface": {
       "include": [
         "src/**",
@@ -34,6 +34,15 @@
       "src/decoder/tables-data.js",
       "src/decoder/tables.js",
       "test/decoder.test.mjs",
+      "test/fixtures/MANIFEST.json",
+      "test/fixtures/fx_mono_24k_cbr32.mp3",
+      "test/fixtures/fx_mono_24k_cbr32.ref.s16",
+      "test/fixtures/fx_mono_44k_cbr32.mp3",
+      "test/fixtures/fx_stereo_22k_cbr64.mp3",
+      "test/fixtures/fx_stereo_44k_cbr128_id3.mp3",
+      "test/fixtures/fx_stereo_44k_cbr128_joint.mp3",
+      "test/fixtures/fx_stereo_44k_vbr_v2.mp3",
+      "test/from-scratch.test.mjs",
       "tools/compare-config.json",
       "tools/compare.mjs",
       "tools/e2e/design-shots.mjs",
@@ -55,7 +64,7 @@
       "web/pcm-worklet.js",
       "web/player.js"
     ],
-    "fileCount": 27
+    "fileCount": 36
   },
   "elements": {
     "a556cf20-d810-41cf-a6e2-f58c1cf4d61a": {
@@ -266,11 +275,18 @@
           "digest": "sha256:f181c403dcad0304ed6df1379793ea8431dc072e00b965f4752fad8f8c65b227"
         },
         {
-          "ref": "test/decoder.test.mjs:42-54",
-          "digest": "sha256:6da62b04ef58813f5f3e09362cf34c4b925db533fce5ab43bd6d5897733ace84"
+          "ref": "test/decoder.test.mjs:66-76",
+          "digest": "sha256:4e1267e64f317abc488e3dd9c7ffb2b10c6075210528028c8ad350d38f56f1f2"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "corrupt frames are concealed and playback continues to the end",
+          "fingerprint": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7"
+        }
+      ]
     },
     "5ca9d2ab-cb60-4413-a744-51cb44a7a167": {
       "name": "::Mp3Plackback.Playback.Decoding.FrameIndexUpFront",
@@ -303,11 +319,18 @@
           "digest": "sha256:8b942d46db2f7437eaa730d636bf5495263ff2a6db8c73a53b2fcc80b510e21e"
         },
         {
-          "ref": "test/decoder.test.mjs:12-28",
-          "digest": "sha256:48beaac4f172b0c119e75cc2709fd1c001bc9fd8e6d6fd94948a5cbc04d2cfbf"
+          "ref": "test/decoder.test.mjs:38-53",
+          "digest": "sha256:1353dbdc07d9f2395fd5572050ac74426a720a6153252ab56095c057281af9f2"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+          "fingerprint": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5"
+        }
+      ]
     },
     "0a1cc4d4-07f3-4516-b24d-e8d836ada10e": {
       "name": "::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage",
@@ -318,11 +341,18 @@
           "digest": "sha256:665d890dae2fc0df8495bdb6a3ae4a176729d82032564ab4f8699fdc99740f27"
         },
         {
-          "ref": "test/decoder.test.mjs:42-54",
-          "digest": "sha256:6da62b04ef58813f5f3e09362cf34c4b925db533fce5ab43bd6d5897733ace84"
+          "ref": "test/decoder.test.mjs:66-76",
+          "digest": "sha256:4e1267e64f317abc488e3dd9c7ffb2b10c6075210528028c8ad350d38f56f1f2"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "corrupt frames are concealed and playback continues to the end",
+          "fingerprint": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7"
+        }
+      ]
     },
     "dc803615-fbb1-4eb0-879e-2fb031ecb1d8": {
       "name": "::Mp3Plackback.Playback.Decoding.TrackData",
@@ -572,8 +602,29 @@
     "0a96684d-92fd-4ceb-846e-97c289e30775": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself",
       "kind": "Requirement",
-      "citations": [],
-      "status": "uncited"
+      "citations": [
+        {
+          "ref": "test/from-scratch.test.mjs:35-44",
+          "digest": "sha256:55804273d2f2474839fb4c29237a813d2976c72c177c6b4bda776819f81be8d6"
+        },
+        {
+          "ref": "test/from-scratch.test.mjs:46-54",
+          "digest": "sha256:18483bcc77b5fd09a5be76a766e69a78100989b4dcf3c72ab9ee0bd904ae6d98"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/from-scratch.test.mjs",
+          "name": "shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder",
+          "fingerprint": "sha256:629e70adf677491b26537f55f9e864f4b2e37e050265a77fc66d4e8600eb5071"
+        },
+        {
+          "file": "test/from-scratch.test.mjs",
+          "name": "the only audio output primitive in the page is an AudioWorklet fed with our PCM",
+          "fingerprint": "sha256:a0596472118a7fe74243ab51c47a0425e14a049ebf2662e31ce36ecdbbdf7636"
+        }
+      ]
     },
     "a775b7bd-5a1f-4b59-933b-b61d3653d7ec": {
       "name": "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
@@ -615,27 +666,72 @@
       "kind": "Test",
       "citations": [
         {
-          "ref": "test/decoder.test.mjs:12-28",
-          "digest": "sha256:48beaac4f172b0c119e75cc2709fd1c001bc9fd8e6d6fd94948a5cbc04d2cfbf"
+          "ref": "test/decoder.test.mjs:23-36",
+          "digest": "sha256:977f5d663895c25f9f6354b6f01f2b955ba78be9e1e8f58481338b2c6a1a4dbc"
         },
         {
-          "ref": "test/decoder.test.mjs:35-40",
-          "digest": "sha256:577903330c54fc08df6efe3e6e429b81b7ebae88567a6698b6a89f95b5cef81d"
+          "ref": "test/decoder.test.mjs:38-53",
+          "digest": "sha256:1353dbdc07d9f2395fd5572050ac74426a720a6153252ab56095c057281af9f2"
         },
         {
-          "ref": "test/decoder.test.mjs:42-54",
-          "digest": "sha256:6da62b04ef58813f5f3e09362cf34c4b925db533fce5ab43bd6d5897733ace84"
+          "ref": "test/decoder.test.mjs:59-64",
+          "digest": "sha256:43d836bd272f4bd9243c5d3a97df161ea17848df8c95c58fd1a9309cc3613f38"
         },
         {
-          "ref": "test/decoder.test.mjs:56-60",
-          "digest": "sha256:0b000fec6743c3779286ee585f9cbd1c507c17f5ace37cc933a131a1c7fb47ed"
+          "ref": "test/decoder.test.mjs:66-76",
+          "digest": "sha256:4e1267e64f317abc488e3dd9c7ffb2b10c6075210528028c8ad350d38f56f1f2"
         },
         {
-          "ref": "test/decoder.test.mjs:62-66",
-          "digest": "sha256:e2ae64f4de3369f67ffce3e5d29e009a3f9a17f823a9ecaff5b6a199f7f93633"
+          "ref": "test/decoder.test.mjs:78-82",
+          "digest": "sha256:25c066f18c36f15dc3b637098d9472fe922fdca0e320fda38bca1d4dc37e0125"
+        },
+        {
+          "ref": "test/decoder.test.mjs:84-87",
+          "digest": "sha256:9bc1f127ce798c873722ff01459d9ea70964ecc445442635c9f17c6e73454e74"
+        },
+        {
+          "ref": "test/decoder.test.mjs:89-93",
+          "digest": "sha256:9e347a35572ad38e815ed3160aab9c4751f836a5cec4d299e05700ab4e83cf40"
         }
       ],
-      "status": "verified"
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)",
+          "fingerprint": "sha256:6a289aad25cc72fc7751f27dddc7458aede3ae901245e7e8c6061ab2b6609566"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+          "fingerprint": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "non-MP3 data is rejected with a clear error",
+          "fingerprint": "sha256:09206a8fe4d0bef4dc4639881cf65fd247b63881eed7a805126237f50765b75c"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "corrupt frames are concealed and playback continues to the end",
+          "fingerprint": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "truncated file plays what is there and says it is cut off",
+          "fingerprint": "sha256:cc09b799de3ebb639c75d209d18bf98b888d27890536e596e9eb39b1cf794ac7"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "Layer II is reported as unsupported",
+          "fingerprint": "sha256:c7065b2bd13a04abe89369d99826773db7940988f2e303786f75aa59a28faa18"
+        },
+        {
+          "file": "test/decoder.test.mjs",
+          "name": "ID3v2 and ID3v1 tags are skipped and the title is read",
+          "fingerprint": "sha256:5e86bd012966045205dee1386c43161d858808c09cc48fff64e3108d8552e0d1"
+        }
+      ]
     },
     "a826fd77-f08e-4656-9766-ff5ad308f4a7": {
       "name": "::Mp3Plackback.JourneyThroughRealUi",

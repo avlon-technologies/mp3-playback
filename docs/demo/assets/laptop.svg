@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Laptop facing the viewer. The screen area is #screen-area (x556 y286 w308 h176); the movie draws screen content into #screen-content. -->
+  <g id="laptop">
+    <path d="M500 500 L920 500 L940 478 L520 478Z" fill="#aeb8be" stroke="#2b2230" stroke-width="3"/>
+    <rect x="520" y="474" width="400" height="8" rx="3" fill="#8f9aa1"/>
+    <rect x="540" y="270" width="340" height="208" rx="12" fill="#c9d1d6" stroke="#2b2230" stroke-width="4"/>
+    <rect id="screen-area" x="556" y="286" width="308" height="176" rx="4" fill="#0e1a24"/>
+    <circle cx="710" cy="278" r="2.5" fill="#2b2230"/>
+    <rect x="884" y="462" width="14" height="10" rx="2" fill="#555e64"/>
+  </g>
+</svg>

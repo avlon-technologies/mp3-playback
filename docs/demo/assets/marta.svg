@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <!-- Marta (seated, front view). Face parts toggle by id; arms are drawn by the movie from keyframes into #arm-l / #arm-r / #hand-l / #hand-r.
+       Palette: skin #c98b66, hair #2b2230, sweater #e8a93a, chair #0b7f6f. -->
+  <g id="marta">
+    <rect id="chair" x="236" y="372" width="188" height="130" rx="30" fill="#0b7f6f" stroke="#2b2230" stroke-width="3"/>
+    <g id="torso">
+      <path d="M250 480 L252 420 Q258 388 296 384 H364 Q402 388 408 420 L410 480Z" fill="#e8a93a" stroke="#2b2230" stroke-width="3"/>
+      <path d="M300 384 Q330 410 360 384" fill="none" stroke="#c98b2a" stroke-width="5"/>
+    </g>
+    <g id="head">
+      <rect x="313" y="352" width="34" height="40" rx="10" fill="#b87a57"/>
+      <circle cx="330" cy="220" r="30" fill="#2b2230"/>
+      <ellipse cx="330" cy="302" rx="62" ry="66" fill="#c98b66" stroke="#2b2230" stroke-width="3"/>
+      <path d="M268 296 Q270 232 330 230 Q392 232 392 296 Q372 262 330 262 Q288 262 268 296Z" fill="#2b2230"/>
+      <g id="glasses" fill="none" stroke="#2b2230" stroke-width="3"><circle cx="304" cy="306" r="17"/><circle cx="356" cy="306" r="17"/><path d="M321 306h18"/></g>
+      <g id="eyes-open"><circle cx="304" cy="306" r="6" fill="#2b2230"/><circle cx="356" cy="306" r="6" fill="#2b2230"/><circle cx="306" cy="304" r="2" fill="#fff"/><circle cx="358" cy="304" r="2" fill="#fff"/></g>
+      <g id="eyes-squint" opacity="0" stroke="#2b2230" stroke-width="4" stroke-linecap="round" fill="none"><path d="M294 308h20M346 308h20"/></g>
+      <g id="eyes-happy" opacity="0" stroke="#2b2230" stroke-width="4" stroke-linecap="round" fill="none"><path d="M294 310q10 -12 20 0M346 310q10 -12 20 0"/></g>
+      <g id="brows-neutral" stroke="#2b2230" stroke-width="5" stroke-linecap="round"><path d="M290 280h28M342 280h28"/></g>
+      <g id="brows-frown" opacity="0" stroke="#2b2230" stroke-width="5" stroke-linecap="round"><path d="M290 276l28 10M370 276l-28 10"/></g>
+      <g id="brows-up" opacity="0" stroke="#2b2230" stroke-width="5" stroke-linecap="round" fill="none"><path d="M290 272q14 -10 28 -2M342 270q14 -8 28 2"/></g>
+      <g id="mouth-flat" stroke="#2b2230" stroke-width="5" stroke-linecap="round"><path d="M314 340h32"/></g>
+      <g id="mouth-grimace" opacity="0" stroke="#2b2230" stroke-width="5" stroke-linecap="round" fill="#fff"><path d="M310 340q20 -10 40 0q-20 14 -40 0z"/></g>
+      <g id="mouth-open" opacity="0"><ellipse cx="330" cy="342" rx="14" ry="10" fill="#7a2230" stroke="#2b2230" stroke-width="4"/></g>
+      <g id="mouth-smile" opacity="0" stroke="#2b2230" stroke-width="5" stroke-linecap="round" fill="none"><path d="M308 334q22 26 44 0"/></g>
+      <ellipse cx="288" cy="326" rx="9" ry="5" fill="#e59a8a" opacity=".55"/><ellipse cx="372" cy="326" rx="9" ry="5" fill="#e59a8a" opacity=".55"/>
+      <path id="sweat" opacity="0" d="M392 268q10 16 0 24q-10 -8 0 -24z" fill="#8fd3f4" stroke="#2b2230" stroke-width="2"/>
+      <g id="headphones" opacity="0">
+        <path d="M262 300 Q262 226 330 226 Q398 226 398 300" fill="none" stroke="#2b2230" stroke-width="10"/>
+        <rect x="248" y="288" width="26" height="46" rx="12" fill="#c2553f" stroke="#2b2230" stroke-width="3"/>
+        <rect x="386" y="288" width="26" height="46" rx="12" fill="#c2553f" stroke="#2b2230" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="arms" fill="none" stroke="#e8a93a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+      <path id="arm-l" d="M270 410 Q250 470 330 470"/>
+      <path id="arm-r" d="M390 410 Q410 470 520 468"/>
+    </g>
+    <circle id="hand-l" cx="330" cy="470" r="15" fill="#c98b66" stroke="#2b2230" stroke-width="3"/>
+    <circle id="hand-r" cx="520" cy="468" r="15" fill="#c98b66" stroke="#2b2230" stroke-width="3"/>
+  </g>
+</svg>

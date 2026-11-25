@@ -1,0 +1,26 @@
+{
+  "voice": "Microsoft Zira Desktop (Windows SAPI, local, offline)",
+  "rate": -1,
+  "scenes": [
+    { "id": "s1", "title": "The problem", "sentences": [
+      "Five minutes before rehearsal, Marta needs to find the chorus in last week's recording.",
+      "Her old player wants to install a codec pack first.",
+      "Then it tells her the file is not supported.",
+      "All she needs is to hear it, stop it, and jump to the right spot."
+    ] },
+    { "id": "s2", "title": "The real app", "sentences": [
+      "So she opens mp3-playback, and chooses the file.",
+      "It starts playing at once, decoded by the page's own code.",
+      "She pauses. The sound stops, and the time holds.",
+      "She presses play, and it carries on from the same moment.",
+      "Now she clicks the waveform to jump to the chorus. The time and the sound agree."
+    ] },
+    { "id": "s3", "title": "What changed", "sentences": [
+      "Chorus found. No installer, no codec pack, nothing uploaded.",
+      "Marta ticks it off, and picks up her guitar."
+    ] },
+    { "id": "s4", "title": "Title", "sentences": [
+      "mp3-playback. Open an MP3. Hear it. Pause, resume, jump."
+    ] }
+  ]
+}

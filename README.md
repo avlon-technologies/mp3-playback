@@ -20,6 +20,10 @@ Choose a file, or drop one on the page. Space plays/pauses, the arrow keys move 
 MPEG-1/2/2.5 Layer III, mono / stereo / joint stereo (mid-side; intensity implemented, see limits) / dual channel, CBR and VBR (Xing/Info/VBRI), 8-48 kHz, ID3v2/ID3v1 tags skipped (title and artist shown),
 LAME gapless trimming. Layer I/II and non-MP3 files are refused with a clear message; corrupt frames are concealed and playback continues.
 
+## Promo
+
+[`docs/demo/promo.mp4`](docs/demo/promo.mp4) (82 s, narrated; beat 2 is a recording of the real app), [captions](docs/demo/captions.vtt), [transcript](docs/demo/transcript.md), [storyboard](docs/demo/storyboard.md), [how it is built and reviewed](docs/demo/README.md).
+
 ## Verification (read `docs/VERIFICATION.md`)
 
 - Decoder vs ffmpeg's decoder on 38 files (generated with LAME, real recordings, ISO-style conformance streams): worst max error 8.6e-6, worst SNR 113 dB; all meet the ISO 11172-4 full-accuracy bounds. Table per file in the report.

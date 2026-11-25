@@ -45,6 +45,7 @@ Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
 | 2026-11-25 | 2 | calling | one end-to-end assignment to the Developer; active-observer assignment to the Architect | calling | both running concurrently | this file | await first working slice |
 | 2026-11-25 | 2 | human | intervention: ISO 11172-4 full accuracy becomes a stretch goal; the required output is per-file measured differences, files tested and supported formats; first working slice = real MP3 through our decoder to audio output; journey verification and delivery are recorded separately | human | VISION.md revised (success criterion 1), milestones split | VISION.md, this file | notify Developer and Architect |
 | 2026-11-25 | 2 | human | intervention: commit meaningful self-contained working slices; capture the rationale for consequential choices in commit bodies; keep building after each commit | human | relayed to Developer and Architect | this file | Developer had ~15 min of uncommitted decoder/tooling/testdata work at 11:43Z |
+| 2026-11-25T11:54Z | 2 | Developer | first working slice: stereo_44k_cbr128_joint.mp3 (libmp3lame) decoded by src/decoder in a Worker → AudioWorklet → AudioContext destination; output tap shows non-silent PCM (rms 0.042, peak 0.45), 0 underruns | calling assessed | accepted against the human's definition. A grep of web/ and src/ found no decodeAudioData, <audio>, MediaSource or WebCodecs | 284a2d9 | Caveats: browser check was a SUBSTITUTE (Playwright + system Chrome; Claude-in-Chrome extension not connected for the Developer); audio verified by tap, not heard by a person; PCM-vs-reference and transport not yet verified |
 
 ## Architect inspections
 | Time | Impl revision inspected | Model revision covering it | Open discrepancies |
@@ -53,7 +54,7 @@ Phase: **2 — build** (phase 1 is satisfied by the human-provided vision)
 ## Milestones
 | Milestone | Time (UTC) | Commit |
 |---|---|---|
-| First working slice: a real MP3 decodes through our own decoder and reaches audio output (human-defined, 2026-11-25) | | |
+| First working slice: a real MP3 decodes through our own decoder and reaches audio output (human-defined, 2026-11-25) | 2026-11-25T11:54:18Z (27 min after kickoff) | 284a2d9 (engine 7727b1c, decoder dcc9c29) |
 | Full journey verification: open, play, pause, resume, seek and recovery exercised through the actual controls, plus the PCM reference comparison report | | |
 | Delivery: design pass, model/diagrams/conformance, promo, README, experience report | | |
 

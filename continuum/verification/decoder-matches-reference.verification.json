@@ -1,0 +1,131 @@
+{
+  "continuum-verification": "continuum-verification/0",
+  "name": "decoder-matches-reference",
+  "verifies": ["::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference"],
+  "expectation": "On every committed fixture, which together cover mono, stereo, joint stereo, CBR, VBR and at least two sample rates, the project's decoder output equals the committed reference PCM (ffmpeg mp3float) within max abs error 2^-14 and SNR 90 dB, at lag 0, over the whole file and at its trimmed edges.",
+  "run": {
+    "module": "continuum/verifiers/decoder-matches-reference.mjs",
+    "args": [
+      "--implementation", "${IMPLEMENTATION}",
+      "--result", "${RESULT}",
+      "--out", "${OUT}",
+      "--commit", "${COMMIT}",
+      "--tree", "${TREE}",
+      "--attestation", "${ATTESTATION}",
+      "--change-state", "${CHANGE_STATE}"
+    ]
+  },
+  "attestation": {
+    "profile": "continuum-claim-spec/0",
+    "id": "decoder-matches-reference",
+    "version": "1",
+    "rubric": "continuum-claim-rubric/4",
+    "claim": {
+      "language": "adl",
+      "kind": "requirement",
+      "element": "d18a71be-2449-42b7-9945-e1ba8b9fd76c",
+      "clause": "For a set of MP3 files covering mono, stereo, joint stereo, CBR, VBR and at least two sample rates, the PCM decoded by the project's own decoder is compared per file with the PCM of a trusted reference decoder, after accounting for decoder delay, alignment and rounding, and matches it on every file: max abs error at most 2^-14 and SNR at least 90 dB. The measured differences per file, the files tested and the formats supported are reported, together with whether each file meets the ISO 11172-4 full-accuracy stretch goal, which is not required."
+    },
+    "boundary": {
+      "statement": "The project's decoder (src/decoder/mp3file.js decodeAll, the same Mp3File and Mp3Reader the decoder worker runs) on every MP3 committed in test/fixtures/, compared with that fixture's committed full-length reference PCM in test/fixtures/reference/ (ffmpeg 9.0.2 mp3float, 32-bit float, native rate and channels, gapless-trimmed; provenance and digests in its MANIFEST.json), at lag 0, by the method of docs/VERIFICATION.md §1. The set is the one VISION success criterion 1 requires: mono, stereo, joint stereo, CBR, VBR and at least two sample rates.",
+      "excludes": [
+        { "what": "MPEG-2 (LSF) intensity stereo", "why": "Outside the vision's required set (success criterion 1 names mono, stereo, joint stereo, CBR, VBR and two sample rates; joint stereo is covered by mid/side). It is a known disagreement, not an untested gap: the decoder agrees with ffmpeg on l3-test45/46 (114 dB) but differs from those vectors' own 16-bit reference PCM (7.6 and 11.7 dB), docs/VERIFICATION.md §7. No committed fixture uses intensity stereo, and the scope check reports that (intensityStereoFiles)." },
+        { "what": "MPEG-1 intensity stereo", "why": "Outside the vision's required set, for the same reason. It is implemented but untested: none of the 38 files of the reported result and none of the committed fixtures uses it (docs/VERIFICATION.md §7), so its correctness is unverified and this claim says nothing about it." },
+        { "what": "dual channel, MPEG-2.5 (8 / 11.025 / 12 kHz), free format and the other formats docs/VERIFICATION.md §5 lists beyond the vision's required set", "why": "The vision requires the set this claim covers; formats beyond it have no committed reference PCM and are not part of the stated set." },
+        { "what": "the 32 further files of the reported 38-file result (ISO-style vectors, real recordings, other generated files)", "why": "They are git-ignored test data, not committed, so a clean checkout cannot observe them. Their stored measurements are past results and are never evidence of this commit." },
+        { "what": "the shipped worker protocol, the player and the audio output", "why": "Which decoder sits on the playback path is the requirement ShippedPathDecodesItself; this claim is about the decoder's output." }
+      ]
+    },
+    "scope": {
+      "discovery": "Executed over the commit's files: every test/fixtures/*.mp3 is a path, and it is in scope when reference/MANIFEST.json lists a reference PCM for it and both the fixture's and the reference's sha256 equal the manifest's. A fixture without one, a manifest entry without a fixture, and any vision format class (mono, stereo, joint stereo, CBR, VBR, at least two sample rates) that no in-scope fixture covers are unresolved. Formats are read from every frame header by a parser in the verifier, independent of src/: mono = mono frames; stereo = frames coding the two channels independently (stereo mode, or joint-stereo mode with neither mid/side nor intensity); joint stereo = joint-stereo frames using mid/side or intensity; CBR = one bitrate and no Xing tag; VBR = several bitrates or a Xing tag.",
+      "concurrency": false,
+      "concurrencyStatement": "Decoding a file is a synchronous, deterministic computation over its bytes in one context. Nothing interleaves in it, and the claim is about its output, not about scheduling."
+    },
+    "polarities": {
+      "notApplicable": []
+    },
+    "assumptions": [
+      { "id": "A1-reference", "statement": "The committed reference PCM is ffmpeg mp3float's decode of each fixture (the reference docs/VERIFICATION.md names), as its MANIFEST.json records and tools/check-reference-pcm.mjs corroborates against evidence committed before it. The verifier checks the digests, not how the reference was produced." },
+      { "id": "A2-stereo", "statement": "VISION criterion 1 lists stereo beside joint stereo. No committed fixture carries the stereo channel-mode header (mode 0): the scope check reports stereoChannelModeFiles. Independently coded left/right frames are present inside joint-stereo-mode files (mode extension 0), and the scope counts those as the stereo class. If stereo is read as the channel-mode header, that class is uncovered." },
+      { "id": "A3-files", "statement": "The six fixtures are LAME encodes of synthetic signals (test/fixtures/MANIFEST.json), not recordings. The statement does not say 'real', and neither do the requirement's desc or docs/VERIFICATION.md; VISION criterion 1 does." },
+      { "id": "A4-alignment", "statement": "Decoder delay is accounted for by gapless trimming on both sides, so the comparison is at lag 0 with no lag search. This is stricter than the reported method, which searched for a lag and found 0 on every file." }
+    ],
+    "checks": [
+      {
+        "id": "reference-scope",
+        "kind": "scope",
+        "method": "executed-fixture-inventory",
+        "qualifies": ["L2"],
+        "statement": "every committed fixture is paired with a committed reference whose digests match the manifest, the set covers every format class VISION criterion 1 requires, and nothing is unresolved",
+        "criterion": { "scopeComplete": true }
+      },
+      {
+        "id": "decodes-within-threshold",
+        "kind": "case",
+        "method": "executed-pcm-comparison",
+        "polarity": "allowed",
+        "qualifies": ["L1", "L2"],
+        "statement": "the project's decoder output covers every sample of the fixture's reference PCM, and over all of them, at lag 0 and on every channel, max abs error is at most 2^-14 and SNR is at least 90 dB; the measured max abs, RMS error, SNR, the ISO full-accuracy result and the format are reported",
+        "criterion": { "equals": { "coversReference": true, "maxAbsAtMost2pow14": true, "snrAtLeast90dB": true } }
+      },
+      {
+        "id": "edges-within-threshold",
+        "kind": "case",
+        "method": "executed-pcm-comparison",
+        "polarity": "boundary",
+        "control": "decodes-within-threshold",
+        "qualifies": ["L2"],
+        "statement": "at the file's edges, where decoder delay and end padding are trimmed: the decoded length equals the reference length exactly, and the first and last 2304 samples of every channel are within max abs 2^-14 of the reference",
+        "criterion": { "equals": { "sameLengthAsReference": true, "edgesMaxAbsAtMost2pow14": true } }
+      },
+      {
+        "id": "unsupported-layer-refused",
+        "kind": "case",
+        "method": "executed-function-call",
+        "polarity": "rejected",
+        "control": "decodes-within-threshold",
+        "qualifies": ["L1", "L2"],
+        "statement": "the same fixture with every frame header marked Layer II, a format outside the supported set, is refused by the decoder and produces no PCM to compare, instead of being decoded into something",
+        "criterion": { "equals": { "refused": true, "pcmSamples": 0 } }
+      },
+      {
+        "id": "report-states-formats",
+        "kind": "structural",
+        "method": "static-document",
+        "qualifies": ["L1"],
+        "statement": "the verification report states the threshold, has a formats-supported section and names the files tested (a document; it counts at L1 only, and the measured differences per file at this commit are this verifier's own observations)",
+        "criterion": { "equals": { "formatsSupportedSection": true, "thresholdStated": true, "namesFilesTested": true } }
+      }
+    ],
+    "violations": [
+      { "class": "requirement-bypass", "statement": "a decoded output sample differs from the reference by more than 2^-14 while the decoder still runs: the obligation is no longer met on that file" },
+      { "class": "boundary-shift", "statement": "the trim at a file's edge moves (end padding not removed), so the decoded file is longer than the reference although every reference sample still matches" }
+    ],
+    "challenges": [
+      {
+        "id": "perturbed-output-sample",
+        "kind": "deliberate-fault",
+        "class": "requirement-bypass",
+        "statement": "Mp3Reader.read adds 2^-12 to one output sample (sample 4096 of the first channel) of every file. Applied only to a scratch copy of the assessed commit.",
+        "change": {
+          "patch": "continuum/challenges/decoder-perturbed-output-sample.patch",
+          "digest": "sha256:01539d4a99fb3216accda249ce5645845c41dc71708b52b37eff47c85c34a871",
+          "files": ["src/decoder/mp3file.js"]
+        },
+        "expect": { "check": "decodes-within-threshold", "path": "test/fixtures/fx_stereo_44k_cbr128_joint.mp3", "reason": "maxAbsAtMost2pow14 is false, expected true" }
+      },
+      {
+        "id": "end-padding-not-trimmed",
+        "kind": "deliberate-fault",
+        "class": "boundary-shift",
+        "statement": "Mp3File no longer trims the encoder's end padding (skipEnd stays 0), so every file with padding ends with extra samples. Applied only to a scratch copy of the assessed commit.",
+        "change": {
+          "patch": "continuum/challenges/decoder-end-padding-not-trimmed.patch",
+          "digest": "sha256:b0b405805ecd087d46f5047f36ebb1a3627a8f8a3c25f268bbcd6e3a6a9d31d6",
+          "files": ["src/decoder/mp3file.js"]
+        },
+        "expect": { "check": "edges-within-threshold", "path": "test/fixtures/fx_stereo_44k_cbr128_joint.mp3", "reason": "sameLengthAsReference is false, expected true" }
+      }
+    ]
+  }
+}

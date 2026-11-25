@@ -1,0 +1,13 @@
+diff --git a/src/decoder/mp3file.js b/src/decoder/mp3file.js
+index ee83729..81bd3db 100644
+--- a/src/decoder/mp3file.js
++++ b/src/decoder/mp3file.js
+@@ -131,6 +131,8 @@ export class Mp3Reader {
+     const limit = f.totalSamples + f.skipStart - firstRaw; // raw samples allowed in this chunk
+     if (limit < to) to = Math.max(from, limit);
+     const out = chans.map((c) => c.subarray(from, to));
++    // FAULT (requirement-bypass): one output sample is perturbed by 2^-12, above the 2^-14 threshold
++    { const k = 4096 - startSample; if (k >= 0 && k < out[0].length) out[0][k] += 2 ** -12; }
+     return { start: startSample, channels: out, done: this.next >= f.frameCount };
+   }
+ }

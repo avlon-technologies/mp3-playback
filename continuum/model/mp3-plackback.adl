@@ -44,7 +44,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
         desc "Opening a second file during playback stops the first and makes the second current; audio from two files, or from before and after a seek, never mixes."
       }
       requirement DecoderMatchesReference #d18a71be-2449-42b7-9945-e1ba8b9fd76c {
-        desc "Decoded PCM is compared against a reference decoder per file on a stated set of formats; the measured differences, files tested and supported formats are reported against a stated, justified threshold. ISO 11172-4 full accuracy is a stretch goal, not an invariant (VISION revision b149118)."
+        desc "Decoded PCM is compared against a reference decoder per file on a stated set of formats; the measured differences, files tested and supported formats are reported against a stated, justified threshold. ISO 11172-4 full accuracy is a stretch goal, not an invariant (VISION revision b149118). The Developer-stated acceptance threshold is max abs error at most 2^-14 and SNR at least 90 dB on every file tested."
       }
     }
 
@@ -193,12 +193,16 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
     desc "The AudioWorklet global scope on the audio rendering thread."
   }
   test DecoderReferenceComparison #d37781fe-ac6f-4d2e-ade2-120450cbfa79 {
-    desc "tools/compare.mjs decodes generated MP3s with the from-scratch decoder and with ffmpeg and reports SNR and error per file. Observed: about 116 dB SNR on 17 generated files (commit dcc9c29 body); the acceptance threshold is the Developer's to state."
+    desc "tools/compare.mjs decodes each MP3 with the from-scratch decoder and with ffmpeg mp3float (test-only reference) and reports max abs error, RMS, SNR and the ISO 11172-4 bounds per file. Developer-stated threshold: max abs error at most 2^-14 and SNR at least 90 dB on every file. Developer-reported at 2da2565 (docs/VERIFICATION.md): 38 files (17 generated, 4 real, 17 ISO-style vectors), all meet the threshold, worst max abs 8.6e-6, worst SNR 113 dB, all also meet the ISO full-accuracy stretch bounds. Not rerun by the Architect."
     verifies: Playback.ListenToLocalMp3.DecoderMatchesReference, Playback.Decoding.Mp3Decoder
   }
   test DecoderUnitTests #910c17d5-8cbc-4ce3-9f39-08b2be55367f {
     desc "test/decoder.test.mjs (node --test): seek is sample-exact against a continuous decode for CBR joint stereo and VBR; trimmed length from the LAME tag; non-MP3 data rejected with a clear error; corrupt frames concealed and playback reaches the end; truncated file; Layer II reported unsupported; ID3 tags skipped. Decoder level only: it exercises Mp3Decoder and Mp3Reader, not the player, UI or audio output. 7 of 7 passed when the Architect ran it at e30fcf4."
     verifies: Playback.Decoding.Mp3Decoder
+  }
+  test JourneyThroughRealUi #a826fd77-f08e-4656-9766-ff5ad308f4a7 {
+    desc "tools/e2e/journey.mjs drives the real UI in headed Chrome through Playwright (a substitute for Claude in Chrome, which was not connected) and measures the output tap against reference PCM: pause silences output within 5 ms and holds position exactly, resume continues at 0 samples offset, seek lands where displayed with heard equal to displayed within 150 ms, seek while paused stays paused and silent, end of track stops cleanly, a second file replaces the first without mixing, non-MP3, empty, Layer II files give clear messages without disturbing the current track, truncated and corrupt files play on. Developer-reported 33 of 33 passed at 2da2565 (docs/VERIFICATION.md); not rerun by the Architect. OS-level loopback shows the output counter leads the audible endpoint by about 90 ms on one Windows endpoint."
+    verifies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.TracksNeverMix, Playback.Control.Player, Playback.Output.PcmOutput
   }
   environment LocalBrowser #81bcf066-c145-45aa-b6ec-d5bc3c39a08d {
     desc "A desktop browser on the user's machine, served by a dependency-free local static server (server.mjs)."

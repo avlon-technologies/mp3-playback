@@ -137,7 +137,13 @@ export function scanFile(b) {
     let ok = false;
     if (h && (!first || same(first, h))) {
       const next = pos + h.frameSize;
-      if (next <= end) ok = same(h, parseLayer3Header(b, next)) || isTail(next);
+      if (next <= end) {
+        // A frame is real if a valid frame follows it, if only a tag/EOF follows, or if it starts exactly where the previous
+        // verified frame ended (that frame's own check already proved a header sits here); the last case keeps the final
+        // frame before trailing garbage and the last good frame before a damaged region.
+        const contiguous = offsets.length > 0 && pos === offsets[offsets.length - 1] + sizes[sizes.length - 1];
+        ok = same(h, parseLayer3Header(b, next)) || isTail(next) || contiguous;
+      }
     }
     if (!ok) { pos++; skippedBytes++; continue; }
     if (!first) {

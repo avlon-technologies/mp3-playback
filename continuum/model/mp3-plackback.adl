@@ -165,6 +165,10 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
         statement "The player requests another decode chunk only while less than about 1.5 s of PCM is queued ahead of the heard position, and has at most one request in flight."
       }
 
+      business-rule TransportModeSemantics #db42498e-5226-4c99-93c1-6920e9e96177 {
+        statement "A successfully opened file starts playing at once. Seek keeps the current mode: playing continues from the target, paused stays paused and silent at the target. Seeking after the track has ended leaves the player paused at the new position; Play at the end restarts from the beginning. Reaching the end stops cleanly (state ended)."
+      }
+
       resource PlaybackSession #0c1d036a-8215-4f92-8aa0-095c7e544910 [cache] {
         desc "Transport state, current track, epoch and the displayed-position mirror. In memory; lost on reload."
       }
@@ -173,7 +177,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
         desc "The playback controller (web/player.js): sequences open, play, pause and seek; pulls PCM from the decoder and pushes it to the output; mirrors the heard position for display."
         realizes: Playback.ListenToLocalMp3
         satisfies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.TracksNeverMix
-        applies: SingleWriterTransportState, OpenReplacesOnlyOnSuccess, BoundedReadAhead, ::Mp3Plackback.Playback.Output.EpochFencing
+        applies: SingleWriterTransportState, OpenReplacesOnlyOnSuccess, TransportModeSemantics, BoundedReadAhead, ::Mp3Plackback.Playback.Output.EpochFencing
         subscribesTo: ::Mp3Plackback.Playback.Output.PositionReported
         invokes: ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying, ::Mp3Plackback.Playback.Decoding.LoudnessOverview.OverviewApi.ComputeOverview
         writes: PlaybackSession

@@ -34,7 +34,7 @@
       ]
     },
     "scope": {
-      "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader (assigns this.next or this.drop); each is an entry point.",
+      "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader at a requested sample, i.e. assigns this.next or this.drop a computed target; each is an entry point. The constructor (initial position) and read() (advances and consumes the drop count) only initialise or consume that state and are not entry points; the first read without a seek calls seek(0).",
       "concurrency": false,
       "concurrencyStatement": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
     },

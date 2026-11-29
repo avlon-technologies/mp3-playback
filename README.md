@@ -15,6 +15,10 @@ node server.mjs            # then open http://localhost:8731/
 
 Choose a file, or drop one on the page. Space plays/pauses, the arrow keys move 5 s, Home goes to the start, the waveform is the seek bar.
 
+**Volume**: a slider under the transport buttons, remembered in the browser. At 100% the decoded samples are untouched.
+
+**Equalizer**: in its own box under the player, shown and hidden with the "Show equalizer" button (hiding it does not switch it off). Ten bands (31 Hz to 16 kHz, ±12 dB) with presets: Flat, Soft Rock, Rock, Classical, Pop, Jazz, Dance, Hip-Hop, Acoustic, Vocal, Bass Boost and Treble Boost. Moving a slider makes a custom setting (double-click a slider to zero it); the setting is remembered in the browser. The filters are the app's own (peaking biquads in `web/pcm-worklet.js`); Flat is an exact bypass, and boosts are given headroom so that they cannot clip, which makes boosted presets somewhat quieter than Flat.
+
 ## What it supports
 
 MPEG-1/2/2.5 Layer III, mono / stereo / joint stereo (mid-side; intensity implemented, see limits) / dual channel, CBR and VBR (Xing/Info/VBRI), 8-48 kHz, ID3v2/ID3v1 tags skipped (title and artist shown),
@@ -55,7 +59,7 @@ ffmpeg is used only as a test reference/encoder (put the binary at `.tools/ffmpe
 | path | what |
 |---|---|
 | `src/decoder/` | the from-scratch decoder: `header.js` (frames, tags, resync), `decoder.js` (Layer III), `tables*.js`, `mp3file.js` (index, seek, gapless, concealment) |
-| `web/` | UI (`index.html`, `app.css`, `app.js`), `player.js` (engine control), `decoder-worker.js`, `overview-worker.js`, `pcm-worklet.js` (PCM output + output tap) |
+| `web/` | UI (`index.html`, `app.css`, `app.js`), `player.js` (engine control), `decoder-worker.js`, `overview-worker.js`, `pcm-worklet.js` (PCM output, equalizer filters + output tap), `equalizer.js` (bands and presets) |
 | `server.mjs` | static server, optional `--test-hooks` for the verification harness |
 | `tools/` | comparison harness, test-data scripts, E2E journey, loopback recording, report generator |
 | `docs/VERIFICATION.md`, `docs/evidence/` | verification report and raw measurements |
@@ -64,4 +68,4 @@ ffmpeg is used only as a test reference/encoder (put the binary at `.tools/ffmpe
 
 ## Known limits
 
-See "Known gaps" in `docs/VERIFICATION.md`. Headlines: MPEG-2 intensity stereo disagrees with one reference (ffmpeg agrees with us); MPEG-1 intensity stereo is implemented but no test file exercises it; no volume control of its own; Chromium-based browsers only (AudioWorklet).
+See "Known gaps" in `docs/VERIFICATION.md`. Headlines: MPEG-2 intensity stereo disagrees with one reference (ffmpeg agrees with us); MPEG-1 intensity stereo is implemented but no test file exercises it; Chromium-based browsers only (AudioWorklet).

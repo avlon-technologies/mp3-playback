@@ -36,9 +36,11 @@ A person on their own computer who has MP3 files on local disk and wants to list
 - ID3v2 tags at the start and ID3v1 at the end are tolerated (skipped). Displaying the title is optional.
 - Accurate seeking in CBR files. Seeking in VBR files uses the Xing/Info TOC where present, or otherwise an approach the Developer documents. Its accuracy is reported.
 
+- **Equalizer** *(added 2026-11-28 at the human's request; it was an exclusion before)*: a ten-band graphic equalizer with named presets (Flat, Soft Rock, Rock, Classical and others) and per-band adjustment. It is applied to the decoded PCM by the app's own filters, in keeping with hard constraint 2, and with every band at 0 dB the output is unchanged.
+
 ## Exclusions
 
-- Playlists, library management, streaming or network URLs, editing, equalizer or effects, and encoding.
+- Playlists, library management, streaming or network URLs, editing, effects other than the equalizer, and encoding.
 - Gapless metadata (LAME encoder delay/padding trimming) is optional. If it is not implemented, account for it in the verification and report it.
 - Mobile platforms, unless the chosen platform naturally covers them.
 

@@ -1,4 +1,5 @@
 import { Player } from '/player.js';
+import { EQ_BANDS, EQ_PRESETS, EQ_MAX_DB } from '/equalizer.js';
 
 const $ = (id) => document.getElementById(id);
 const player = new Player();
@@ -7,7 +8,7 @@ window.mp3playback = { player }; // handle for the verification harness
 const els = {
   empty: $('empty'), player: $('player'), error: $('error'), fileInput: $('file-input'), title: $('title'), artist: $('artist'),
   format: $('format'), seek: $('seek'), cur: $('time-current'), tot: $('time-total'), play: $('play'), status: $('status'),
-  viz: $('viz'), frames: $('frame-readout'),
+  viz: $('viz'), frames: $('frame-readout'), eqPreset: $('eq-preset'), eqBands: $('eq-bands'), volume: $('volume'), volumeVal: $('volume-val'), eqCard: $('eq-card'), eqToggle: $('eq-toggle'),
 };
 
 const fmtTime = (s) => {
@@ -41,6 +42,7 @@ function render(s) {
   const hasTrack = !!s.info;
   els.empty.hidden = hasTrack;
   els.player.hidden = !hasTrack;
+  els.eqCard.hidden = !hasTrack || els.eqToggle.getAttribute('aria-expanded') !== 'true';
   if (s.error) {
     $('error').hidden = false;
     $('error-title').textContent = hasTrack ? 'That file can\'t be played, so the current track keeps going' : 'That file can\'t be played';
@@ -74,10 +76,72 @@ function render(s) {
     loading: 'Loading…', ready: 'Ready', playing: 'Playing', paused: `Paused at ${fmtTime(s.position)}`, ended: 'Finished. Press play to hear it again.',
   }[s.state] || '';
   els.status.textContent = text + damaged;
+  if (typeof s.volume === 'number') {
+    const pct = Math.round(s.volume * 100);
+    els.volume.value = String(pct); els.volumeVal.textContent = pct + '%'; els.volume.setAttribute('aria-valuetext', pct + ' percent');
+    els.volume.style.setProperty('--fill', pct + '%');
+  }
+  if (s.eq) {
+    els.eqPreset.value = s.eq.preset;
+    s.eq.gains.forEach((g, i) => { eqSliders[i].value = String(g); eqSliders[i].setAttribute('aria-valuetext', fmtDb(g)); eqReadouts[i].textContent = fmtDb(g, true); });
+  }
   document.body.dataset.state = s.state;
 }
+// ---- equalizer: sliders and presets are requests to the Player; what they show comes back in the snapshot --------------------
+const EQ_STORE = 'mp3-playback.equalizer';
+const fmtDb = (g, short) => (g > 0 ? '+' : g < 0 ? '\u2212' : '') + Math.abs(g) + (short ? '' : ' dB');
+const fmtHz = (f) => (f >= 1000 ? `${f / 1000}k` : String(Math.round(f)));
+const eqSliders = [], eqReadouts = [];
+const applyEq = (request) => {
+  player.setEqualizer(request);
+  try { localStorage.setItem(EQ_STORE, JSON.stringify(eqSliders.map((sl) => Number(sl.value)))); } catch { /* storage unavailable: the setting lasts for this visit */ }
+};
+for (const p of [...EQ_PRESETS, { id: 'custom', name: 'Custom' }]) {
+  const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; if (p.id === 'custom') o.hidden = true;
+  els.eqPreset.append(o);
+}
+EQ_BANDS.forEach((f, i) => {
+  const wrap = document.createElement('label'); wrap.className = 'eq-band';
+  const val = document.createElement('span'); val.className = 'eq-val'; val.setAttribute('aria-hidden', 'true');
+  const sl = document.createElement('input');
+  sl.type = 'range'; sl.min = String(-EQ_MAX_DB); sl.max = String(EQ_MAX_DB); sl.step = '1'; sl.value = '0';
+  sl.setAttribute('aria-label', `${f >= 1000 ? f / 1000 + ' kilohertz' : Math.round(f) + ' hertz'}`);
+  sl.addEventListener('input', () => applyEq({ gains: eqSliders.map((x) => Number(x.value)) }));
+  sl.addEventListener('dblclick', () => { sl.value = '0'; applyEq({ gains: eqSliders.map((x) => Number(x.value)) }); });
+  const hz = document.createElement('span'); hz.className = 'eq-hz'; hz.textContent = fmtHz(f); hz.setAttribute('aria-hidden', 'true');
+  wrap.append(val, sl, hz);
+  eqSliders[i] = sl; eqReadouts[i] = val;
+  els.eqBands.append(wrap);
+});
+els.eqPreset.addEventListener('change', () => applyEq({ preset: els.eqPreset.value }));
+$('eq-reset').addEventListener('click', () => applyEq({ preset: 'flat' }));
+
+// The equalizer has its own box under the player; the button in the player shows or hides it. Hiding the box does not switch
+// the equalizer off. Whether it is open lives on the button (aria-expanded), which is presentation only.
+const EQ_OPEN_STORE = 'mp3-playback.equalizer-open';
+const setEqOpen = (open) => {
+  els.eqToggle.setAttribute('aria-expanded', String(open));
+  els.eqToggle.textContent = open ? 'Hide equalizer' : 'Show equalizer';
+  els.eqCard.hidden = !open || els.player.hidden;
+};
+els.eqToggle.addEventListener('click', () => {
+  const open = els.eqToggle.getAttribute('aria-expanded') !== 'true';
+  setEqOpen(open);
+  try { localStorage.setItem(EQ_OPEN_STORE, open ? '1' : '0'); } catch { /* storage unavailable */ }
+});
+try { setEqOpen(localStorage.getItem(EQ_OPEN_STORE) === '1'); } catch { setEqOpen(false); }
+
+// ---- volume ---------------------------------------------------------------------------------------------------------------
+const VOL_STORE = 'mp3-playback.volume';
+els.volume.addEventListener('input', () => {
+  player.setVolume(Number(els.volume.value) / 100);
+  try { localStorage.setItem(VOL_STORE, els.volume.value); } catch { /* storage unavailable: the setting lasts for this visit */ }
+});
+
 player.addEventListener('change', (e) => render(e.detail));
 render(player.snapshot());
+try { const v = localStorage.getItem(VOL_STORE); if (v !== null && v !== '' && Number.isFinite(Number(v))) player.setVolume(Number(v) / 100); } catch { /* nothing saved */ }
+try { const saved = JSON.parse(localStorage.getItem(EQ_STORE)); if (Array.isArray(saved)) player.setEqualizer({ gains: saved }); } catch { /* nothing saved */ }
 
 // ---- opening files ------------------------------------------------------------
 const chooseFile = () => { els.fileInput.value = ''; els.fileInput.click(); };
@@ -119,7 +183,7 @@ els.seek.addEventListener('keydown', (e) => {
   else if (e.key === 'End') { e.preventDefault(); player.seek(player.duration); }
 });
 window.addEventListener('keydown', (e) => {
-  if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement || e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (!player.info) return;
   if (e.key === ' ') { e.preventDefault(); player.toggle(); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); player.skip(-5); }

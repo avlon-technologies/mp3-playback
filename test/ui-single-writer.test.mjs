@@ -11,14 +11,15 @@ import { installDom } from './helpers/fake-dom.mjs';
 import { log, emitChange, setSnapshot } from './helpers/player-spy.mjs';
 
 const INFO = { version: 'MPEG-1', sampleRate: 44100, modeName: 'stereo', vbr: false, bitrateKbps: 128, minBitrate: 128, maxBitrate: 128, totalSamples: 441000, duration: 10, frameCount: 383, samplesPerFrame: 1152, skipStart: 0, id3: {}, truncated: false };
-const snap = (state, position = 0, extra = {}) => ({ state, position, duration: 10, info: INFO, fileName: 'a.mp3', error: null, concealed: 0, underruns: 0, overview: null, ...extra });
+const snap = (state, position = 0, extra = {}) => ({ state, position, duration: 10, info: INFO, fileName: 'a.mp3', error: null, concealed: 0, underruns: 0, overview: null, eq: { preset: 'flat', gains: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, volume: 1, ...extra });
 const appSource = readFileSync(new URL('../web/app.js', import.meta.url), 'utf8');
 
 setSnapshot(snap('paused'));
 const dom = installDom();
 const spyUrl = new URL('./helpers/player-spy.mjs', import.meta.url).href;
+const eqUrl = new URL('../web/equalizer.js', import.meta.url).href;
 const dir = mkdtempSync(join(tmpdir(), 'mp3pb-ui-'));
-writeFileSync(join(dir, 'app.mjs'), appSource.replace("from '/player.js'", `from '${spyUrl}'`));
+writeFileSync(join(dir, 'app.mjs'), appSource.replace("from '/player.js'", `from '${spyUrl}'`).replace("from '/equalizer.js'", `from '${eqUrl}'`));
 await import(pathToFileURL(join(dir, 'app.mjs')).href);
 const calls = () => log.calls.filter((c) => c[0] !== 'addEventListener' && c[0] !== 'snapshot');
 const reset = () => { log.calls.length = 0; };
@@ -58,6 +59,55 @@ test('each UI action issues exactly the matching Player request and nothing else
   assert.deepEqual(calls(), []);
 });
 
+test('equalizer: sliders, preset list and Reset each issue one setEqualizer request; the display comes from the snapshot', () => {
+  const sliders = dom.el('eq-bands').children.map((label) => label.children[1]);
+  assert.equal(sliders.length, 10, 'ten band sliders');
+  const options = dom.el('eq-preset').children.map((o) => o.value);
+  assert.ok(options.includes('soft-rock') && options.includes('classical') && options.includes('flat'));
+  reset(); dom.el('eq-preset').value = 'classical'; dom.el('eq-preset').fire('change');
+  assert.deepEqual(calls(), [['setEqualizer', { preset: 'classical' }]]);
+  reset(); sliders[0].value = '6'; sliders[0].fire('input');
+  assert.deepEqual(calls(), [['setEqualizer', { gains: [6, 0, 0, 0, 0, 0, 0, 0, 0, 0] }]]);
+  reset(); dom.el('eq-reset').fire('click');
+  assert.deepEqual(calls(), [['setEqualizer', { preset: 'flat' }]]);
+  // what is shown is the Player's setting, not what the UI last asked for
+  emitChange(snap('playing', 1, { eq: { preset: 'custom', gains: [3, -2, 0, 0, 0, 0, 0, 0, 0, 12] } }));
+  assert.equal(dom.el('eq-preset').value, 'custom');
+  assert.deepEqual(sliders.map((s) => s.value), ['3', '-2', '0', '0', '0', '0', '0', '0', '0', '12']);
+  assert.equal(sliders[0].attrs['aria-valuetext'], '+3 dB');
+  emitChange(snap('paused', 3));
+  assert.equal(dom.el('eq-preset').value, 'flat');
+  assert.equal(sliders[0].value, '0');
+});
+
+test('the equalizer box is separate, hidden until asked for, and showing or hiding it asks the Player for nothing', () => {
+  const card = dom.el('eq-card'), btn = dom.el('eq-toggle');
+  emitChange(snap('playing', 1));
+  assert.equal(card.hidden, true, 'hidden by default');
+  assert.equal(btn.textContent, 'Show equalizer');
+  reset(); btn.fire('click');
+  assert.equal(card.hidden, false); assert.equal(btn.attrs['aria-expanded'], 'true'); assert.equal(btn.textContent, 'Hide equalizer');
+  emitChange(snap('paused', 2));
+  assert.equal(card.hidden, false, 'stays open across renders');
+  emitChange({ ...snap('idle'), info: null });
+  assert.equal(card.hidden, true, 'no track: no equalizer box');
+  emitChange(snap('paused', 2));
+  assert.equal(card.hidden, false, 'back with the track');
+  btn.fire('click');
+  assert.equal(card.hidden, true); assert.equal(btn.attrs['aria-expanded'], 'false');
+  assert.deepEqual(calls(), [], 'presentation only');
+});
+
+test('volume: the slider issues one setVolume request (0..1); the display comes from the snapshot', () => {
+  reset(); dom.el('volume').value = '40'; dom.el('volume').fire('input');
+  assert.deepEqual(calls(), [['setVolume', 0.4]]);
+  emitChange(snap('playing', 1, { volume: 0.25 }));
+  assert.equal(dom.el('volume').value, '25');
+  assert.equal(dom.el('volume-val').textContent, '25%');
+  emitChange(snap('paused', 3));
+  assert.equal(dom.el('volume').value, '100');
+});
+
 test('Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)', () => {
   emitChange(snap('ended', 10));
   assert.equal(dom.el('play').attrs['aria-label'], 'Play again');
@@ -72,7 +122,7 @@ test('the UI never assigns, defines or deletes anything on the Player', () => {
 
 test('the UI reads the Player only through snapshot(), info/duration guards and its public methods', () => {
   dom.rafs.splice(0).forEach((fn) => fn()); // one scrubber frame: reads the snapshot to draw
-  const allowed = new Set(['snapshot', 'addEventListener', 'open', 'toggle', 'play', 'pause', 'seek', 'skip', 'info', 'duration']);
+  const allowed = new Set(['snapshot', 'addEventListener', 'open', 'toggle', 'play', 'pause', 'seek', 'skip', 'setEqualizer', 'setVolume', 'info', 'duration']);
   const bad = [...new Set(log.gets)].filter((p) => !allowed.has(p));
   assert.deepEqual(bad, [], 'no direct reads of state fields such as state/pos/epoch/total');
 });

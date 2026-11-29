@@ -1,6 +1,8 @@
 // Player: orchestrates the decoder worker (our MP3 decoder) and the AudioWorklet PCM output.
 // States: idle | loading | ready | playing | paused | ended.  Failed opens never disturb the current track.
 
+import { resolveEqualizer } from './equalizer.js';
+
 const READ_FRAMES = 12;        // frames per decode request (~0.3 s at 44.1 kHz stereo)
 const TARGET_BUFFER_S = 1.5;   // keep this much decoded audio queued in the worklet
 
@@ -19,6 +21,8 @@ export class Player extends EventTarget {
     this._ids = 0; this._pending = new Map(); this._trackSeq = 0;
     this._captureWaiters = [];
     this.log = [];
+    this.eq = resolveEqualizer();  // { preset, gains[10] in dB }; applied in the output worklet
+    this.volume = 1;               // slider position 0..1; the output gain is its square (closer to how loudness is heard)
   }
 
   get sampleRate() { return this.info ? this.info.sampleRate : 44100; }
@@ -29,6 +33,7 @@ export class Player extends EventTarget {
     return {
       state: this.state, position: this.position, duration: this.duration, info: this.info, fileName: this.fileName,
       error: this.error, concealed: this.concealed, underruns: this.underruns, overview: this.overview,
+      eq: { preset: this.eq.preset, gains: this.eq.gains.slice() }, volume: this.volume,
     };
   }
   _emit() { this.dispatchEvent(new CustomEvent('change', { detail: this.snapshot() })); }
@@ -54,6 +59,8 @@ export class Player extends EventTarget {
       this.tap.connect(this.analyser);
       this.node.port.onmessage = (e) => this._onWorklet(e.data);
       this.tap.port.onmessage = (e) => { if (e.data.type === 'capture') { const w = this._captureWaiters.shift(); if (w) w(e.data); } };
+      this.node.port.postMessage({ type: 'eq', gains: this.eq.gains });
+      this.node.port.postMessage({ type: 'volume', gain: this.volume * this.volume });
     }
   }
 
@@ -185,6 +192,22 @@ export class Player extends EventTarget {
   }
 
   skip(deltaSeconds) { return this.seek(this.position + deltaSeconds); }
+
+  /** Set the equalizer: `{ preset: 'rock' }` or `{ gains: [10 values in dB] }`. Works with or without a track; it does not
+   *  touch transport state, position or the queue. */
+  /** Set the volume, 0 (silent) to 1 (full, the decoded samples unchanged). Does not touch transport state or position. */
+  setVolume(value) {
+    const v = Number(value);
+    this.volume = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1;
+    if (this.node) this.node.port.postMessage({ type: 'volume', gain: this.volume * this.volume });
+    this._emit();
+  }
+
+  setEqualizer(request) {
+    this.eq = resolveEqualizer(request);
+    if (this.node) this.node.port.postMessage({ type: 'eq', gains: this.eq.gains });
+    this._emit();
+  }
 
   // ---- verification helpers (used by the test harness, harmless in normal use) ----
   captureStart() { this.tap.port.postMessage({ type: 'arm' }); }

@@ -10,7 +10,7 @@ export function emitChange(s) { setSnapshot(s); for (const fn of listeners) fn({
 
 const rec = (name) => (...args) => { log.calls.push([name, ...args.map((a) => (a && a.name ? { file: a.name } : a))]); };
 const core = {
-  open: rec('open'), play: rec('play'), pause: rec('pause'), toggle: rec('toggle'), seek: rec('seek'), skip: rec('skip'),
+  open: rec('open'), play: rec('play'), pause: rec('pause'), toggle: rec('toggle'), seek: rec('seek'), skip: rec('skip'), setEqualizer: rec('setEqualizer'), setVolume: rec('setVolume'),
   snapshot: () => snap,
   addEventListener: (type, fn) => { log.calls.push(['addEventListener', type]); if (type === 'change') listeners.push(fn); },
   get info() { return snap && snap.info; },

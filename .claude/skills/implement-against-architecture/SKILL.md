@@ -28,6 +28,8 @@ It delegates: reading the model is `understand-architecture`; an
 `development-package`; drift is `reconcile-architecture`. Whether the model
 must move, and what waits for adoption, is this skill's.
 
+For existing implementation changes, use the `continuum` skill §5b before classifying their architectural impact.
+
 ## Scope boundary: visualization is not implementation
 
 A request to **draw, show, propose, improve, revise or polish a diagram** is not an implementation request and authorizes no ADL, BDL, code or transition edit: route it to the `continuum-diagram` skill. The model grounds a proposed diagram; it is not a mandate to adopt speculative parts. When a request includes both, handle the implementation part here and still deliver the diagram, labelled proposal or implementation.
@@ -177,7 +179,12 @@ build or a requested implementation of a model change.
    observes the real implementation. Run `continuum conformance check <package>
    --worktree --json` during development. Fix mismatches and missing coverage.
    If a clause cannot be verified, report the clause and the missing observation.
-3. Commit the implementation, declarations, and verifiers. Run
+   Declaring a claim, its dependency-free verifier, or `NOT-REQUIRED.json`:
+   `references/declaring-claims.md`.
+3. Commit the implementation, declarations, and verifiers. When a change
+   makes a consequential architectural choice, record the constraint that
+   drove it and why you chose this behavior in the commit body or PR
+   description. Run
    `continuum conformance check <package> --commit <sha> --json`. Require
    both the Host's `CONFORMS` status and evidence at L1 or higher for every
    in-scope clause. Compare the assessment to the model inventory, including

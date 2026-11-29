@@ -24,11 +24,7 @@ a model of the code's structure, never the architecture you would have designed.
 
 ## 0. The two halves
 
-**You decide what the architecture is.** Continuum owns the lifecycle:
-provenance, the authoritative compile, citation mechanics, hashing, manifest
-closure, packaging, reproducibility. There is no scanner and there is not going
-to be one. **Never hand-build what the lifecycle guarantees** — a provenance,
-hash, attestation or verdict derived in prose swaps a checkable fact for a claim.
+Infer the architecture from evidence. Continuum owns provenance, compilation, citations, hashes, packaging and reproducibility. There is no scanner. Never hand-build what the lifecycle guarantees.
 
 ```bash
 continuum recover init | resume
@@ -57,18 +53,21 @@ for **a prior session** — `continuum/recovery/`, the lineage carrier (§3).
 `init` captures root, name, branch, revision, dirty state, timestamp and
 toolchain pin from your own git. **Never fabricate any of it.** First recovery
 → `continuum recover init`; recovered before → `continuum recovery resume`
-(§3). An existing session is **refused** by `init` rather than replaced: it is
-provenance, and its ids are what a later recovery reuses.
+(§3). A change to a model you keep is reconciled, not re-recovered
+(`continuum-authoring` `architectural-learning.md` §3). An existing session is **refused** by `init` rather than replaced: it is
+provenance, and its ids are what a later recovery reuses. The recorded
+revision is also the baseline a later "what changed since this model?" reads
+(`understand-architecture` §10).
 
 **A dirty tree is provenance, not a failure.** It is recorded, the session says
 the commit will not necessarily reproduce the recovery, and under §8 it cannot
 reach `reproducible`. **Never clean a tree, and never restamp a session.**
 
-Other snapshots, without disturbing the checkout — **read
-`references/snapshots-and-identity.md` before recovering a ref or a PR**: a
-ref is `git -C <target> worktree add --detach <scratch>/snap <ref>`; a PR is
-head and `git merge-base` base, each in its own worktree, both recovered, then
-handed to `change-architecture` §5.
+Other snapshots — **read `references/snapshots-and-identity.md` first**: a
+ref is a `worktree add --detach`; a PR is head and `merge-base` base, both
+recovered, then `change-architecture` §5.
+
+Learn before modelling (`continuum` skill §5b; `continuum-authoring` `architectural-learning.md` §2): source-led: an intent scan for questions, your own reading of what runs, then history only as it adds; review before hand-over.
 
 ## 2. Inspect before modelling; keep the three laws
 
@@ -82,7 +81,29 @@ is a gap rather than an inference.
 
 **Recover architecture, not source structure.** Not every file, class or test
 is an element. Sparse is acceptable; below the architectural floor, more
-elements is worse. Produce the flat inventory (`author-architecture` §2) first.
+elements is worse. Produce the flat inventory (`author-architecture` §2)
+after investigation and before authoring.
+
+### Documented intent
+
+**Before investigating, read `references/documented-intent.md`**: search in
+proportion for a `VISION.md` or its equivalents, scan it early for questions,
+read it beside the code, and check intent coverage at §6. **The running
+structure still comes from code.** **Sparse documentation does not stop a
+recovery**: report the limit.
+
+### Flat parallel investigation (the default)
+
+**Before investigating, read `references/flat-parallel-investigation.md`** and
+follow it: coordinator discovery and a concept register; flat waves of
+read-only workers that all report to you (up to four at once, 24 assignments
+in all, no nesting); reports examined as claims, spot-checked against source,
+with targeted follow-up; and the **understanding gate** before authoring,
+where every significant unread scope becomes a recorded coverage gap. A vision
+or acceptance scenarios, where the application has them, name the
+consequential questions. Record stated rationale as documented, and a test
+read apart from a test run. No delegation available: investigate the same
+partitions yourself and report that mode.
 
 ### Semantic reconstruction checks (required before authoring)
 
@@ -124,6 +145,11 @@ token = **the snapshot commit SHA**. Small increments: rationale, evidence,
 compile, inspect, record what you could not establish. **Prefer narrow repair
 over regenerating the model.**
 
+**Author through a generator: read `references/generator-authoring.md`
+first.** A declarative inventory and a small local emitter produce ADL,
+manifest and citation plan together; repair the inventory entry and
+regenerate, never patch the output. It replaces no lifecycle tool.
+
 **Never invent architecture.** Where the repository establishes nothing, omit
 the element: an absent claim is recoverable, a fabricated one is a defect.
 **Never invent a causal claim** — a Reaction, a MessageChannel, a consumer, a
@@ -157,12 +183,19 @@ the range that establishes the element (guide §5).
 
 **Gaps are the expected state.** An empty ledger on a real repository means
 nobody looked. A gap says what could not be established, what you looked at,
-and what would close it (guide §4). **Recovery is not architecture review**: do
-not fix implementation defects unless asked.
+and what would close it (guide §4; protection, §2.3). **Recovery is not architecture review**: do
+not fix implementation defects unless asked. **A material disagreement
+between a document and the code is a gap citing both sides**
+(`references/documented-intent.md` §3–§4: citations, document authority).
 
 **Semantic fidelity gate:** after compiling and checking evidence, run the
 gate in `references/semantic-reconstruction.md`. A mechanically valid citation
-does not excuse an incorrect description.
+does not excuse an incorrect description. It includes intent coverage.
+
+**Bidirectional code comparison (required before completion):** compare
+code → model for omissions and model → code for unsupported assertions, as
+`references/semantic-reconstruction.md` sets out. Repair defects narrowly,
+recompile and recheck evidence; record unresolved coverage as gaps.
 
 ## 7. Recovery completion — the end of the skill
 
@@ -190,6 +223,18 @@ ask.
 The procedure and its boundary: `continuum://guides/architecture-recovery`
 §8a.
 
+**Where §8 applies, the verified export is part of completion.** Export and
+verify need nothing from the import destination: when `continuum-architecture`
+is not reachable, still export and verify, and report only the import as not
+performed. Before declaring completion, read `continuum recover status`: it
+must say `lifecycle exported` and name the `active` export directory —
+`active none` means no export exists. Then run
+`continuum recover verify <that directory>` and report its result. **Always
+pass the directory**: a bare `recover verify` checks the live session and
+passes with no export on disk. If either check fails, the recovery is not
+complete — fix it, or report the concrete blocking failure. Where §8 does not
+apply, say in the report that no export was expected, and why.
+
 ## 9. Deliver, and be decisive
 
 Finish with the guide's §8 report, results **as the tool reported them**.
@@ -206,6 +251,13 @@ perform acceptance, and do not report a complete recovery as anything less
 than complete.**
 
 ## 10. After recovery — acceptance is a separate transition
+
+When the person expects a buildable package later, identify evidenced
+environment requirements and missing owner decisions before first adoption,
+and include supported environment declarations in the recovery where warranted.
+Do not invent environments, technology claims, goals or acceptance scenarios
+to satisfy a package gate, and never supply placeholder gap dispositions or
+bypass a stub, export, transition or approval refusal.
 
 **Optional, and the user's decision.** Offer it once — *the recovery is
 complete; accepting it into `continuum/model/` is a separate decision the

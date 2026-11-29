@@ -33,6 +33,8 @@ Then read enough of the model to express the change against what is
 actually declared: `continuum_query` for the affected elements and their
 edges, the projection when the change is broad.
 
+For a code-driven change, use the `continuum` skill §5b to explain the implementation delta against A before drafting operations.
+
 ## 2. Decide the architecture, in concepts
 
 What element is added, modified, renamed, moved, removed; which

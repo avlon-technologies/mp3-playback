@@ -72,6 +72,11 @@ build or a requested implementation of a model change.
    observes the real implementation. Run `continuum conformance check <package>
    --worktree --json` during development. Fix mismatches and missing coverage.
    If a clause cannot be verified, report the clause and the missing observation.
+   A verifier needs no npm dependency: copy the kit's dependency-free result
+   writer, `assets/result-writer.mjs` (generated from `@avlon/continuum-conformance`;
+   see `assets/README.md`), into the package, for example
+   `continuum/verifiers/vendor/result-writer.mjs`, and import it from there.
+   How to declare the claim and write its verifier, with a checked example: [declaring-claims.md](declaring-claims.md).
 3. Commit the implementation, declarations, and verifiers. Run
    `continuum conformance check <package> --commit <sha> --json`. Require
    both the Host's `CONFORMS` status and evidence at L1 or higher for every
@@ -84,6 +89,30 @@ build or a requested implementation of a model change.
    If recording fails, report the reason and leave attestation pending.
    For work against a proposal, report the verification results against that
    proposal and resume this completion check against the adopted target.
+
+**When no claim is required** (ADR-0020 Amendment 2). Some packages need no
+claim: every in-scope requirement and obligation is already established by
+executed acceptance scenarios or pinned tests, and a claim would add nothing.
+Do not declare a weak claim to close the gap. Commit
+`<intent>/verification/NOT-REQUIRED.json` instead:
+
+    { "reason": "every requirement in scope is established by an executed acceptance scenario", "decidedBy": "<the person who decided, and where>" }
+
+- Both `reason` and `decidedBy` are required, non-empty text. Write the reason
+  so a reviewer can check it against the inventory from step 1, and name the
+  person who decided, not the agent that wrote the file.
+- It cannot sit beside any `*.verification.json`. A package that declares
+  claims cannot also declare them not required, and the check refuses the
+  pair as `ERROR`.
+- It is **not evidence**. No claim is verified and no level is earned. The
+  check reports `claims: not required — <reason> (decided by <decidedBy>)`,
+  and a `CONFORMS` that rests on it says that no claim was verified. Report it
+  that way, never as verified claims.
+- `--require claims` stays unmet (exit 4). A pipeline that asks for claim
+  evidence still does not get it.
+- It needs a Host on host-contract 1.34.0 or later. An older Host is not sent
+  the declaration, and the claims source reads `host-capability-missing`.
+- Remove the file when a claim becomes necessary.
 
 Report in one place: the **model digest** built against; the
 **implementation revision**; the **verification results**, each as itself;

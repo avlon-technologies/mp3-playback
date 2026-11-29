@@ -44,6 +44,20 @@ session** (the lineage carrier) on the owner's say-so. **Do not export** —
 exports belong to §8. A complete *session* is never a claim that the recovered
 architecture is complete or correct.
 
+**Where §8 applies, completion is the verified export, not the session.**
+`recover status` is satisfied at `lifecycle exportable`, which is one step
+short. Completion there requires all three, read from the tools:
+
+1. `continuum recover status` reports `lifecycle exported`;
+2. the same status names an `active` export directory (`active none` means
+   no export exists);
+3. `continuum recover verify <that directory>` passes. The directory is
+   mandatory: the bare form checks the live session and passes with nothing
+   on disk.
+
+An unreachable import destination blocks only the import. Export and verify
+locally, and report the import as not performed, with the reason.
+
 ## Deliver, and be decisive (§9)
 
 Finish with the guide's §8 report: **Recovery · Architecture recovered · Key

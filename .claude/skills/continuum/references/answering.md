@@ -18,3 +18,29 @@ declared / derived / recommended / unknown in words, not by tone. Say when
 you have read only part of a model. When the model cannot answer the
 question, say what *would* have to be declared for it to — and leave the
 declaring to the user.
+
+## Worked example: reviewing a store dependency
+
+> **Q:** Does anything depend on the orders store, and what breaks if we
+> drop it?
+>
+> **A:** Two declared dependents, both in `Sales.Orders`:
+> `::OrderPlatform.Sales.Orders.OrderService` **writes** it and
+> `::OrderPlatform.Sales.Orders.ReviewProjection` **reads** it
+> (`continuum_query`, `relation: writes|reads`, `direction: both`). The
+> `FulfillOrder` workflow shows a **derived** `writes` through its
+> `persist` step — derived from the step, not authored at workflow level.
+>
+> Mechanically: a one-op `remove` refuses with
+> `adl/semantic/deletion-blocked`, naming exactly those inbound
+> statements — they must be removed or retargeted first.
+>
+> What the model does **not** say: which database product this is (no
+> binding document is present), or whether anything reads it outside the
+> declared surfaces.
+>
+> *(Pinned to `acme.orderplatform` @ `example-1`, attestation
+> `sha256:12371b55…`.)*
+
+Exact citations; declared / derived / absent separated in words; a
+mechanical check where one exists; the limits stated; the state pinned.

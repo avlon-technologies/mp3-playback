@@ -1,6 +1,6 @@
 ---
 name: reconcile-architecture
-description: Interpret Architecture Guard drift evidence for a continuum/ package and carry the reconciliation as drafts - drift is reported, a draft is a proposal, adoption stays governed. Use when a guard or CI blocks on drift, `continuum reconcile plan` is not clean, or a pending transition is stale.
+description: Bring a Continuum model up to date with its implementation, and interpret Architecture Guard drift evidence for a continuum/ package - drift is reported, a change is a verified draft, adoption stays governed. Use when asked to update the model to match the code, a guard or CI blocks on drift, `continuum reconcile plan` is not clean, or a pending transition is stale.
 ---
 
 # Reconcile an architecture (evidence → draft, never acceptance)
@@ -12,30 +12,21 @@ reconciliation flow only. The client surface is
 transitions, §5 the ledger); the categories are
 `continuum://guides/development-workflow` §4.
 
-**Three authorities, kept separate (LC-9).** The code was the developer's
-to change, and needed no Continuum artifact. A reconciliation **proposes**:
-anyone may, as a draft the tools validate. **Adopting** it into the
-authoritative model is governed: in a client repository it goes through a
-transition and the ledger, and the person performs the adoption acts. So:
-drift is **reported**, a draft is a **proposal**, and adoption is **governed**.
+**Three authorities, kept separate (LC-9):** the code was the developer's
+to change and needed no Continuum artifact; anyone may **propose** a draft
+the tools validate; **adopting** it goes through a transition and the
+ledger, and the person performs those acts. So drift is **reported**, a
+draft is a **proposal**, and adoption is **governed**.
 
-The deliverable is a **proposal a human can accept**, never an
-accepted state: the guard gathers evidence, `continuum reconcile plan`
-derives the disposition, this workflow reads both, explains them and
-drafts what the disposition calls for. Only a transition the person adopts
-turns a proposal into a checkpoint.
+The guard gathers evidence; `continuum reconcile plan` derives the disposition. Explain both and draft what the disposition calls for.
 **Implementation never silently becomes architecture.**
 
 **Once a transition exists, drive it with the readiness loop**
-(`continuum` skill §1b): `continuum icp ready <transition> --json` says the
-next step, its actor and whether it is ready. You perform the `agent` steps
-(check, rebase, materialize, commit) — never `adopt`, which the person always
-runs (`continuum` skill §1b); the person records the `human`
-ones — one command at a time, the awaited one only, with one sentence on what
-they are judging — and you read readiness again after each. Never hand over
-`approve → materialize → accept → adopt` as a sequence.
+(`continuum` skill §1b): read `continuum icp ready <transition> --json`
+after every act, perform only the `agent` steps — `adopt` is never one, the
+person runs it — and never hand over `approve → materialize → accept → adopt` as a sequence.
 
-## 1. Start from the evidence, not from the code
+## 1. Start from the guard's evidence
 
 ```
 continuum guard pre-push --json          the full judgment: five outcomes (PASS, FAIL, INDETERMINATE — exit 2, or 3 where required — and NOT APPLICABLE), four dimensions, every finding
@@ -58,6 +49,8 @@ the commit the checkpoint was verified against — a count and names);
 **acceptance execution** on the fake adapter; the **recorded gaps**
 under `continuum/gaps/`. Everything you conclude from them is an
 interpretation and is labelled as one.
+
+For implementation drift, reconcile first (`continuum` skill §5b): read the checkpoint model, then the commits and code behind the file list, before recommending a disposition. Preserve the guard and plan results as reported.
 
 ## 2. One disposition per plan
 
@@ -121,8 +114,35 @@ proposal is to revert the tree to the checkpoint, not to accept.
 
 ## 5. Scope limits — state them
 
-You read the guard's evidence, the plan and the model; you do not read
-application source to infer what the architecture "really" is — that
-is recovery, and its output is also a draft. The implementation delta
-is a count of files, never a reading of them. Without a toolchain, no
-disposition may be called proven; label everything **UNCOMPILED**.
+§1–§4 are Guard drift reconciliation: the guard's evidence, the plan,
+the model and the disposition they call for. What the changed files mean
+is Architect reconciliation (`continuum-authoring`
+`architectural-learning.md` §3), which reads the affected source; §6 is
+how this skill carries it, and its output is a draft too. Without a toolchain, no disposition may be called
+proven; label everything **UNCOMPILED**.
+
+## 6. "Bring the model up to date" — investigate, then change
+
+A request to update the model from the implementation starts with the same
+investigation `understand-architecture` §10 runs read-only (`continuum` skill
+`references/repository-history.md`), continued through its step 5. One agent
+for a small diff; for a change spanning independent areas, the coordinator and
+flat workers of `recover-architecture`
+`references/flat-parallel-investigation.md`. Then:
+
+1. **Only what the evidence warrants.** Each finding becomes a change, a
+   recorded gap, or "implementation detail, model stands". Unrelated model
+   content is not touched, and identities continue (§3).
+2. **A change, never a rewrite** (`change-architecture`): the smallest
+   `.adl-change` against the compiled base, `continuum_apply` proving it, the
+   result recompiled. Report the base and result `changeState`.
+3. **Where it lands follows the package's state.** An adopted package: the
+   draft and its transition (§2 `semantic-draft`, §3); adoption stays the
+   person's. A recovery session: `recover-architecture` §3 (`recovery
+   resume`). A model nobody has adopted and no lifecycle governs: apply the
+   proved change to the authored source, on the person's request.
+4. **Move the baseline with the model.** Refresh the evidence the change
+   touched (`continuum-authoring` `architectural-learning.md` §3 step 5) so
+   the recorded revision is the one examined.
+5. **Verify by comparing again.** Re-run the comparison against the updated
+   model: the reconciled findings are gone, and what remains is reported.

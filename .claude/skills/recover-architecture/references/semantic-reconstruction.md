@@ -2,8 +2,9 @@
 
 Part of the `recover-architecture` skill ([index](../SKILL.md)), §2 and §6.
 Loaded before authoring the recovered model (the six checks), before
-declaring the recovery complete (the adversarial pass), and after compiling
-and checking evidence (the semantic fidelity gate).
+declaring the recovery complete (the adversarial pass and the bidirectional
+code comparison), and after compiling and checking evidence (the semantic
+fidelity gate).
 
 ## Semantic reconstruction checks (required before authoring)
 
@@ -79,3 +80,34 @@ Correct discrepancies and recompile/check evidence. Record unresolved
 interpretations as gaps. A mechanically valid citation does not excuse an
 incorrect description. Report the scope of this semantic review without
 claiming tool-certified semantic verification.
+
+**Intent coverage is part of this gate** (`documented-intent.md` §5). Each
+consequential item of documented intent is declared with a citation to the
+document and to the code that realizes it, recorded as a gap citing both
+sides, or set aside as below the architectural floor with the reason. Each
+declared requirement, capability and business rule names where its wording
+comes from: a document, with its status, or inferred from code and tests.
+Check that no element declares a structure only a document describes. Where
+documentation was sparse, state the coverage limit instead of filling it.
+
+## Bidirectional code comparison (required before completion)
+
+Before reporting completion, compare code → model for omissions and model →
+code for unsupported assertions. Use language-appropriate inventories of
+entry points, outbound interfaces, persistence, messages, dependencies,
+configuration and other material behavior, together with execution-path
+reading. Check host-wide policies and exceptional paths explicitly. Reconcile
+candidate mismatches against source; distinguish collection changes from
+persistence, comments from execution and logical groupings from deployables.
+A rule cited to a comment is checked against the code beneath it, and the
+conditions under which the code departs from the comment are part of the
+claim. Record counts with explicit denominators and limits of any heuristic.
+Repair recovery defects narrowly and recompile/recheck evidence; record
+unresolved coverage and contradictions as gaps. No source changes.
+
+Use static conformance tooling only when its supported languages, package
+state and prerequisites actually permit evaluation. Do not build or adopt a
+package merely to run a check during recovery. If it is unsupported, report
+NOT_EVALUATED or the actual tool outcome and label manual checks as manual,
+not certified. An unbuilt-package guard failure does not establish an
+implementation discrepancy.

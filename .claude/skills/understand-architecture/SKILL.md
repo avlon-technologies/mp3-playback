@@ -1,6 +1,6 @@
 ---
 name: understand-architecture
-description: Read, explain and review a Continuum ADL model - what exists, who owns what, what follows a message, what breaks if X is removed, what changed, whether a relationship is legal. Use when handed .adl / .adl.json / .adl.txt artifacts or an ADL package and asked to explain or review the architecture.
+description: Read, explain and review a Continuum ADL model - what exists, who owns what, what follows a message, what breaks if X is removed, whether a relationship is legal - and answer, read-only, what has changed in the implementation since the last model. Use when handed .adl / .adl.json / .adl.txt artifacts or an ADL package and asked to explain or review the architecture, or asked what changed since the model.
 ---
 
 # Understand an architecture (read · answer · review · view)
@@ -196,29 +196,7 @@ must stay visibly apart.
 
 ## 8. The shape to aim for
 
-> **Q:** Does anything depend on the orders store, and what breaks if we
-> drop it?
->
-> **A:** Two declared dependents, both in `Sales.Orders`:
-> `::OrderPlatform.Sales.Orders.OrderService` **writes** it and
-> `::OrderPlatform.Sales.Orders.ReviewProjection` **reads** it
-> (`continuum_query`, `relation: writes|reads`, `direction: both`). The
-> `FulfillOrder` workflow shows a **derived** `writes` through its
-> `persist` step — derived from the step, not authored at workflow level.
->
-> Mechanically: a one-op `remove` refuses with
-> `adl/semantic/deletion-blocked`, naming exactly those inbound
-> statements — they must be removed or retargeted first.
->
-> What the model does **not** say: which database product this is (no
-> binding document is present), or whether anything reads it outside the
-> declared surfaces.
->
-> *(Pinned to `acme.orderplatform` @ `example-1`, attestation
-> `sha256:12371b55…`.)*
-
-Exact citations; declared / derived / absent separated in words; a
-mechanical check where one exists; the limits stated; the state pinned.
+See the worked store-dependency example in the `continuum` skill’s `references/answering.md`.
 
 ## 9. Ledger questions (a client repository)
 
@@ -241,3 +219,33 @@ read-only. Cite a checkpoint by its `changeState` digest and its label;
 the sequence number is a label, never the identity. A transition's
 `transitionId` is the tool's; a `REASON.md` is the author's rationale,
 not evidence.
+
+## 10. What changed since the last model — a read-only comparison
+
+"What has changed in the architecture since the last Continuum model?" is not
+a question about the model alone, and §1–§9 cannot answer it: it compares what
+the persisted model says with what the implementation shows now. Explaining
+the architecture stays on the model and stays fast; this is the one place this
+skill reads code.
+
+**Read the `continuum` skill §5b reference (`references/repository-history.md`)
+and follow its read-only comparison.** In short:
+
+- name the model snapshot (§1's attestation) and the implementation revision
+  or working tree examined;
+- with a trustworthy recorded source revision, use the diff from it to focus,
+  then confirm each architectural effect in the current code; with none,
+  report discrepancies and say **their timing is unknown** — an omission in
+  the model does not show the implementation changed later;
+- per consequential finding: what the model says, what the implementation
+  shows now, why it matters (ownership, dependencies, contracts, state,
+  failure behaviour, deployment constraints), and the evidence. Never a
+  commit summary;
+- **change nothing**: no write under `continuum/`, no `.adl-change`, no
+  decision proposal, no lifecycle act. Say so in the answer.
+
+A narrow question or a small diff: answer directly. Several independent areas:
+coordinate flat workers as `recover-architecture`
+`references/flat-parallel-investigation.md` adapts it. Bringing the model up
+to date is a different request: `reconcile-architecture` §6. Two *model*
+states are compared with `change-architecture` (§4).

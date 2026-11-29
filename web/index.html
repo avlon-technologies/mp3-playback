@@ -67,12 +67,34 @@
           </button>
         </div>
 
+        <label class="volume">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+          <span class="sr">Volume</span>
+          <input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume">
+          <span id="volume-val" class="volume-val" aria-hidden="true">100%</span>
+        </label>
+
         <div class="foot-row">
           <p id="status" class="status" role="status" aria-live="polite">Ready</p>
-          <button class="btn ghost" id="open-another" type="button">Open another file</button>
+          <div class="foot-actions">
+            <button class="btn ghost" id="eq-toggle" type="button" aria-expanded="false" aria-controls="eq-card">Show equalizer</button>
+            <button class="btn ghost" id="open-another" type="button">Open another file</button>
+          </div>
         </div>
       </div>
 
+    </section>
+
+    <section class="card eq" id="eq-card" aria-labelledby="eq-title" hidden>
+      <div class="eq-head">
+        <h2 id="eq-title">Equalizer</h2>
+        <label class="eq-preset">
+          <span>Preset</span>
+          <select id="eq-preset"></select>
+        </label>
+        <button class="btn ghost small" id="eq-reset" type="button">Reset</button>
+      </div>
+      <div class="eq-bands" id="eq-bands"></div>
     </section>
 
     <p class="foot">Space plays and pauses. Left and right arrows move 5 seconds. Home goes to the start.</p>

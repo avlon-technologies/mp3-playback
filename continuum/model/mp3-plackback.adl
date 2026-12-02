@@ -1,5 +1,5 @@
 // mp3-playback architecture. Evidence basis: implementation commits 7727b1c (playback engine) and 284a2d9 (first working slice),
-// decoder core dcc9c29; equalizer and volume 308a549. Declared elements are OBSERVED from code unless a desc says "intended".
+// decoder core dcc9c29; equalizer and volume 308a549; spectrum analyzer b79e62a. Declared elements are OBSERVED from code unless a desc says "intended".
 document semantic at :: {
 
 system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
@@ -118,6 +118,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       record FlushRequest v1 #08e1480b-f998-4ef5-8709-eb42c89ac6b5 { epoch: int64, positionSample: int64, totalSamples: int64 }
       record EqualizerGains v1 #ec196927-f6df-444f-8798-c98986a0c2d7 { gainsDb: list(float64) }
       record OutputGain v1 #13be1684-dbc0-48f3-a1d6-e9bd406f92e8 { gain: float64 }
+      record OutputWindow v1 #05457a10-05d6-48f2-b6e8-e511074eab76 { sampleRate: int32, samples: list(float64) }
 
       business-rule EpochFencing #a96a2246-c3d6-410c-b559-681680c425bc {
         statement "Open, seek and flush each start a new epoch. A chunk or position report stamped with an older epoch is discarded by its receiver, so audio from before a seek or from a previous file cannot be queued or displayed."
@@ -131,6 +132,9 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       business-rule VolumeGlides #f972e1a9-04cf-41e5-8e62-8823a92b95a1 {
         statement "The volume is a linear output gain between 0 and 1 applied after the equalizer and pause fade; changes glide over at most 30 ms, a gain of 1 leaves the samples untouched, and the gain never changes the position or the queue."
       }
+      business-rule OutputWindowOnRequest #830223e1-419c-4040-848a-e807550cd83e {
+        statement "The output tap, which stays transparent, keeps the most recent 4096 samples it handed to the device as a mono mix (after the equalizer, pause fade and volume) and sends them, oldest first, only when asked."
+      }
 
       event PositionReported #dea060d8-4aa5-473d-9ed6-f98d5ec070c2 {
         desc "Periodic and on-state-change report of the heard position, underruns and buffered amount."
@@ -142,10 +146,10 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       }
 
       service PcmOutput #685a5165-e318-4f34-b620-486ac969edef {
-        desc "The audio worklet (web/pcm-worklet.js): consumes queued PCM on the rendering thread, applies the equalizer, the pause fade and the volume, and reports consumption. No decoding happens here."
+        desc "The audio worklet (web/pcm-worklet.js): consumes queued PCM on the rendering thread, applies the equalizer, the pause fade and the volume, and reports consumption; its output tap records what is handed to the device and serves the analyzer's sample window. No decoding happens here."
         realizes: Playback.ListenToLocalMp3
         satisfies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.TracksNeverMix, Playback.ListenToLocalMp3.EqualizerLeavesNeutralUntouched
-        applies: EpochFencing, PauseKeepsQueue, EqualizerInOwnFilters, VolumeGlides
+        applies: EpochFencing, PauseKeepsQueue, EqualizerInOwnFilters, VolumeGlides, OutputWindowOnRequest
         publishes: PositionReported
         writes: HeardPosition
         reads: HeardPosition
@@ -157,6 +161,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
           operation SetPlaying #df0862c9-6e9c-4916-9f59-7ae92a3c030f { in = PlayingFlag }
           operation SetEqualizerGains #eaad0664-606a-4dd2-8574-e702eaecba3a { in = EqualizerGains }
           operation SetOutputGain #4a88b08a-f05a-4be4-98b3-f5030a3e050a { in = OutputGain }
+          operation PeekOutputWindow #52934841-11c7-48e4-a376-db43017901f1 { out = OutputWindow }
         }
       }
     }
@@ -169,6 +174,7 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       record SeekTarget v1 #e41f82cf-cd79-48ad-a41c-54c3c415b006 { seconds: float64 }
       record EqualizerRequest v1 #844f3660-b716-43d9-bd8f-8d3f8f92cfea { preset: optional(text), gainsDb: optional(list(float64)) }
       record VolumeSetting v1 #cc83488e-95e9-4312-89f3-bbae0baa17b1 { volume: float64 }
+      record SpectrumReading v1 #7ea2d20e-c97a-41ea-8592-34c947a4b56a { sampleRate: int32, levelsDb: list(float64) }
 
       business-rule SingleWriterTransportState #7912bb40-f7fb-45e8-a51d-603fa993049a {
         statement "Only the player service mutates the transport state (idle, loading, paused, playing, ended), the current track and the epoch; the UI issues requests and renders snapshots."
@@ -187,22 +193,25 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
       business-rule SoundSettingsBesideTransport #d9877b17-f6f3-4a30-ac02-8a908cc30109 {
         statement "The player owns the equalizer setting (a named preset, or custom when the gains match none; malformed requests fall back to Flat) and the volume (0 to 1, sent to the output as its square), reports both in its snapshot, and forwards them to the output. Setting either works with or without a track and never changes transport state, position, epoch or the queue."
       }
+      business-rule AnalyzerIsDisplayOnly #7446287c-e212-44a2-bc26-a9100c1b47cf {
+        statement "The spectrum analyzer is display only. The player computes it with the project's own FFT (4096-point, Hann window, dBFS; web/spectrum.js) from the output window, never with a platform analysis node, and adds back the volume control's attenuation so the display does not shrink as the volume is lowered. Reading it never changes playback, transport state, position, epoch or the queue; the page groups it into 32 log-spaced bars from 20 Hz to 20 kHz and reads it only while the analyzer box is shown."
+      }
 
       resource PlaybackSession #0c1d036a-8215-4f92-8aa0-095c7e544910 [cache] {
         desc "Transport state, current track, epoch, the displayed-position mirror, and the current equalizer and volume settings. In memory; lost on reload."
       }
 
       resource SavedSoundSettings #d65e9bdd-9803-49cb-89e5-fc6aaf0daeff [cache] {
-        desc "The last equalizer gains, the volume and whether the equalizer box is open, kept in the browser's localStorage by the page so they survive a reload; when storage is unavailable they last for the visit."
+        desc "The last equalizer gains, the volume and whether the equalizer and analyzer boxes are open, kept in the browser's localStorage by the page so they survive a reload; when storage is unavailable they last for the visit."
       }
 
       service Player #4bf8a751-996d-442a-8dcb-2e2874eedd3c {
-        desc "The playback controller (web/player.js): sequences open, play, pause and seek; pulls PCM from the decoder and pushes it to the output; mirrors the heard position for display; holds the equalizer and volume settings (bands and presets from web/equalizer.js) and forwards them to the output."
+        desc "The playback controller (web/player.js): sequences open, play, pause and seek; pulls PCM from the decoder and pushes it to the output; mirrors the heard position for display; holds the equalizer and volume settings (bands and presets from web/equalizer.js) and forwards them to the output; computes the analyzer spectrum from the output window on request."
         realizes: Playback.ListenToLocalMp3
         satisfies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.TracksNeverMix
-        applies: SingleWriterTransportState, OpenReplacesOnlyOnSuccess, TransportModeSemantics, BoundedReadAhead, SoundSettingsBesideTransport, ::Mp3Plackback.Playback.Output.EpochFencing
+        applies: SingleWriterTransportState, OpenReplacesOnlyOnSuccess, TransportModeSemantics, BoundedReadAhead, SoundSettingsBesideTransport, AnalyzerIsDisplayOnly, ::Mp3Plackback.Playback.Output.EpochFencing
         subscribesTo: ::Mp3Plackback.Playback.Output.PositionReported
-        invokes: ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetEqualizerGains, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetOutputGain, ::Mp3Plackback.Playback.Decoding.LoudnessOverview.OverviewApi.ComputeOverview
+        invokes: ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.OpenTrack, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.SeekTo, ::Mp3Plackback.Playback.Decoding.Mp3Decoder.DecoderApi.ReadChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.QueueChunk, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.Flush, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetPlaying, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetEqualizerGains, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetOutputGain, ::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.PeekOutputWindow, ::Mp3Plackback.Playback.Decoding.LoudnessOverview.OverviewApi.ComputeOverview
         writes: PlaybackSession
         reads: PlaybackSession
         dependsOn: BrowserPlatform
@@ -214,13 +223,14 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
           operation Seek #3c452fd8-86ee-489b-a8a0-290807c13fce { in = SeekTarget }
           operation SetEqualizer #850d02c3-9b13-4b1c-93c3-6cb725e59163 { in = EqualizerRequest }
           operation SetVolume #466633e2-1226-4f34-915c-e7735bc2faa7 { in = VolumeSetting }
+          operation ReadSpectrum #e641128d-2589-4d9d-afcf-70e19a654edc { out = SpectrumReading }
         }
       }
 
       service PlayerUi #63189663-8d4d-4f27-987f-675cdddb0c53 {
-        desc "The page (web/app.js, index.html): open or drop a file, play and pause, seek bar, skip, status and error banner, a volume slider, and an equalizer box (preset list, ten band sliders, reset) shown and hidden by a button; hiding the box does not switch the equalizer off. Holds no playback state: the settings it shows come from the Player's snapshot."
+        desc "The page (web/app.js, index.html): open or drop a file, play and pause, seek bar, skip, status and error banner, a volume slider, an equalizer box (preset list, ten band sliders, reset) and a spectrum analyzer box (bars with falling peak caps), each shown and hidden by its own button; hiding the equalizer box does not switch the equalizer off. Holds no playback state: the settings it shows come from the Player's snapshot."
         realizes: Playback.ListenToLocalMp3
-        invokes: ::Mp3Plackback.Playback.Control.Player.PlayerApi.Open, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Play, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Pause, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Seek, ::Mp3Plackback.Playback.Control.Player.PlayerApi.SetEqualizer, ::Mp3Plackback.Playback.Control.Player.PlayerApi.SetVolume
+        invokes: ::Mp3Plackback.Playback.Control.Player.PlayerApi.Open, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Play, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Pause, ::Mp3Plackback.Playback.Control.Player.PlayerApi.Seek, ::Mp3Plackback.Playback.Control.Player.PlayerApi.SetEqualizer, ::Mp3Plackback.Playback.Control.Player.PlayerApi.SetVolume, ::Mp3Plackback.Playback.Control.Player.PlayerApi.ReadSpectrum
         writes: SavedSoundSettings
         reads: SavedSoundSettings
         dependsOn: BrowserPlatform
@@ -258,12 +268,16 @@ system Mp3Plackback #a556cf20-d810-41cf-a6e2-f58c1cf4d61a {
     verifies: Playback.ListenToLocalMp3.PauseHoldsPosition, Playback.ListenToLocalMp3.SeekedAudioMatchesPosition, Playback.ListenToLocalMp3.BadInputIsRecoverable, Playback.ListenToLocalMp3.TracksNeverMix, Playback.Control.Player, Playback.Output.PcmOutput, Playback.Decoding.LoudnessOverview
   }
   test UiSingleWriterTests #fe15a7b8-dfc2-4b67-b192-26ddb512b8ec {
-    desc "test/ui-single-writer.test.mjs: loads web/app.js unmodified with a stub DOM and a recording Proxy stand-in for the Player. Asserts every UI action issues exactly its Player request and nothing else (including the equalizer sliders, preset list, reset and volume slider; showing or hiding the equalizer box asks the Player for nothing), the Proxy records no assignment, defineProperty or delete on the Player, snapshots are deep-frozen, the UI reads the Player only through snapshot() and public methods, rendering is a pure function of the latest snapshot, and a static guard finds no assignment to a player property. Stubbed, not a real browser. The Architect ran it at 9bd1856 as part of 58 passing tests; the Developer's mutation check (appending player.state = 'x' to app.js) fails two tests."
+    desc "test/ui-single-writer.test.mjs: loads web/app.js unmodified with a stub DOM and a recording Proxy stand-in for the Player. Asserts every UI action issues exactly its Player request and nothing else (including the equalizer sliders, preset list, reset and volume slider; showing or hiding the equalizer or analyzer box asks the Player for nothing, and a hidden analyzer reads no spectrum), the Proxy records no assignment, defineProperty or delete on the Player, snapshots are deep-frozen, the UI reads the Player only through snapshot() and public methods, rendering is a pure function of the latest snapshot, and a static guard finds no assignment to a player property. Stubbed, not a real browser. The Architect ran it at 9bd1856 as part of 58 passing tests; the Developer's mutation check (appending player.state = 'x' to app.js) fails two tests."
     verifies: Playback.Control.PlayerUi, Playback.Control.Player
   }
   test EqualizerTests #568165f3-03aa-49b8-82e8-b3489e984a7d {
     desc "test/equalizer.test.mjs: presets and resolveEqualizer; through the unmodified worklet processor, Flat is a bit-exact bypass, a band cut or boost moves its own frequency by the set amount with headroom so nothing exceeds unity gain, presets shape the spectrum as designed, mono is filtered on both channels, bands beyond a low sample rate are left out, setting changes glide without disturbing the position; volume at 100% is bit-exact, lower settings scale and glide; Player.setEqualizer and setVolume forward to the output, appear in the snapshot and leave transport alone. Stubbed, not a real browser or audio device; no real-UI journey covers the equalizer or volume yet. Run at 21ff21b as part of 75 passing tests."
     verifies: Playback.ListenToLocalMp3.EqualizerLeavesNeutralUntouched, Playback.Output.PcmOutput, Playback.Control.Player
+  }
+  test AnalyzerTests #d19eefbb-29c1-4fad-a09d-67e395341348 {
+    desc "test/analyzer.test.mjs: the FFT puts a sine in its own bin at its level in dBFS and reads silence as the floor; bands are log-spaced, a tone lights its own band, and bands beyond the sample rate read the floor; the unmodified output tap stays transparent and on request sends its last 4096 samples, oldest first, as a mono mix; Player.spectrum returns null until there is output, analyses the tap window, adds the volume back, uses no platform analysis node and never touches playback. Stubbed, not a real browser or audio device. Run at b79e62a as part of 82 passing tests."
+    verifies: Playback.Control.Player, Playback.Output.PcmOutput
   }
   test JourneyThroughRealUi #a826fd77-f08e-4656-9766-ff5ad308f4a7 {
     desc "tools/e2e/journey.mjs drives the real UI in headed Chrome through Playwright (a substitute for Claude in Chrome, which was not connected) and measures the output tap against reference PCM: pause silences output within 5 ms and holds position exactly, resume continues at 0 samples offset, seek lands where displayed with heard equal to displayed within 150 ms, seek while paused stays paused and silent, end of track stops cleanly, a second file replaces the first without mixing, non-MP3, empty, Layer II files give clear messages without disturbing the current track, truncated and corrupt files play on. Developer-reported 33 of 33 passed, re-run after the design pass and again after the scan change (docs/VERIFICATION.md, docs/evidence/journey.json); not rerun by the Architect. This is the real-platform evidence and supplements the stubbed node tests. OS-level loopback shows the output counter leads the audible endpoint by about 90 ms on one Windows endpoint."

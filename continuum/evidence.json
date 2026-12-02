@@ -3,7 +3,7 @@
   "normative": false,
   "package": "mp3.plackback",
   "anchored": {
-    "commit": "21ff21b2dd05f0af4ca144175a947a390aba5331",
+    "commit": "b79e62a94b9e9d5239abcf91b312a2943301637b",
     "attestation": null,
     "commitCovers": true
   },
@@ -11,7 +11,7 @@
     "form": "continuum-evidence-subject/1",
     "algorithm": "sha256",
     "encoding": "path\\0bytes\\n/raw/1",
-    "digest": "sha256:52c5234fddf7e1e033522629376879a6d4dde8e6c2372a935afda34305c3f0b1",
+    "digest": "sha256:6f04ff0c75f69cd78e63d6b37417bdb58ccf1e32c8ec08829f86cbedfc8e296e",
     "surface": {
       "include": [
         "src/**",
@@ -33,6 +33,7 @@
       "src/decoder/mp3file.js",
       "src/decoder/tables-data.js",
       "src/decoder/tables.js",
+      "test/analyzer.test.mjs",
       "test/decoder.test.mjs",
       "test/engine.test.mjs",
       "test/equalizer.test.mjs",
@@ -77,9 +78,10 @@
       "web/index.html",
       "web/overview-worker.js",
       "web/pcm-worklet.js",
-      "web/player.js"
+      "web/player.js",
+      "web/spectrum.js"
     ],
-    "fileCount": 51
+    "fileCount": 53
   },
   "elements": {
     "a556cf20-d810-41cf-a6e2-f58c1cf4d61a": {
@@ -128,7 +130,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
+          "digest": "sha256:b33899a0f27bb1b57cb9f47955fa6303d88986bf64705689aa4dfcfa83aa5825"
         }
       ],
       "status": "verified"
@@ -139,7 +141,7 @@
       "citations": [
         {
           "ref": "web/index.html",
-          "digest": "sha256:06a77a7bac32c2239e7522fb73a4a4045287c0a35ee7d2b26b4c62e49d03a9b5"
+          "digest": "sha256:0fc052881fa0c634c2cc41272c7a655aac653a140e5a759417b5f6cf6669aafc"
         }
       ],
       "status": "verified"
@@ -162,7 +164,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
+          "digest": "sha256:7d2a75e5c26ff198bc4e24d4c74628b02d3582a7111064742532b4ff8f8d71ba"
         },
         {
           "ref": "test/engine.test.mjs:17-46",
@@ -184,7 +186,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
+          "digest": "sha256:7d2a75e5c26ff198bc4e24d4c74628b02d3582a7111064742532b4ff8f8d71ba"
         },
         {
           "ref": "test/engine.test.mjs:49-70",
@@ -215,34 +217,34 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
+          "digest": "sha256:7d2a75e5c26ff198bc4e24d4c74628b02d3582a7111064742532b4ff8f8d71ba"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:28-32",
+          "ref": "test/ui-single-writer.test.mjs:29-33",
           "digest": "sha256:8b2eca1a9ec561a0eadcf8bd2dc0b459e655c268613d5ae8fcf46ad909f99d1d"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:34-60",
+          "ref": "test/ui-single-writer.test.mjs:35-61",
           "digest": "sha256:a52244564a14bc6c93db06c4556a2c19ce60f41ba0c50c8f6d2f3eaf90b89428"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:111-117",
+          "ref": "test/ui-single-writer.test.mjs:134-140",
           "digest": "sha256:d75ea4ffc37f580ea9b6f44f8ba942a23e2857876c38e7be2a5ce6dd2ff7c270"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:119-121",
+          "ref": "test/ui-single-writer.test.mjs:142-144",
           "digest": "sha256:8cdaad64c7a019075d79f9ff04a17b1832f9a4453ad26ebec091ea05607bb643"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:123-128",
-          "digest": "sha256:0f95fcea2e396fed8fe86b65774913737642969b6969c4ce361614ea9dd071c6"
+          "ref": "test/ui-single-writer.test.mjs:146-151",
+          "digest": "sha256:f13f078e1268e7e41bac521b2212b75ef539d02c3ab50295ad102440da407e3c"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:130-154",
+          "ref": "test/ui-single-writer.test.mjs:153-177",
           "digest": "sha256:8e9bac57977ad43988548eb9338015b64d175a0440da005c31340ba480c2876a"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:156-163",
+          "ref": "test/ui-single-writer.test.mjs:179-186",
           "digest": "sha256:2eb57b54d370052b2a93bd8d8f9cdca5fb6ac8164f8aa42a44d8f0cd7d6dc4d9"
         }
       ],
@@ -271,7 +273,7 @@
         {
           "file": "test/ui-single-writer.test.mjs",
           "name": "the UI reads the Player only through snapshot(), info/duration guards and its public methods",
-          "fingerprint": "sha256:ebcf110e70b3232197d8c0d9deab1b1783d087c339dd5e4cbc95dde776326b65"
+          "fingerprint": "sha256:4237e1e62a37b1dc366f21845d3bbc8c5ee84f7693a02c83e3420a547193c344"
         },
         {
           "file": "test/ui-single-writer.test.mjs",
@@ -291,7 +293,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
+          "digest": "sha256:7d2a75e5c26ff198bc4e24d4c74628b02d3582a7111064742532b4ff8f8d71ba"
         },
         {
           "ref": "test/engine.test.mjs:183-209",
@@ -340,7 +342,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
+          "digest": "sha256:7d2a75e5c26ff198bc4e24d4c74628b02d3582a7111064742532b4ff8f8d71ba"
         }
       ],
       "status": "verified"
@@ -351,7 +353,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
+          "digest": "sha256:7d2a75e5c26ff198bc4e24d4c74628b02d3582a7111064742532b4ff8f8d71ba"
         }
       ],
       "status": "verified"
@@ -392,7 +394,7 @@
       "citations": [
         {
           "ref": "web/app.js",
-          "digest": "sha256:bf1e5928582b71f2193acc1351539b866ffe0b3bc8423e9b2ec2040c33405e27"
+          "digest": "sha256:55d13b14e1bc6c7edf9593d7999dd00439cff983c3f85f2abea7a7e86c1d1d8c"
         }
       ],
       "status": "verified"
@@ -717,7 +719,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
+          "digest": "sha256:b33899a0f27bb1b57cb9f47955fa6303d88986bf64705689aa4dfcfa83aa5825"
         },
         {
           "ref": "test/engine.test.mjs:95-117",
@@ -757,7 +759,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
+          "digest": "sha256:b33899a0f27bb1b57cb9f47955fa6303d88986bf64705689aa4dfcfa83aa5825"
         },
         {
           "ref": "test/engine.test.mjs:145-180",
@@ -794,7 +796,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
+          "digest": "sha256:b33899a0f27bb1b57cb9f47955fa6303d88986bf64705689aa4dfcfa83aa5825"
         }
       ],
       "status": "verified"
@@ -805,7 +807,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
+          "digest": "sha256:b33899a0f27bb1b57cb9f47955fa6303d88986bf64705689aa4dfcfa83aa5825"
         }
       ],
       "status": "verified"
@@ -1549,7 +1551,7 @@
       "kind": "TypeDefinition",
       "citations": [
         {
-          "ref": "web/player.js:198-203",
+          "ref": "web/player.js:196-201",
           "digest": "sha256:b9459b07a3d9cee07bf684bbb803bfb4aea5e5088092d0ed4e136af91c718377"
         }
       ],
@@ -1560,8 +1562,12 @@
       "kind": "BusinessRule",
       "citations": [
         {
-          "ref": "web/player.js:196-210",
-          "digest": "sha256:bfbf286f9d001e5d9d5ebd61a3e7d9d984747f7fa2abb0402b877482dce9fb2e"
+          "ref": "web/player.js:194-202",
+          "digest": "sha256:ce198295bc0979c5e719256c04bffabfe40d2a8c660c1fc1ee66b6444d84468d"
+        },
+        {
+          "ref": "web/player.js:220-224",
+          "digest": "sha256:03c69e8249a65ce838e7c35edd64583618e3a06676bdd33304bd2188b409d8fc"
         },
         {
           "ref": "web/equalizer.js",
@@ -1591,8 +1597,8 @@
       "kind": "Resource",
       "citations": [
         {
-          "ref": "web/app.js:91-144",
-          "digest": "sha256:1571ed0d0dcaa4ce996efe3b1da3daedf518479057bf7afca59437440f833284"
+          "ref": "web/app.js:94-162",
+          "digest": "sha256:6b09fb74d3f7d0f81f11488f3a124b931bb3f106ddc9b2dc240db6cf491a5e77"
         }
       ],
       "status": "verified"
@@ -1602,11 +1608,11 @@
       "kind": "Operation",
       "citations": [
         {
-          "ref": "web/player.js:206-210",
+          "ref": "web/player.js:220-224",
           "digest": "sha256:03c69e8249a65ce838e7c35edd64583618e3a06676bdd33304bd2188b409d8fc"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:62-81",
+          "ref": "test/ui-single-writer.test.mjs:63-82",
           "digest": "sha256:924e8ac54a5bbf16081dddafb315fff1c205d329701483ef7884a00e237ab06a"
         }
       ],
@@ -1624,11 +1630,11 @@
       "kind": "Operation",
       "citations": [
         {
-          "ref": "web/player.js:198-203",
+          "ref": "web/player.js:196-201",
           "digest": "sha256:b9459b07a3d9cee07bf684bbb803bfb4aea5e5088092d0ed4e136af91c718377"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:101-109",
+          "ref": "test/ui-single-writer.test.mjs:124-132",
           "digest": "sha256:b4f61835b8b5c2af1360dacf4f7fd62ffa55c256b73fdc99093f79767d7f19e5"
         }
       ],
@@ -1711,6 +1717,189 @@
           "file": "test/equalizer.test.mjs",
           "name": "Player.setEqualizer: sends the gains to the output, shows them in the snapshot, and leaves transport alone",
           "fingerprint": "sha256:e8cabb390b5e0bd05373ae65ef7886c5d58705e81e6394b388016545838a8f66"
+        }
+      ]
+    },
+    "05457a10-05d6-48f2-b6e8-e511074eab76": {
+      "name": "::Mp3Plackback.Playback.Output.OutputWindow",
+      "kind": "TypeDefinition",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:142-146",
+          "digest": "sha256:daf4ac685a225a8e916186aaf3f5f5a219a838f4e2a208f9d4492af2275404ad"
+        }
+      ],
+      "status": "verified"
+    },
+    "830223e1-419c-4040-848a-e807550cd83e": {
+      "name": "::Mp3Plackback.Playback.Output.OutputWindowOnRequest",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:138-146",
+          "digest": "sha256:c2f700ccb9c2d1b69865abe9544d5b946ca3de9a3cc4a6e3f21e4653e5514307"
+        },
+        {
+          "ref": "web/pcm-worklet.js:161-162",
+          "digest": "sha256:4473076576520072ed3a628b0ea407db79caaf0d43ac622eb82d3f8850d7989d"
+        },
+        {
+          "ref": "test/analyzer.test.mjs:54-72",
+          "digest": "sha256:36afce9e2acf025c057e8c7d42eb4d1711972cde03f50513861736dc0f0e8ba8"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "output tap: still transparent, and on request sends the most recent samples it passed, oldest first, as a mono mix",
+          "fingerprint": "sha256:6f2348c14cbbcdbe62768d5e3f2df94e9b65cd29b21520948c8ba2ada0586c1b"
+        }
+      ]
+    },
+    "52934841-11c7-48e4-a376-db43017901f1": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.PeekOutputWindow",
+      "kind": "Operation",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:142-146",
+          "digest": "sha256:daf4ac685a225a8e916186aaf3f5f5a219a838f4e2a208f9d4492af2275404ad"
+        }
+      ],
+      "status": "verified"
+    },
+    "7ea2d20e-c97a-41ea-8592-34c947a4b56a": {
+      "name": "::Mp3Plackback.Playback.Control.SpectrumReading",
+      "kind": "TypeDefinition",
+      "citations": [
+        {
+          "ref": "web/player.js:204-218",
+          "digest": "sha256:89c15ff6ff4d0d59f7e6028db6b0d62e7eea315b8e0a7c17a20befc048915a2c"
+        }
+      ],
+      "status": "verified"
+    },
+    "7446287c-e212-44a2-bc26-a9100c1b47cf": {
+      "name": "::Mp3Plackback.Playback.Control.AnalyzerIsDisplayOnly",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/spectrum.js",
+          "digest": "sha256:acf1618e921d64c09479f510c1bf5cf11cee81cec7e3cd2acc3f02b83c19350c"
+        },
+        {
+          "ref": "web/player.js:204-218",
+          "digest": "sha256:89c15ff6ff4d0d59f7e6028db6b0d62e7eea315b8e0a7c17a20befc048915a2c"
+        },
+        {
+          "ref": "test/analyzer.test.mjs:19-52",
+          "digest": "sha256:aa7a160c1e2266e10632284ba048b6ff68c1fafe474b2974f0d00b51af0790d3"
+        },
+        {
+          "ref": "test/analyzer.test.mjs:74-95",
+          "digest": "sha256:9817898dba0996698e97afe00ce555240f248bd792dc61880be185f0503d7c64"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:102-122",
+          "digest": "sha256:65a031aebba0b75c3b8805435433af13bfdc1acba6f4b613242d8858351f5a57"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "FFT: a sine shows up at its own frequency, at its level in dBFS",
+          "fingerprint": "sha256:7a78e25ec39e4c407a2a5e10ef48d1eb94a018141f48a2c5a945c301f6f29f7e"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "FFT: silence reads the floor and nothing is non-finite",
+          "fingerprint": "sha256:8a22317f0b65ed8fdf29ba02db064736b49aa69c3b3ad7d61adfb3c67307e4a8"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "bands: log-spaced from 20 Hz to 20 kHz; a tone lights its own band and leaves distant bands at the floor",
+          "fingerprint": "sha256:81d5e52afe78b0a7f516f18980ca2987ae88670d1fc8b1fdc3da989bbeee80ba"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "bands above what the sample rate can carry read the floor",
+          "fingerprint": "sha256:1bfcfaecd38fca0d17e2684660ef103e3eee8f084d6962e7079ce274167ae1b7"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "Player.spectrum: null before there is output; then the tap window analysed, with the volume added back; never touches playback",
+          "fingerprint": "sha256:deb6d07599fba4ae445f50b133c01bed249c6e3eef92dbc6e9ba0ca65cc33dc7"
+        },
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "the analyzer box is separate, hidden until asked for, and showing, hiding and drawing it ask the Player for nothing",
+          "fingerprint": "sha256:b948bdb172fb48a559f4b5b2410a283ea83d104acb85f7dfc7d02d84da206edf"
+        }
+      ]
+    },
+    "e641128d-2589-4d9d-afcf-70e19a654edc": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.ReadSpectrum",
+      "kind": "Operation",
+      "citations": [
+        {
+          "ref": "web/player.js:204-218",
+          "digest": "sha256:89c15ff6ff4d0d59f7e6028db6b0d62e7eea315b8e0a7c17a20befc048915a2c"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:102-122",
+          "digest": "sha256:65a031aebba0b75c3b8805435433af13bfdc1acba6f4b613242d8858351f5a57"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "the analyzer box is separate, hidden until asked for, and showing, hiding and drawing it ask the Player for nothing",
+          "fingerprint": "sha256:b948bdb172fb48a559f4b5b2410a283ea83d104acb85f7dfc7d02d84da206edf"
+        }
+      ]
+    },
+    "d19eefbb-29c1-4fad-a09d-67e395341348": {
+      "name": "::Mp3Plackback.AnalyzerTests",
+      "kind": "Test",
+      "citations": [
+        {
+          "ref": "test/analyzer.test.mjs",
+          "digest": "sha256:47019844b0d28c1fd267fc6cc02bc9ce80efb80158490ec6dcd355dfe72e4216"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "FFT: a sine shows up at its own frequency, at its level in dBFS",
+          "fingerprint": "sha256:7a78e25ec39e4c407a2a5e10ef48d1eb94a018141f48a2c5a945c301f6f29f7e"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "FFT: silence reads the floor and nothing is non-finite",
+          "fingerprint": "sha256:8a22317f0b65ed8fdf29ba02db064736b49aa69c3b3ad7d61adfb3c67307e4a8"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "bands: log-spaced from 20 Hz to 20 kHz; a tone lights its own band and leaves distant bands at the floor",
+          "fingerprint": "sha256:81d5e52afe78b0a7f516f18980ca2987ae88670d1fc8b1fdc3da989bbeee80ba"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "bands above what the sample rate can carry read the floor",
+          "fingerprint": "sha256:1bfcfaecd38fca0d17e2684660ef103e3eee8f084d6962e7079ce274167ae1b7"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "output tap: still transparent, and on request sends the most recent samples it passed, oldest first, as a mono mix",
+          "fingerprint": "sha256:6f2348c14cbbcdbe62768d5e3f2df94e9b65cd29b21520948c8ba2ada0586c1b"
+        },
+        {
+          "file": "test/analyzer.test.mjs",
+          "name": "Player.spectrum: null before there is output; then the tap window analysed, with the volume added back; never touches playback",
+          "fingerprint": "sha256:deb6d07599fba4ae445f50b133c01bed249c6e3eef92dbc6e9ba0ca65cc33dc7"
         }
       ]
     }

@@ -3,7 +3,7 @@
   "normative": false,
   "package": "mp3.plackback",
   "anchored": {
-    "commit": "d372f5b4ad9210f340fc52a1b5fca2dd2133e6ed",
+    "commit": "21ff21b2dd05f0af4ca144175a947a390aba5331",
     "attestation": null,
     "commitCovers": true
   },
@@ -11,7 +11,7 @@
     "form": "continuum-evidence-subject/1",
     "algorithm": "sha256",
     "encoding": "path\\0bytes\\n/raw/1",
-    "digest": "sha256:c33efab8675d1353ea6514248ba998037bb17c08e7511d2f1481b3219816489e",
+    "digest": "sha256:52c5234fddf7e1e033522629376879a6d4dde8e6c2372a935afda34305c3f0b1",
     "surface": {
       "include": [
         "src/**",
@@ -35,6 +35,7 @@
       "src/decoder/tables.js",
       "test/decoder.test.mjs",
       "test/engine.test.mjs",
+      "test/equalizer.test.mjs",
       "test/fixtures/MANIFEST.json",
       "test/fixtures/fx_mono_24k_cbr32.mp3",
       "test/fixtures/fx_mono_24k_cbr32.ref.s16",
@@ -72,12 +73,13 @@
       "web/app.css",
       "web/app.js",
       "web/decoder-worker.js",
+      "web/equalizer.js",
       "web/index.html",
       "web/overview-worker.js",
       "web/pcm-worklet.js",
       "web/player.js"
     ],
-    "fileCount": 49
+    "fileCount": 51
   },
   "elements": {
     "a556cf20-d810-41cf-a6e2-f58c1cf4d61a": {
@@ -126,7 +128,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:9bc5ef702601113372238ed2c6fc2cfe65be910d8f02987ab41563b1ac7de066"
+          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
         }
       ],
       "status": "verified"
@@ -137,7 +139,7 @@
       "citations": [
         {
           "ref": "web/index.html",
-          "digest": "sha256:84d4a4cde3942c47cd78b2b9b1d24b2d964626a74c7b8bfdf9cd94c1ebe76b6d"
+          "digest": "sha256:06a77a7bac32c2239e7522fb73a4a4045287c0a35ee7d2b26b4c62e49d03a9b5"
         }
       ],
       "status": "verified"
@@ -160,7 +162,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
         },
         {
           "ref": "test/engine.test.mjs:17-46",
@@ -182,7 +184,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
         },
         {
           "ref": "test/engine.test.mjs:49-70",
@@ -213,34 +215,34 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:27-31",
+          "ref": "test/ui-single-writer.test.mjs:28-32",
           "digest": "sha256:8b2eca1a9ec561a0eadcf8bd2dc0b459e655c268613d5ae8fcf46ad909f99d1d"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:33-59",
+          "ref": "test/ui-single-writer.test.mjs:34-60",
           "digest": "sha256:a52244564a14bc6c93db06c4556a2c19ce60f41ba0c50c8f6d2f3eaf90b89428"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:61-67",
+          "ref": "test/ui-single-writer.test.mjs:111-117",
           "digest": "sha256:d75ea4ffc37f580ea9b6f44f8ba942a23e2857876c38e7be2a5ce6dd2ff7c270"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:69-71",
+          "ref": "test/ui-single-writer.test.mjs:119-121",
           "digest": "sha256:8cdaad64c7a019075d79f9ff04a17b1832f9a4453ad26ebec091ea05607bb643"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:73-78",
-          "digest": "sha256:dd013fb374ca6eb4ec1808efbf8c90f4dd78d444bafed01e13ed986a5cfc5547"
+          "ref": "test/ui-single-writer.test.mjs:123-128",
+          "digest": "sha256:0f95fcea2e396fed8fe86b65774913737642969b6969c4ce361614ea9dd071c6"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:80-104",
+          "ref": "test/ui-single-writer.test.mjs:130-154",
           "digest": "sha256:8e9bac57977ad43988548eb9338015b64d175a0440da005c31340ba480c2876a"
         },
         {
-          "ref": "test/ui-single-writer.test.mjs:106-113",
+          "ref": "test/ui-single-writer.test.mjs:156-163",
           "digest": "sha256:2eb57b54d370052b2a93bd8d8f9cdca5fb6ac8164f8aa42a44d8f0cd7d6dc4d9"
         }
       ],
@@ -269,7 +271,7 @@
         {
           "file": "test/ui-single-writer.test.mjs",
           "name": "the UI reads the Player only through snapshot(), info/duration guards and its public methods",
-          "fingerprint": "sha256:5a0f9776f539f388188a93d2c4314b83fc416e0d39a6e35106fa4e9a23bba0c3"
+          "fingerprint": "sha256:ebcf110e70b3232197d8c0d9deab1b1783d087c339dd5e4cbc95dde776326b65"
         },
         {
           "file": "test/ui-single-writer.test.mjs",
@@ -289,7 +291,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
         },
         {
           "ref": "test/engine.test.mjs:183-209",
@@ -338,7 +340,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
         }
       ],
       "status": "verified"
@@ -349,7 +351,7 @@
       "citations": [
         {
           "ref": "web/player.js",
-          "digest": "sha256:a8295b09b958b081ff6d66640c6fe930c6dd69e034e5a3af961bbf561d794be8"
+          "digest": "sha256:7bcc67380b244afa6bb1d4ac520b8e81b52cc67c626af568d7794d4b35f19d62"
         }
       ],
       "status": "verified"
@@ -390,7 +392,7 @@
       "citations": [
         {
           "ref": "web/app.js",
-          "digest": "sha256:904cbf1aace2736c399f87c5a8ca87d4249598070a8871ba04693880b2affd5b"
+          "digest": "sha256:bf1e5928582b71f2193acc1351539b866ffe0b3bc8423e9b2ec2040c33405e27"
         }
       ],
       "status": "verified"
@@ -715,7 +717,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:9bc5ef702601113372238ed2c6fc2cfe65be910d8f02987ab41563b1ac7de066"
+          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
         },
         {
           "ref": "test/engine.test.mjs:95-117",
@@ -755,7 +757,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:9bc5ef702601113372238ed2c6fc2cfe65be910d8f02987ab41563b1ac7de066"
+          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
         },
         {
           "ref": "test/engine.test.mjs:145-180",
@@ -792,7 +794,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:9bc5ef702601113372238ed2c6fc2cfe65be910d8f02987ab41563b1ac7de066"
+          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
         }
       ],
       "status": "verified"
@@ -803,7 +805,7 @@
       "citations": [
         {
           "ref": "web/pcm-worklet.js",
-          "digest": "sha256:9bc5ef702601113372238ed2c6fc2cfe65be910d8f02987ab41563b1ac7de066"
+          "digest": "sha256:7488a9c9f5b81352d00905675cd713df6d752f5c5eae3a875816e9392dd65145"
         }
       ],
       "status": "verified"
@@ -1381,6 +1383,336 @@
         }
       ],
       "status": "verified"
+    },
+    "7e726540-778a-48fb-b9ea-ee121164e537": {
+      "name": "::Mp3Plackback.Playback.ListenToLocalMp3.EqualizerLeavesNeutralUntouched",
+      "kind": "Requirement",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:9-74",
+          "digest": "sha256:528ba86e1923e0007f9ff9ad2b7e83e4f3530721366d72c893beb1f444fc04e8"
+        },
+        {
+          "ref": "test/equalizer.test.mjs:61-69",
+          "digest": "sha256:7fcf20ca56f312878cb64e8c19f7157d4009dc0823c3d8b6354f05aca6d5aa7b"
+        },
+        {
+          "ref": "test/equalizer.test.mjs:109-126",
+          "digest": "sha256:65eaf6b7e15d7169b475f990bb9991a5ccfc90311b828b6df3e440020f3623d5"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "flat is an exact bypass: the output is the queued samples, bit for bit",
+          "fingerprint": "sha256:bd8e338879c18e62a26914be7c76267e4c43313b1daa4f02d2d4791112eeed6b"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again",
+          "fingerprint": "sha256:6e13a1cbe720bea11950d0d1cef7bf626d8a61beef26eea3b3fc65b3e360d692"
+        }
+      ]
+    },
+    "ec196927-f6df-444f-8798-c98986a0c2d7": {
+      "name": "::Mp3Plackback.Playback.Output.EqualizerGains",
+      "kind": "TypeDefinition",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:90-90",
+          "digest": "sha256:d10dfff55d0302d5adb92d4f450a030cba1e5b9091cd81c54acff597194e19c3"
+        }
+      ],
+      "status": "verified"
+    },
+    "13be1684-dbc0-48f3-a1d6-e9bd406f92e8": {
+      "name": "::Mp3Plackback.Playback.Output.OutputGain",
+      "kind": "TypeDefinition",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:91-91",
+          "digest": "sha256:749a1ca14ff75a982e443883953b5ac28e7ab6f606710d0e19890b527d63e9fe"
+        }
+      ],
+      "status": "verified"
+    },
+    "0b2707e9-dc3a-43a5-8ade-3a9e4fee1d0c": {
+      "name": "::Mp3Plackback.Playback.Output.EqualizerInOwnFilters",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:4-74",
+          "digest": "sha256:09d81113c52853c86b34ddc874b36def4dc7fdc0413b9b408a3b825c35734649"
+        },
+        {
+          "ref": "test/equalizer.test.mjs:61-126",
+          "digest": "sha256:70b8ff72118a266bd43a3be607792e6afcb7b1bea7f6a0e4c466a0a734706946"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "flat is an exact bypass: the output is the queued samples, bit for bit",
+          "fingerprint": "sha256:bd8e338879c18e62a26914be7c76267e4c43313b1daa4f02d2d4791112eeed6b"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "a band cut lowers its own frequency by the set amount and leaves distant frequencies alone",
+          "fingerprint": "sha256:be6ed15f78d51e50a99ea821f20d39e337915cb79ac336f0158abbf1faeaeba6"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "a band boost raises its frequency relative to the rest, with headroom so that nothing exceeds unity gain",
+          "fingerprint": "sha256:3ea954222ec34b6dc353e9dceb42b80acd6fe237b507df69a3d6414ab4cce63f"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "presets shape the sound as designed: bass boost lifts lows over highs, classical rolls off the top",
+          "fingerprint": "sha256:51f5c7864fa10cdc1430233acfc191482386c57e4c95b184e1bb025c322314f4"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "a mono track is filtered and played on both channels",
+          "fingerprint": "sha256:8165672daba7706b184c838e7b264dd7f3be1f818e6645f152271d6179c7ddfa"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "bands above what a low sample rate can carry are left out instead of misbehaving",
+          "fingerprint": "sha256:0eb3c64c8d7b0ea41b1efecd9eff117bcd9dc241a21134a50173537784f6fdfe"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again",
+          "fingerprint": "sha256:6e13a1cbe720bea11950d0d1cef7bf626d8a61beef26eea3b3fc65b3e360d692"
+        }
+      ]
+    },
+    "f972e1a9-04cf-41e5-8e62-8823a92b95a1": {
+      "name": "::Mp3Plackback.Playback.Output.VolumeGlides",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:104-119",
+          "digest": "sha256:858217eb189c7f1eee1ec36101c8f5cbbbd75283d2733635d37cb671a439e632"
+        },
+        {
+          "ref": "test/equalizer.test.mjs:128-147",
+          "digest": "sha256:c439a4e3fd5f5b7d18af6b6e66e7f9a0521a3ca9fded03c277c6240e2b153a50"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "volume: full volume is bit-exact, a lower setting scales the output and glides, and the position is unaffected",
+          "fingerprint": "sha256:a384288596c3adbc3c4b3d2672ddbd083a0c2c359355d0ddd15869b158dbc663"
+        }
+      ]
+    },
+    "eaad0664-606a-4dd2-8574-e702eaecba3a": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetEqualizerGains",
+      "kind": "Operation",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:90-90",
+          "digest": "sha256:d10dfff55d0302d5adb92d4f450a030cba1e5b9091cd81c54acff597194e19c3"
+        }
+      ],
+      "status": "verified"
+    },
+    "4a88b08a-f05a-4be4-98b3-f5030a3e050a": {
+      "name": "::Mp3Plackback.Playback.Output.PcmOutput.PcmOutputApi.SetOutputGain",
+      "kind": "Operation",
+      "citations": [
+        {
+          "ref": "web/pcm-worklet.js:91-91",
+          "digest": "sha256:749a1ca14ff75a982e443883953b5ac28e7ab6f606710d0e19890b527d63e9fe"
+        }
+      ],
+      "status": "verified"
+    },
+    "844f3660-b716-43d9-bd8f-8d3f8f92cfea": {
+      "name": "::Mp3Plackback.Playback.Control.EqualizerRequest",
+      "kind": "TypeDefinition",
+      "citations": [
+        {
+          "ref": "web/equalizer.js",
+          "digest": "sha256:732b48dbc9a9e1599148b1c94b95a97df357a807f174328ac3a891eff5e73b35"
+        }
+      ],
+      "status": "verified"
+    },
+    "cc83488e-95e9-4312-89f3-bbae0baa17b1": {
+      "name": "::Mp3Plackback.Playback.Control.VolumeSetting",
+      "kind": "TypeDefinition",
+      "citations": [
+        {
+          "ref": "web/player.js:198-203",
+          "digest": "sha256:b9459b07a3d9cee07bf684bbb803bfb4aea5e5088092d0ed4e136af91c718377"
+        }
+      ],
+      "status": "verified"
+    },
+    "d9877b17-f6f3-4a30-ac02-8a908cc30109": {
+      "name": "::Mp3Plackback.Playback.Control.SoundSettingsBesideTransport",
+      "kind": "BusinessRule",
+      "citations": [
+        {
+          "ref": "web/player.js:196-210",
+          "digest": "sha256:bfbf286f9d001e5d9d5ebd61a3e7d9d984747f7fa2abb0402b877482dce9fb2e"
+        },
+        {
+          "ref": "web/equalizer.js",
+          "digest": "sha256:732b48dbc9a9e1599148b1c94b95a97df357a807f174328ac3a891eff5e73b35"
+        },
+        {
+          "ref": "test/equalizer.test.mjs:149-187",
+          "digest": "sha256:dd2365124aa41363ad297b1d383b01080517f7377d157e0f357b2d36e791fe72"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "Player.setVolume: clamps, sends the squared gain to the output, shows in the snapshot, leaves transport alone",
+          "fingerprint": "sha256:c4aa4c010f40ff12ab230b1b4783b7570ed5959ba4ebdcf26e9f4286f66fd7e9"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "Player.setEqualizer: sends the gains to the output, shows them in the snapshot, and leaves transport alone",
+          "fingerprint": "sha256:e8cabb390b5e0bd05373ae65ef7886c5d58705e81e6394b388016545838a8f66"
+        }
+      ]
+    },
+    "d65e9bdd-9803-49cb-89e5-fc6aaf0daeff": {
+      "name": "::Mp3Plackback.Playback.Control.SavedSoundSettings",
+      "kind": "Resource",
+      "citations": [
+        {
+          "ref": "web/app.js:91-144",
+          "digest": "sha256:1571ed0d0dcaa4ce996efe3b1da3daedf518479057bf7afca59437440f833284"
+        }
+      ],
+      "status": "verified"
+    },
+    "850d02c3-9b13-4b1c-93c3-6cb725e59163": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.SetEqualizer",
+      "kind": "Operation",
+      "citations": [
+        {
+          "ref": "web/player.js:206-210",
+          "digest": "sha256:03c69e8249a65ce838e7c35edd64583618e3a06676bdd33304bd2188b409d8fc"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:62-81",
+          "digest": "sha256:924e8ac54a5bbf16081dddafb315fff1c205d329701483ef7884a00e237ab06a"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "equalizer: sliders, preset list and Reset each issue one setEqualizer request; the display comes from the snapshot",
+          "fingerprint": "sha256:7580ad70be79513ca57ad816363947eb8d41b5c15503475e750ce2efc5a9a543"
+        }
+      ]
+    },
+    "466633e2-1226-4f34-915c-e7735bc2faa7": {
+      "name": "::Mp3Plackback.Playback.Control.Player.PlayerApi.SetVolume",
+      "kind": "Operation",
+      "citations": [
+        {
+          "ref": "web/player.js:198-203",
+          "digest": "sha256:b9459b07a3d9cee07bf684bbb803bfb4aea5e5088092d0ed4e136af91c718377"
+        },
+        {
+          "ref": "test/ui-single-writer.test.mjs:101-109",
+          "digest": "sha256:b4f61835b8b5c2af1360dacf4f7fd62ffa55c256b73fdc99093f79767d7f19e5"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/ui-single-writer.test.mjs",
+          "name": "volume: the slider issues one setVolume request (0..1); the display comes from the snapshot",
+          "fingerprint": "sha256:8f086b0234b597458ac84b4c962b23eb0fe5a55a4064824892ed5317b6e6f397"
+        }
+      ]
+    },
+    "568165f3-03aa-49b8-82e8-b3489e984a7d": {
+      "name": "::Mp3Plackback.EqualizerTests",
+      "kind": "Test",
+      "citations": [
+        {
+          "ref": "test/equalizer.test.mjs",
+          "digest": "sha256:e0ff3b7d64ffc1c2d6991acf9c04a9ab175057a693aa31120972118b0c6bb8ef"
+        }
+      ],
+      "status": "verified",
+      "tests": [
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "presets: ten bands each, within range, with the named ones present; Flat is all zeros",
+          "fingerprint": "sha256:55faa3a9bb0bfc3ab130de55ed61974b3d2662fbb6b224d40fc0b8e3ba72f175"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "resolveEqualizer: presets by id, gains named when they equal a preset, otherwise custom; bad input falls back safely",
+          "fingerprint": "sha256:4e8d0e151fd24f13fc9c64b9d2acb49345ec153c5871f0cc28041d81bdf82091"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "flat is an exact bypass: the output is the queued samples, bit for bit",
+          "fingerprint": "sha256:bd8e338879c18e62a26914be7c76267e4c43313b1daa4f02d2d4791112eeed6b"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "a band cut lowers its own frequency by the set amount and leaves distant frequencies alone",
+          "fingerprint": "sha256:be6ed15f78d51e50a99ea821f20d39e337915cb79ac336f0158abbf1faeaeba6"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "a band boost raises its frequency relative to the rest, with headroom so that nothing exceeds unity gain",
+          "fingerprint": "sha256:3ea954222ec34b6dc353e9dceb42b80acd6fe237b507df69a3d6414ab4cce63f"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "presets shape the sound as designed: bass boost lifts lows over highs, classical rolls off the top",
+          "fingerprint": "sha256:51f5c7864fa10cdc1430233acfc191482386c57e4c95b184e1bb025c322314f4"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "a mono track is filtered and played on both channels",
+          "fingerprint": "sha256:8165672daba7706b184c838e7b264dd7f3be1f818e6645f152271d6179c7ddfa"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "bands above what a low sample rate can carry are left out instead of misbehaving",
+          "fingerprint": "sha256:0eb3c64c8d7b0ea41b1efecd9eff117bcd9dc241a21134a50173537784f6fdfe"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again",
+          "fingerprint": "sha256:6e13a1cbe720bea11950d0d1cef7bf626d8a61beef26eea3b3fc65b3e360d692"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "volume: full volume is bit-exact, a lower setting scales the output and glides, and the position is unaffected",
+          "fingerprint": "sha256:a384288596c3adbc3c4b3d2672ddbd083a0c2c359355d0ddd15869b158dbc663"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "Player.setVolume: clamps, sends the squared gain to the output, shows in the snapshot, leaves transport alone",
+          "fingerprint": "sha256:c4aa4c010f40ff12ab230b1b4783b7570ed5959ba4ebdcf26e9f4286f66fd7e9"
+        },
+        {
+          "file": "test/equalizer.test.mjs",
+          "name": "Player.setEqualizer: sends the gains to the output, shows them in the snapshot, and leaves transport alone",
+          "fingerprint": "sha256:e8cabb390b5e0bd05373ae65ef7886c5d58705e81e6394b388016545838a8f66"
+        }
+      ]
     }
   }
 }

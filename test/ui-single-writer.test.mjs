@@ -18,8 +18,9 @@ setSnapshot(snap('paused'));
 const dom = installDom();
 const spyUrl = new URL('./helpers/player-spy.mjs', import.meta.url).href;
 const eqUrl = new URL('../web/equalizer.js', import.meta.url).href;
+const spUrl = new URL('../web/spectrum.js', import.meta.url).href;
 const dir = mkdtempSync(join(tmpdir(), 'mp3pb-ui-'));
-writeFileSync(join(dir, 'app.mjs'), appSource.replace("from '/player.js'", `from '${spyUrl}'`).replace("from '/equalizer.js'", `from '${eqUrl}'`));
+writeFileSync(join(dir, 'app.mjs'), appSource.replace("from '/player.js'", `from '${spyUrl}'`).replace("from '/equalizer.js'", `from '${eqUrl}'`).replace("from '/spectrum.js'", `from '${spUrl}'`));
 await import(pathToFileURL(join(dir, 'app.mjs')).href);
 const calls = () => log.calls.filter((c) => c[0] !== 'addEventListener' && c[0] !== 'snapshot');
 const reset = () => { log.calls.length = 0; };
@@ -98,6 +99,28 @@ test('the equalizer box is separate, hidden until asked for, and showing or hidi
   assert.deepEqual(calls(), [], 'presentation only');
 });
 
+test('the analyzer box is separate, hidden until asked for, and showing, hiding and drawing it ask the Player for nothing', () => {
+  const card = dom.el('an-card'), btn = dom.el('an-toggle');
+  emitChange(snap('playing', 1));
+  assert.equal(card.hidden, true, 'hidden by default');
+  assert.equal(btn.textContent, 'Show analyzer');
+  reset(); log.spectrumReads = 0;
+  dom.rafs.splice(0).forEach((fn) => fn(1000));
+  assert.equal(log.spectrumReads, 0, 'a hidden analyzer does not read the spectrum');
+  btn.fire('click');
+  assert.equal(card.hidden, false); assert.equal(btn.attrs['aria-expanded'], 'true'); assert.equal(btn.textContent, 'Hide analyzer');
+  dom.rafs.splice(0).forEach((fn) => fn(1016));
+  assert.equal(log.spectrumReads, 1, 'an open analyzer reads the spectrum once per frame');
+  emitChange(snap('paused', 2));
+  assert.equal(card.hidden, false, 'stays open across renders');
+  emitChange({ ...snap('idle'), info: null });
+  assert.equal(card.hidden, true, 'no track: no analyzer box');
+  emitChange(snap('paused', 2));
+  btn.fire('click');
+  assert.equal(card.hidden, true); assert.equal(btn.attrs['aria-expanded'], 'false');
+  assert.deepEqual(calls(), [], 'presentation only: no Player request');
+});
+
 test('volume: the slider issues one setVolume request (0..1); the display comes from the snapshot', () => {
   reset(); dom.el('volume').value = '40'; dom.el('volume').fire('input');
   assert.deepEqual(calls(), [['setVolume', 0.4]]);
@@ -122,7 +145,7 @@ test('the UI never assigns, defines or deletes anything on the Player', () => {
 
 test('the UI reads the Player only through snapshot(), info/duration guards and its public methods', () => {
   dom.rafs.splice(0).forEach((fn) => fn()); // one scrubber frame: reads the snapshot to draw
-  const allowed = new Set(['snapshot', 'addEventListener', 'open', 'toggle', 'play', 'pause', 'seek', 'skip', 'setEqualizer', 'setVolume', 'info', 'duration']);
+  const allowed = new Set(['snapshot', 'addEventListener', 'open', 'toggle', 'play', 'pause', 'seek', 'skip', 'setEqualizer', 'setVolume', 'spectrum', 'info', 'duration']);
   const bad = [...new Set(log.gets)].filter((p) => !allowed.has(p));
   assert.deepEqual(bad, [], 'no direct reads of state fields such as state/pos/epoch/total');
 });

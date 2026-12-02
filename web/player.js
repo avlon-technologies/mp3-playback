@@ -2,6 +2,7 @@
 // States: idle | loading | ready | playing | paused | ended.  Failed opens never disturb the current track.
 
 import { resolveEqualizer } from './equalizer.js';
+import { spectrumDb } from './spectrum.js';
 
 const READ_FRAMES = 12;        // frames per decode request (~0.3 s at 44.1 kHz stereo)
 const TARGET_BUFFER_S = 1.5;   // keep this much decoded audio queued in the worklet
@@ -14,7 +15,7 @@ export class Player extends EventTarget {
     this.pos = 0;                 // samples (of the current track) handed to the output so far
     this.total = 0;
     this.epoch = 0;
-    this.ctx = null; this.node = null; this.tap = null; this.analyser = null;
+    this.ctx = null; this.node = null; this.tap = null; this._window = null; this._spectrum = null;
     this.worker = null; this.overviewWorker = null; this.overview = null;
     this.reading = false; this.atEof = false; this.bufferedEnd = 0;
     this.concealed = 0; this.underruns = 0; this.lastReport = null;
@@ -45,20 +46,17 @@ export class Player extends EventTarget {
     if (this.ctx && this.ctx.sampleRate !== sampleRate) {
       try { this.node.disconnect(); } catch { /* already gone */ }
       await this.ctx.close();
-      this.ctx = null;
+      this.ctx = null; this._window = null;
     }
     if (!this.ctx) {
       this.ctx = new AudioContext({ sampleRate, latencyHint: 'interactive' });
       await this.ctx.audioWorklet.addModule('/pcm-worklet.js');
       this.node = new AudioWorkletNode(this.ctx, 'pcm-player', { numberOfInputs: 0, outputChannelCount: [2] });
       this.tap = new AudioWorkletNode(this.ctx, 'output-tap', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] });
-      this.analyser = this.ctx.createAnalyser();
-      this.analyser.fftSize = 1024; this.analyser.smoothingTimeConstant = 0.78;
       this.node.connect(this.tap);
       this.tap.connect(this.ctx.destination);
-      this.tap.connect(this.analyser);
       this.node.port.onmessage = (e) => this._onWorklet(e.data);
-      this.tap.port.onmessage = (e) => { if (e.data.type === 'capture') { const w = this._captureWaiters.shift(); if (w) w(e.data); } };
+      this.tap.port.onmessage = (e) => { if (e.data.type === 'window') this._window = e.data; else if (e.data.type === 'capture') { const w = this._captureWaiters.shift(); if (w) w(e.data); } };
       this.node.port.postMessage({ type: 'eq', gains: this.eq.gains });
       this.node.port.postMessage({ type: 'volume', gain: this.volume * this.volume });
     }
@@ -201,6 +199,22 @@ export class Player extends EventTarget {
     this.volume = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1;
     if (this.node) this.node.port.postMessage({ type: 'volume', gain: this.volume * this.volume });
     this._emit();
+  }
+
+  /** For the analyzer display: the spectrum (dBFS per bin, our own FFT) of the most recent output, with the volume control's
+   *  attenuation added back so the display does not shrink as the volume is lowered. Read-only: it never changes playback. Asks
+   *  the output tap for a fresh window each call, so the result lags by one call. Null until there is output to analyse. */
+  spectrum() {
+    if (!this.tap) return null;
+    this.tap.port.postMessage({ type: 'peek' });
+    const w = this._window;
+    if (!w) return null;
+    const db = this._spectrum && this._spectrum.length === w.samples.length / 2 ? this._spectrum : (this._spectrum = new Float32Array(w.samples.length / 2));
+    spectrumDb(w.samples, db);
+    const gain = this.volume * this.volume;
+    const lift = gain > 0 ? Math.min(40, -20 * Math.log10(gain)) : 0;
+    if (lift > 0) for (let k = 0; k < db.length; k++) db[k] += lift;
+    return { sampleRate: w.sampleRate, db };
   }
 
   setEqualizer(request) {

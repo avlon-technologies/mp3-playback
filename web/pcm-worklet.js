@@ -136,8 +136,15 @@ class OutputTap extends AudioWorkletProcessor {
   constructor() {
     super();
     this.armed = false; this.l = []; this.r = []; this.count = 0; this.startFrame = 0;
+    // the most recent samples handed to the device (mono mix), for the spectrum analyzer display; sent only when asked for
+    this.ring = new Float32Array(4096); this.ringAt = 0;
     this.port.onmessage = (e) => {
-      if (e.data.type === 'arm') { this.armed = true; this.l = []; this.r = []; this.count = 0; this.startFrame = currentFrame; }
+      if (e.data.type === 'peek') {
+        const n = this.ring.length, w = new Float32Array(n);
+        w.set(this.ring.subarray(this.ringAt)); w.set(this.ring.subarray(0, this.ringAt), n - this.ringAt);
+        this.port.postMessage({ type: 'window', samples: w, sampleRate }, [w.buffer]);
+      }
+      else if (e.data.type === 'arm') { this.armed = true; this.l = []; this.r = []; this.count = 0; this.startFrame = currentFrame; }
       else if (e.data.type === 'disarm') {
         this.armed = false;
         const l = new Float32Array(this.count), r = new Float32Array(this.count); let o = 0;
@@ -151,6 +158,8 @@ class OutputTap extends AudioWorkletProcessor {
     const inp = inputs[0], out = outputs[0];
     if (inp && inp[0]) {
       for (let c = 0; c < out.length; c++) out[c].set(inp[Math.min(c, inp.length - 1)]);
+      const L = inp[0], R = inp[1] || inp[0], ring = this.ring, n = ring.length;
+      for (let i = 0; i < L.length; i++) { ring[this.ringAt] = (L[i] + R[i]) * 0.5; this.ringAt = (this.ringAt + 1) % n; }
       if (this.armed && this.count < sampleRate * 120) {
         this.l.push(inp[0].slice()); this.r.push((inp[1] || inp[0]).slice()); this.count += inp[0].length;
       }

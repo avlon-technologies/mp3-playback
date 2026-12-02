@@ -17,6 +17,8 @@ Choose a file, or drop one on the page. Space plays/pauses, the arrow keys move 
 
 **Volume**: a slider under the transport buttons, remembered in the browser. At 100% the decoded samples are untouched.
 
+**Spectrum analyzer**: in its own box under the player, shown and hidden with the "Show analyzer" button. 32 bars from 20 Hz to 20 kHz with falling peak caps, showing what is handed to the audio device (after the equalizer; the volume setting is added back so the bars do not shrink when you turn it down). The analysis is the app's own FFT (`web/spectrum.js`) over samples from the output tap, not a browser analyser node.
+
 **Equalizer**: in its own box under the player, shown and hidden with the "Show equalizer" button (hiding it does not switch it off). Ten bands (31 Hz to 16 kHz, ±12 dB) with presets: Flat, Soft Rock, Rock, Classical, Pop, Jazz, Dance, Hip-Hop, Acoustic, Vocal, Bass Boost and Treble Boost. Moving a slider makes a custom setting (double-click a slider to zero it); the setting is remembered in the browser. The filters are the app's own (peaking biquads in `web/pcm-worklet.js`); Flat is an exact bypass, and boosts are given headroom so that they cannot clip, which makes boosted presets somewhat quieter than Flat.
 
 ## What it supports
@@ -59,7 +61,7 @@ ffmpeg is used only as a test reference/encoder (put the binary at `.tools/ffmpe
 | path | what |
 |---|---|
 | `src/decoder/` | the from-scratch decoder: `header.js` (frames, tags, resync), `decoder.js` (Layer III), `tables*.js`, `mp3file.js` (index, seek, gapless, concealment) |
-| `web/` | UI (`index.html`, `app.css`, `app.js`), `player.js` (engine control), `decoder-worker.js`, `overview-worker.js`, `pcm-worklet.js` (PCM output, equalizer filters + output tap), `equalizer.js` (bands and presets) |
+| `web/` | UI (`index.html`, `app.css`, `app.js`), `player.js` (engine control), `decoder-worker.js`, `overview-worker.js`, `pcm-worklet.js` (PCM output, equalizer filters + output tap), `equalizer.js` (bands and presets), `spectrum.js` (FFT for the analyzer) |
 | `server.mjs` | static server, optional `--test-hooks` for the verification harness |
 | `tools/` | comparison harness, test-data scripts, E2E journey, loopback recording, report generator |
 | `docs/VERIFICATION.md`, `docs/evidence/` | verification report and raw measurements |

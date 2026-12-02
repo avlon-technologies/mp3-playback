@@ -77,12 +77,20 @@
         <div class="foot-row">
           <p id="status" class="status" role="status" aria-live="polite">Ready</p>
           <div class="foot-actions">
+            <button class="btn ghost" id="an-toggle" type="button" aria-expanded="false" aria-controls="an-card">Show analyzer</button>
             <button class="btn ghost" id="eq-toggle" type="button" aria-expanded="false" aria-controls="eq-card">Show equalizer</button>
             <button class="btn ghost" id="open-another" type="button">Open another file</button>
           </div>
         </div>
       </div>
 
+    </section>
+
+    <section class="card an" id="an-card" aria-labelledby="an-title" hidden>
+      <h2 id="an-title">Spectrum analyzer</h2>
+      <div class="an-screen">
+        <canvas id="an-viz" role="img" aria-label="Sound level by frequency, from bass on the left to treble on the right"></canvas>
+      </div>
     </section>
 
     <section class="card eq" id="eq-card" aria-labelledby="eq-title" hidden>

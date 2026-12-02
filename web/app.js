@@ -1,5 +1,6 @@
 import { Player } from '/player.js';
 import { EQ_BANDS, EQ_PRESETS, EQ_MAX_DB } from '/equalizer.js';
+import { BAND_COUNT, BAND_LO, BAND_HI, bandEdges, bandLevels } from '/spectrum.js';
 
 const $ = (id) => document.getElementById(id);
 const player = new Player();
@@ -9,6 +10,7 @@ const els = {
   empty: $('empty'), player: $('player'), error: $('error'), fileInput: $('file-input'), title: $('title'), artist: $('artist'),
   format: $('format'), seek: $('seek'), cur: $('time-current'), tot: $('time-total'), play: $('play'), status: $('status'),
   viz: $('viz'), frames: $('frame-readout'), eqPreset: $('eq-preset'), eqBands: $('eq-bands'), volume: $('volume'), volumeVal: $('volume-val'), eqCard: $('eq-card'), eqToggle: $('eq-toggle'),
+  anCard: $('an-card'), anToggle: $('an-toggle'), anViz: $('an-viz'),
 };
 
 const fmtTime = (s) => {
@@ -43,6 +45,7 @@ function render(s) {
   els.empty.hidden = hasTrack;
   els.player.hidden = !hasTrack;
   els.eqCard.hidden = !hasTrack || els.eqToggle.getAttribute('aria-expanded') !== 'true';
+  els.anCard.hidden = !hasTrack || els.anToggle.getAttribute('aria-expanded') !== 'true';
   if (s.error) {
     $('error').hidden = false;
     $('error-title').textContent = hasTrack ? 'That file can\'t be played, so the current track keeps going' : 'That file can\'t be played';
@@ -130,6 +133,21 @@ els.eqToggle.addEventListener('click', () => {
   try { localStorage.setItem(EQ_OPEN_STORE, open ? '1' : '0'); } catch { /* storage unavailable */ }
 });
 try { setEqOpen(localStorage.getItem(EQ_OPEN_STORE) === '1'); } catch { setEqOpen(false); }
+
+// ---- spectrum analyzer: its own box, like the equalizer's; showing or hiding it asks the Player for nothing ----------------
+// The bars read Player.spectrum(): our own FFT of what the output tap handed to the device (after the equalizer).
+const AN_OPEN_STORE = 'mp3-playback.analyzer-open';
+const setAnOpen = (open) => {
+  els.anToggle.setAttribute('aria-expanded', String(open));
+  els.anToggle.textContent = open ? 'Hide analyzer' : 'Show analyzer';
+  els.anCard.hidden = !open || els.player.hidden;
+};
+els.anToggle.addEventListener('click', () => {
+  const open = els.anToggle.getAttribute('aria-expanded') !== 'true';
+  setAnOpen(open);
+  try { localStorage.setItem(AN_OPEN_STORE, open ? '1' : '0'); } catch { /* storage unavailable */ }
+});
+try { setAnOpen(localStorage.getItem(AN_OPEN_STORE) === '1'); } catch { setAnOpen(false); }
 
 // ---- volume ---------------------------------------------------------------------------------------------------------------
 const VOL_STORE = 'mp3-playback.volume';
@@ -231,6 +249,47 @@ function drawScrubber() {
   }
 }
 requestAnimationFrame(drawScrubber);
+
+// ---- analyzer drawing: bars rise at once and fall smoothly; a peak cap holds for half a second, then drops ------------------
+const AN_EDGES = bandEdges();
+const AN_FLOOR_DB = -84, AN_TOP_DB = -12;  // the display range: a band at or below the floor shows no bar
+const AN_LABELS = [[31.25, '31'], [62.5, '63'], [125, '125'], [250, '250'], [500, '500'], [1000, '1k'], [2000, '2k'], [4000, '4k'], [8000, '8k'], [16000, '16k']];
+const an = { db: new Float32Array(BAND_COUNT), level: new Float32Array(BAND_COUNT), peak: new Float32Array(BAND_COUNT), hold: new Float64Array(BAND_COUNT), t: 0 };
+const anCtx = els.anViz.getContext('2d');
+function drawAnalyzer(now) {
+  requestAnimationFrame(drawAnalyzer);
+  if (els.anCard.hidden) { an.t = 0; return; }
+  now = typeof now === 'number' ? now : performance.now();
+  const dt = an.t ? Math.min(0.1, (now - an.t) / 1000) : 0;
+  an.t = now;
+  const sp = player.spectrum();
+  if (sp) bandLevels(sp.db, sp.sampleRate, AN_EDGES, an.db); else an.db.fill(-120);
+  const cv = els.anViz, dpr = devicePixelRatio || 1;
+  const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+  if (!w || !h) return;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const labelH = Math.round(18 * dpr), barsH = h - labelH;
+  const gap = Math.max(2, Math.round(3 * dpr)), bw = (w - gap * (BAND_COUNT - 1)) / BAND_COUNT, cap = Math.max(2, Math.round(3 * dpr));
+  anCtx.clearRect(0, 0, w, h);
+  const bar = css('--played'), track = css('--unplayed'), peakCol = css('--now');
+  for (let b = 0; b < BAND_COUNT; b++) {
+    const target = Math.max(0, Math.min(1, (an.db[b] - AN_FLOOR_DB) / (AN_TOP_DB - AN_FLOOR_DB)));
+    an.level[b] = target >= an.level[b] ? target : Math.max(target, an.level[b] - 1.6 * dt);
+    if (an.level[b] >= an.peak[b]) { an.peak[b] = an.level[b]; an.hold[b] = now + 500; }
+    else if (now > an.hold[b]) an.peak[b] = Math.max(an.level[b], an.peak[b] - 0.6 * dt);
+    const x = b * (bw + gap), r = Math.min(bw / 2, 2.5 * dpr);
+    anCtx.globalAlpha = 0.35; anCtx.fillStyle = track;
+    anCtx.beginPath(); anCtx.roundRect(x, barsH - cap, bw, cap, r); anCtx.fill();
+    anCtx.globalAlpha = 1;
+    const bh = an.level[b] * (barsH - cap * 2);
+    if (bh >= 1) { anCtx.fillStyle = bar; anCtx.beginPath(); anCtx.roundRect(x, barsH - bh, bw, bh, r); anCtx.fill(); }
+    if (an.peak[b] > 0.01) { anCtx.fillStyle = peakCol; anCtx.fillRect(x, Math.round(barsH - an.peak[b] * (barsH - cap * 2) - cap * 2), bw, cap); }
+  }
+  anCtx.fillStyle = css('--muted'); anCtx.font = `${Math.round(11 * dpr)}px system-ui, sans-serif`; anCtx.textAlign = 'center'; anCtx.textBaseline = 'bottom';
+  const span = Math.log(BAND_HI / BAND_LO);
+  for (const [f, text] of AN_LABELS) anCtx.fillText(text, Math.max(10 * dpr, Math.min(w - 10 * dpr, (Math.log(f / BAND_LO) / span) * w)), h);
+}
+requestAnimationFrame(drawAnalyzer);
 
 // empty-state motif: a strip of frame ticks
 {

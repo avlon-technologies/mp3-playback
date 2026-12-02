@@ -12,6 +12,7 @@ const rec = (name) => (...args) => { log.calls.push([name, ...args.map((a) => (a
 const core = {
   open: rec('open'), play: rec('play'), pause: rec('pause'), toggle: rec('toggle'), seek: rec('seek'), skip: rec('skip'), setEqualizer: rec('setEqualizer'), setVolume: rec('setVolume'),
   snapshot: () => snap,
+  spectrum: () => { log.spectrumReads = (log.spectrumReads || 0) + 1; return null; }, // a read for the analyzer display, not a request
   addEventListener: (type, fn) => { log.calls.push(['addEventListener', type]); if (type === 'change') listeners.push(fn); },
   get info() { return snap && snap.info; },
   get duration() { return snap ? snap.duration : 0; },

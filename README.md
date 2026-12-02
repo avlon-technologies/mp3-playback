@@ -28,10 +28,11 @@ LAME gapless trimming. Layer I/II and non-MP3 files are refused with a clear mes
 
 ## Architecture
 
-Diagrams of the structure and of the behaviour, drawn from the Continuum model that the Architect maintains in `continuum/`:
+Diagrams of the structure, the behaviour and the equalizer, drawn from the Continuum model that the Architect maintains in `continuum/`:
 
 - [Structure](continuum/diagrams/01-structure.png): the parts (UI, Player, decoder worker, overview worker, output worklet, decoder) and who owns what.
 - [Behaviour](continuum/diagrams/02-behavior.png): open, play, pause, resume, seek, end of track, opening a second file during playback, and the bad-file case.
+- [Equalizer](continuum/diagrams/03-equalizer.png): where the equalizer sits between decoding and what is heard, who owns its settings, and how it works with volume, pause, seek and the spectrum analyzer.
 - [Review notes and known limits](continuum/diagrams/README.md), written by the Architect. The `.svg` files next to the PNGs are the editable sources.
 
 ## Promo

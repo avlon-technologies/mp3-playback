@@ -1,176 +1,257 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" font-family="Inter, 'Segoe UI', Arial, sans-serif">
-<title>MP3 playback: runtime pieces and state ownership</title>
-<desc>Runtime scopes for page controls, two decoding workers and PCM output. State ownership is shown within each service. Browser facilities and test-only comparison are separate. Solid arrows are stated relationships; dotted returns are speculative and the dashed comparison is inferred.</desc>
+<title>Local MP3 playback: runtime boundaries and state</title>
+<desc>Runtime boundaries, state-access rows and control relationships for local MP3 playback. Browser infrastructure is shared; ffmpeg is confined to test tooling.</desc>
 <defs>
-<marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 1 L 10 6 L 0 11" fill="#18334D"/></marker>
-<marker id="weak" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 1 L 9 5 L 0 9" fill="#93A8B3"/></marker>
+<marker id="arrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6"><path d="M 0 1 L 11 6 L 0 11" fill="#0864CC"/></marker>
+<marker id="weak" orient="auto" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5"><path d="M 0 1 L 9 5 L 0 9" fill="#71839B"/></marker>
 </defs>
 <rect x="0" y="0" width="1536" height="1024" fill="#FFFFFF"/>
-<text x="768" y="41" text-anchor="middle" font-size="33" font-weight="750" fill="#102237">MP3 playback: runtime pieces and state ownership</text>
-<text x="768" y="74" text-anchor="middle" font-size="22" fill="#172B44">From-scratch decoding in workers; transport on the page; heard position in the AudioWorklet</text>
+<text x="26" y="38" font-size="32" font-weight="750" fill="#0C1421">Local MP3 playback: runtime boundaries and state</text>
+<text x="27" y="67" font-size="19" fill="#53647E">The app decodes MP3 itself; the browser provides file access, UI, threads and PCM output.</text>
 
-<g class="domain" data-label="Control" data-grade="declared">
-<rect x="24" y="100" width="584" height="630" rx="7" fill="#EAF5FF" stroke="#94C9FA"/>
-<text x="39" y="135" fill="#0758B2" font-size="29" font-weight="750">Control</text>
-<text x="39" y="160" fill="#0758B2" font-size="18" font-weight="600">Page controls and transport</text>
 <g class="domain" data-label="PlayerPage · main thread" data-grade="declared">
-<rect x="39" y="176" width="406" height="537" rx="8" fill="#F3F9FF" stroke="#78B9F5"/>
-<text x="54" y="205" font-size="21" font-weight="700" fill="#102D53">PlayerPage · main thread</text>
-<g class="service" data-label="PlayerUi" data-grade="declared">
-<rect x="72" y="226" width="337" height="119" rx="8" fill="#D8ECFF" stroke="#2992FF" stroke-width="1.5"/>
-<text x="240" y="255" text-anchor="middle" font-size="22" font-weight="700" fill="#103D73">PlayerUi</text>
-<text x="240" y="280" text-anchor="middle" font-size="16" fill="#172F4B"><tspan x="240">Open, play, pause and seek</tspan><tspan x="240" dy="20">controls</tspan></text>
-<rect x="84" y="311" width="313" height="24" rx="4" fill="#CBE3F8"/>
-<text x="240" y="329" text-anchor="middle" font-size="16" fill="#172F4B">Holds no playback state</text>
-</g>
+<rect x="26" y="90" width="650" height="686" rx="12" fill="#EBF6FF" stroke="#2694EF"/>
+<text x="40" y="117" font-size="20" font-weight="700" fill="#075CB7">PlayerPage · main thread</text>
+<g class="service" data-label="Player UI" data-grade="declared">
+<rect x="40" y="134" width="275" height="624" rx="10" fill="#FFFFFF" stroke="#2694EF"/>
+<text x="54" y="161" font-size="20" font-weight="700" fill="#102544">Player UI</text>
+<text x="54" y="185" font-size="13" fill="#223954">Accepts file and transport requests;</text>
+<text x="54" y="203" font-size="13" fill="#223954">renders player snapshots</text>
+<text x="54" y="233" font-size="12">No playback state of its own.</text>
+<text x="54" y="258" font-size="12">Requests: open, play, pause, seek,</text>
+<text x="54" y="275" font-size="12">equalizer, volume and spectrum.</text>
+<g class="rows" data-heading="reads + writes">
+<text x="54" y="314" font-size="13" font-weight="700" fill="#237342">reads + writes</text>
+<g class="row" data-label="Saved sound settings">
+<rect x="52" y="324" width="251" height="155" rx="5" fill="#EAF5EB" stroke="#C5E3C8"/>
+<text x="62" y="345" font-size="13" font-weight="700">Saved sound settings</text>
+<text x="62" y="365" font-size="11">Page-managed browser localStorage</text>
+<text x="62" y="388" font-size="11">Equalizer gains, volume and</text>
+<text x="62" y="404" font-size="11">equalizer/analyzer visibility survive reload.</text>
+<text x="62" y="438" font-size="11">If storage is unavailable, settings last</text>
+<text x="62" y="454" font-size="11">only for the visit.</text>
+</g></g>
+<g class="rows" data-heading="depends on">
+<text x="54" y="505" font-size="13" font-weight="700" fill="#6841B2">depends on</text>
+<g class="row" data-label="Browser platform">
+<rect x="52" y="515" width="251" height="107" rx="5" fill="#F0EAFC" stroke="#D7C6F4"/>
+<text x="62" y="536" font-size="13" font-weight="700">Browser platform</text>
+<text x="62" y="556" font-size="11">File API, DOM, Workers and</text>
+<text x="62" y="572" font-size="11">AudioContext / AudioWorklet destination</text>
+<text x="62" y="607" font-size="11" fill="#6841B2">shared · on 3 cards</text>
+</g></g>
+<g class="rows" data-heading="applies">
+<text x="54" y="653" font-size="13" font-weight="700" fill="#007C87">applies</text>
+<g class="row" data-absent="true" opacity="0.55"><rect x="52" y="664" width="251" height="32" rx="4" fill="#E7EFF0"/><text x="62" y="685" font-size="12">declares none itself</text></g>
+</g></g>
+
 <g class="service" data-label="Player" data-grade="declared">
-<rect x="50" y="405" width="382" height="292" rx="8" fill="#D1E9FC" stroke="#1686FF" stroke-width="1.8"/>
-<text x="241" y="437" text-anchor="middle" font-size="24" font-weight="750" fill="#074785">Player</text>
-<text x="241" y="464" text-anchor="middle" font-size="17" fill="#173552">Controls transport and moves PCM</text>
-<rect x="63" y="478" width="356" height="205" rx="5" fill="#C6E2F8"/>
-<text x="79" y="502" font-size="16" fill="#203F5B">
-<tspan x="79" font-weight="600">Owns PlaybackSession: transport,</tspan>
-<tspan x="79" dy="21">track, epoch and displayed-position</tspan>
-<tspan x="79" dy="21">mirror</tspan>
-<tspan x="79" dy="29">PlaybackSession is in memory; lost</tspan>
-<tspan x="79" dy="21">on reload</tspan>
-<tspan x="79" dy="29">EpochFencing: discard older-epoch</tspan>
-<tspan x="79" dy="21">chunks and position reports</tspan>
-<tspan x="79" dy="27" font-size="15">Open, seek and flush start a new epoch</tspan>
-</text>
-</g>
-</g>
-</g>
+<rect x="384" y="134" width="278" height="624" rx="10" fill="#FFFFFF" stroke="#1683DD" stroke-width="2"/>
+<text x="398" y="161" font-size="22" font-weight="750" fill="#102544">Player</text>
+<text x="398" y="185" font-size="13">Coordinates decoding, playback</text>
+<text x="398" y="203" font-size="13">and display</text>
+<text x="398" y="233" font-size="12">Sole writer of transport state, current</text>
+<text x="398" y="250" font-size="12">track and epoch.</text>
+<text x="398" y="276" font-size="12">Requests more PCM only while less than</text>
+<text x="398" y="293" font-size="12">about 1.5 seconds is queued ahead; at</text>
+<text x="398" y="310" font-size="12">most one decode request in flight.</text>
+<text x="398" y="336" font-size="12">Replaces the current track only after a</text>
+<text x="398" y="353" font-size="12">fresh worker opens the new file</text>
+<text x="398" y="370" font-size="12">successfully.</text>
+<text x="398" y="396" font-size="12">Computes the display-only spectrum</text>
+<text x="398" y="413" font-size="12">with its own FFT.</text>
+<g class="rows" data-heading="reads + writes">
+<text x="398" y="441" font-size="13" font-weight="700" fill="#237342">reads + writes</text>
+<g class="row" data-label="Playback session">
+<rect x="396" y="450" width="254" height="90" rx="5" fill="#EAF5EB" stroke="#C5E3C8"/>
+<text x="406" y="470" font-size="13" font-weight="700">Playback session</text>
+<text x="406" y="488" font-size="11">In-memory state; lost on reload</text>
+<text x="406" y="507" font-size="11">Transport, current track, epoch, displayed-</text>
+<text x="406" y="523" font-size="11">position mirror, equalizer and volume.</text>
+</g></g>
+<g class="rows" data-heading="applies">
+<text x="398" y="563" font-size="13" font-weight="700" fill="#007C87">applies</text>
+<g class="row" data-label="Epoch fencing">
+<rect x="396" y="572" width="254" height="77" rx="5" fill="#E3F5F5" stroke="#A4DDE0"/>
+<text x="406" y="591" font-size="13" font-weight="700">Epoch fencing</text>
+<text x="406" y="609" font-size="11">Old chunks and position reports are</text>
+<text x="406" y="624" font-size="11">discarded by their receiver</text>
+<text x="406" y="641" font-size="10" fill="#007C87">shared · on 2 cards</text>
+</g></g>
+<g class="rows" data-heading="depends on">
+<text x="398" y="670" font-size="13" font-weight="700" fill="#6841B2">depends on</text>
+<g class="row" data-label="Browser platform">
+<rect x="396" y="679" width="254" height="68" rx="5" fill="#F0EAFC" stroke="#D7C6F4"/>
+<text x="406" y="696" font-size="12" font-weight="700">Browser platform</text>
+<text x="406" y="711" font-size="10.5">File API, DOM, Workers and</text>
+<text x="406" y="725" font-size="10.5">AudioContext / AudioWorklet destination</text>
+<text x="406" y="739" font-size="10" fill="#6841B2">shared · on 3 cards</text>
+</g></g>
+</g></g>
 
-<g class="domain" data-label="Decoding" data-grade="declared">
-<rect x="632" y="100" width="486" height="630" rx="7" fill="#E9F9F8" stroke="#8CDEDC"/>
-<text x="647" y="135" font-size="29" font-weight="750" fill="#006477">Decoding</text>
-<text x="647" y="160" font-size="18" font-weight="600" fill="#007D8A">Separate workers for playback and overview</text>
 <g class="domain" data-label="DecoderWorker" data-grade="declared">
-<rect x="705" y="176" width="397" height="246" rx="8" fill="#F2FCFB" stroke="#77CFCE"/>
-<text x="719" y="205" font-size="21" font-weight="700" fill="#173D53">DecoderWorker</text>
-<text x="719" y="229" font-size="17" fill="#173D53">Dedicated Worker per opened file</text>
-<g class="service" data-label="Mp3Decoder" data-grade="declared">
-<rect x="734" y="244" width="349" height="160" rx="8" fill="#D5F1F0" stroke="#009EAA" stroke-width="1.8"/>
-<text x="908" y="275" text-anchor="middle" font-size="23" font-weight="750" fill="#00586B">Mp3Decoder</text>
-<text x="908" y="300" text-anchor="middle" font-size="16" fill="#17394D"><tspan x="908">From-scratch Layer III decoding,</tspan><tspan x="908" dy="20">on request</tspan></text>
-<rect x="746" y="331" width="325" height="62" rx="5" fill="#C6E8E8"/>
-<text x="759" y="349" font-size="15" fill="#17394D"><tspan x="759">Owns TrackData in memory: file bytes,</tspan><tspan x="759" dy="19">frame index, bit reservoir and</tspan><tspan x="759" dy="19">filterbank state</tspan></text>
-</g>
-</g>
+<rect x="754" y="90" width="342" height="388" rx="10" fill="#F4EEFF" stroke="#9A62E7"/>
+<text x="768" y="115" font-size="19" font-weight="700" fill="#6931B4">DecoderWorker</text>
+<text x="768" y="136" font-size="12" fill="#68577F">Dedicated worker per opened file</text>
+<g class="service" data-label="MP3 decoder" data-grade="declared">
+<rect x="766" y="150" width="318" height="316" rx="8" fill="#FFFFFF" stroke="#9760DB" stroke-width="2"/>
+<text x="780" y="175" font-size="21" font-weight="700">MP3 decoder</text>
+<text x="780" y="196" font-size="12">From-scratch Layer III decoding, pulled</text>
+<text x="780" y="212" font-size="12">on demand</text>
+<text x="780" y="237" font-size="11.5">OpenTrack: file bytes → track metadata.</text>
+<text x="780" y="259" font-size="11.5">ReadChunk: epoch + frame count → PCM</text>
+<text x="780" y="275" font-size="11.5">channels, start sample, epoch, completion</text>
+<text x="780" y="291" font-size="11.5">and concealed-frame count.</text>
+<text x="780" y="313" font-size="11.5">SeekTo: target sample + epoch.</text>
+<g class="rows" data-heading="reads + writes">
+<text x="780" y="337" font-size="12" fill="#237342" font-weight="700">reads + writes</text>
+<g class="row" data-label="Track data">
+<rect x="778" y="345" width="294" height="66" rx="4" fill="#EAF5EB"/>
+<text x="788" y="362" font-size="12" font-weight="700">Track data</text>
+<text x="788" y="379" font-size="11">Held in memory by the decoder worker only</text>
+<text x="788" y="394" font-size="10.5">Whole-file bytes, frame index, bit reservoir</text>
+<text x="788" y="407" font-size="10.5">and filterbank state.</text>
+</g></g>
+<g class="rows" data-heading="depends on">
+<text x="780" y="430" font-size="12" fill="#6841B2" font-weight="700">depends on</text>
+<g class="row" data-absent="true" opacity="0.55"><rect x="778" y="436" width="294" height="22" rx="3" fill="#F0EAFC"/><text x="788" y="451" font-size="11">declares none itself</text></g>
+</g></g></g>
+
 <g class="domain" data-label="OverviewWorker" data-grade="declared">
-<rect x="705" y="502" width="397" height="211" rx="8" fill="#F2FCFB" stroke="#77CFCE"/>
-<text x="719" y="532" font-size="21" font-weight="700" fill="#173D53">OverviewWorker</text>
-<text x="719" y="555" font-size="16" fill="#173D53">Second dedicated Worker per opened file</text>
-<g class="service" data-label="LoudnessOverview" data-grade="declared">
-<rect x="734" y="572" width="349" height="121" rx="8" fill="#D5F1F0" stroke="#009EAA" stroke-width="1.5"/>
-<text x="908" y="602" text-anchor="middle" font-size="22" font-weight="700" fill="#00586B">LoudnessOverview</text>
-<text x="908" y="627" text-anchor="middle" font-size="16" fill="#17394D"><tspan x="908">Uses src/decoder for a progressive</tspan><tspan x="908" dy="20">480-bucket waveform</tspan></text>
-<rect x="746" y="658" width="325" height="25" rx="4" fill="#C6E8E8"/>
-<text x="908" y="676" text-anchor="middle" font-size="16" fill="#17394D">Purely visual</text>
+<rect x="754" y="496" width="342" height="280" rx="10" fill="#F4EEFF" stroke="#9A62E7"/>
+<text x="768" y="521" font-size="19" font-weight="700" fill="#6931B4">OverviewWorker</text>
+<text x="768" y="541" font-size="12" fill="#68577F">Second dedicated worker per opened file</text>
+<g class="service" data-label="Loudness overview" data-grade="declared">
+<rect x="766" y="553" width="318" height="211" rx="8" fill="#FFFFFF" stroke="#9760DB"/>
+<text x="780" y="577" font-size="18" font-weight="700">Loudness overview</text>
+<text x="780" y="597" font-size="12">Background decoding for the seek-bar waveform</text>
+<text x="780" y="619" font-size="11"><tspan x="780" y="619">ComputeOverview: own copy of file bytes →</tspan><tspan x="780" y="634">progressive 480-bucket loudness profile.</tspan></text>
+<text x="780" y="653" font-size="11"><tspan x="780" y="653">Uses the same from-scratch decoder; playback</tspan><tspan x="780" y="668">never waits and ignores overview failures.</tspan></text>
+<g class="rows" data-heading="reads + writes">
+<text x="780" y="689" font-size="12" font-weight="700" fill="#237342">reads + writes</text>
+<g class="row" data-absent="true" opacity="0.55"><rect x="778" y="694" width="294" height="22" fill="#EAF5EB" rx="3"/><text x="788" y="709" font-size="11">declares none itself</text></g>
 </g>
+<g class="rows" data-heading="depends on">
+<text x="780" y="733" font-size="12" font-weight="700" fill="#6841B2">depends on</text>
+<g class="row" data-absent="true" opacity="0.55"><rect x="778" y="738" width="294" height="20" fill="#F0EAFC" rx="3"/><text x="788" y="752" font-size="11">declares none itself</text></g>
+</g></g></g>
+
+<g class="domain" data-label="PcmWorklet · audio rendering thread" data-grade="declared">
+<rect x="1130" y="399" width="380" height="477" rx="10" fill="#E8F8F8" stroke="#009BA7"/>
+<text x="1143" y="426" font-size="17" font-weight="700" fill="#007C87">PcmWorklet · audio rendering thread</text>
+<g class="service" data-label="PCM output" data-grade="declared">
+<rect x="1142" y="442" width="356" height="422" rx="8" fill="#FFFFFF" stroke="#009BA7" stroke-width="2"/>
+<text x="1156" y="468" font-size="22" font-weight="700">PCM output</text>
+<text x="1156" y="491" font-size="12">Consumes queued PCM and reports the heard position</text>
+<text x="1156" y="518" font-size="11.5">Inputs: PCM chunks; play/pause; flush epoch and</text>
+<text x="1156" y="534" font-size="11.5">position; equalizer gains; output gain.</text>
+<text x="1156" y="557" font-size="11.5">Own filters apply equalizer, pause fade and volume.</text>
+<text x="1156" y="573" font-size="11.5">No MP3 decoding here.</text>
+<text x="1156" y="596" font-size="11.5">Pause retains the PCM queue and stops consumption.</text>
+<text x="1156" y="619" font-size="11.5">On request, returns the latest 4096 output samples</text>
+<text x="1156" y="635" font-size="11.5">as a mono window.</text>
+<g class="rows" data-heading="reads + writes">
+<text x="1156" y="659" font-size="12" font-weight="700" fill="#237342">reads + writes</text>
+<g class="row" data-label="Heard position"><rect x="1154" y="666" width="332" height="47" rx="4" fill="#EAF5EB"/>
+<text x="1164" y="684" font-size="12" font-weight="700">Heard position</text>
+<text x="1164" y="702" font-size="10.5">Authoritative count of samples handed to the device</text>
+</g></g>
+<g class="rows" data-heading="applies">
+<text x="1156" y="733" font-size="12" font-weight="700" fill="#007C87">applies</text>
+<g class="row" data-label="Epoch fencing">
+<rect x="1154" y="740" width="332" height="50" rx="4" fill="#E3F5F5"/>
+<text x="1164" y="757" font-size="12" font-weight="700">Epoch fencing</text>
+<text x="1164" y="772" font-size="10">Old chunks and position reports are discarded by their receiver</text>
+<text x="1164" y="785" font-size="10" fill="#007C87">shared · on 2 cards</text>
+</g></g>
+<g class="rows" data-heading="depends on">
+<text x="1156" y="809" font-size="12" font-weight="700" fill="#6841B2">depends on</text>
+<g class="row" data-label="Browser platform">
+<rect x="1154" y="816" width="332" height="40" rx="4" fill="#F0EAFC"/>
+<text x="1164" y="830" font-size="11" font-weight="700">Browser platform</text>
+<text x="1164" y="842" font-size="9">File API, DOM, Workers and AudioContext / AudioWorklet destination</text>
+<text x="1164" y="853" font-size="9" fill="#6841B2">shared · on 3 cards</text>
+</g></g></g></g>
+
+<g class="domain" data-label="Test tooling · outside shipped playback" data-grade="speculative">
+<rect x="1130" y="90" width="380" height="284" rx="10" fill="#F7F8FA" stroke="#A6AFBB" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="1144" y="116" font-size="16" font-weight="700" fill="#526175">Test tooling · outside shipped playback</text>
+<g class="service" data-label="Decoder reference comparison" data-grade="declared">
+<rect x="1144" y="133" width="352" height="90" rx="7" fill="#FFFFFF" stroke="#8A99AF"/>
+<text x="1158" y="157" font-size="17" font-weight="700">Decoder reference comparison</text>
+<text x="1158" y="180" font-size="12">Compares the app's decoded PCM against ffmpeg</text>
+<text x="1158" y="205" font-size="11.5">Checks per-file error and signal-to-noise ratio.</text>
 </g>
+<g class="service" data-label="Reference decoder · ffmpeg" data-grade="declared">
+<rect x="1144" y="282" width="352" height="79" rx="7" fill="#FFFFFF" stroke="#8A99AF"/>
+<text x="1158" y="305" font-size="17" font-weight="700">Reference decoder · ffmpeg</text>
+<text x="1158" y="324" font-size="11.5">Trusted third-party decoder for test measurements only</text>
+<text x="1158" y="346" font-size="11.5">Never on the shipped playback path.</text>
+</g></g>
+
+<g class="service" data-label="Position reports" data-grade="declared">
+<rect x="760" y="810" width="324" height="89" rx="8" fill="#F2F8FF" stroke="#2694EF"/>
+<text x="774" y="835" font-size="18" font-weight="700">Position reports</text>
+<text x="774" y="856" font-size="12"><tspan x="774" y="856">Heard position, buffered amount, underruns</tspan><tspan x="774" y="872">and epoch</tspan></text>
+<text x="774" y="889" font-size="11">Sent periodically and on state changes.</text>
 </g>
 
-<g class="domain" data-label="Output" data-grade="declared">
-<rect x="1139" y="100" width="373" height="630" rx="7" fill="#F0EAFC" stroke="#B8A0F5"/>
-<text x="1154" y="135" font-size="29" font-weight="750" fill="#4C12B2">Output</text>
-<text x="1154" y="160" font-size="17" font-weight="600" fill="#4C12B2">PCM consumption and heard position</text>
-<g class="domain" data-label="PcmWorklet · AudioWorklet" data-grade="declared">
-<rect x="1154" y="176" width="343" height="537" rx="8" fill="#F5F0FF" stroke="#AA8CEB"/>
-<text x="1169" y="207" font-size="20" font-weight="700" fill="#20234E">PcmWorklet · AudioWorklet</text>
-<text x="1169" y="233" font-size="17" fill="#20234E">Audio rendering thread</text>
-<g class="service" data-label="PcmOutput" data-grade="declared">
-<rect x="1171" y="413" width="309" height="192" rx="8" fill="#E1D4FB" stroke="#6220CF" stroke-width="1.8"/>
-<text x="1325" y="445" text-anchor="middle" font-size="24" font-weight="750" fill="#4A12A4">PcmOutput</text>
-<text x="1325" y="473" text-anchor="middle" font-size="16" fill="#232B4D">Consumes queued PCM; no decoding</text>
-<text x="1187" y="503" font-size="15" fill="#232B4D"><tspan x="1187" font-weight="600">Owns HeardPosition: authoritative</tspan><tspan x="1187" dy="20">count of samples handed to the</tspan><tspan x="1187" dy="20">output device</tspan><tspan x="1187" dy="28">EpochFencing: discard older-epoch</tspan><tspan x="1187" dy="20">chunks</tspan></text>
+<g class="note" data-label="Epoch fencing">
+<rect x="28" y="809" width="642" height="82" rx="5" fill="#EFF9F9"/>
+<text x="42" y="831" font-size="14" fill="#007C87" font-weight="700">Epoch fencing</text>
+<text x="42" y="850" font-size="12" fill="#24636A">Old chunks and position reports are discarded by their receiver</text>
+<text x="42" y="867" font-size="12" fill="#24636A">Open, seek and flush each start a new epoch.</text>
+<text x="42" y="883" font-size="11" fill="#24636A">shared by Player, PCM output</text>
 </g>
+<g class="note" data-label="Browser platform">
+<rect x="28" y="909" width="642" height="88" rx="5" fill="#F4EFFB"/>
+<text x="42" y="932" font-size="14" fill="#6841B2" font-weight="700">Browser platform</text>
+<text x="42" y="952" font-size="12" fill="#594878">File API, DOM, Workers and AudioContext / AudioWorklet destination</text>
+<text x="42" y="971" font-size="12" fill="#594878">Platform media decoders are never used.</text>
+<text x="42" y="988" font-size="11" fill="#594878">shared by Player UI, Player, PCM output</text>
 </g>
-</g>
-
-<g class="service" data-label="BrowserPlatform" data-grade="declared">
-<rect x="27" y="815" width="571" height="164" rx="7" fill="#F0F3F5" stroke="#A3B3C1"/>
-<text x="50" y="850" font-size="23" font-weight="700" fill="#1D3856">BrowserPlatform</text>
-<text x="50" y="878" font-size="17" fill="#28435C">File API, DOM, Worker and PCM output facilities</text>
-<rect x="50" y="894" width="525" height="65" rx="7" fill="#FFE0E4"/>
-<text x="66" y="920" font-size="16" fill="#A30035"><tspan x="66">Media decoders excluded: decodeAudioData, audio/video</tspan><tspan x="66" dy="22">elements and MediaSource</tspan></text>
-</g>
-<g class="domain" data-label="Test-only comparison" data-grade="declared">
-<rect x="620" y="815" width="533" height="164" rx="7" fill="#F0F3F5" stroke="#A3B3C1"/>
-<text x="635" y="844" font-size="21" font-weight="700" fill="#40576B">Test-only comparison</text>
-<text x="635" y="868" font-size="16" fill="#28435C">Outside the shipped playback path</text>
-<g class="service" data-label="DecoderReferenceComparison" data-grade="declared">
-<rect x="635" y="884" width="247" height="81" rx="7" fill="#FFFFFF" stroke="#91A3B1"/>
-<text x="648" y="905" font-size="14" font-weight="700" fill="#193550">DecoderReferenceComparison</text>
-<text x="648" y="927" font-size="14" fill="#28435C"><tspan x="648">tools/compare.mjs compares</tspan><tspan x="648" dy="19">decoder output with ffmpeg</tspan></text>
-</g>
-<g class="service" data-label="ReferenceDecoder · ffmpeg" data-grade="declared">
-<rect x="963" y="884" width="176" height="81" rx="7" fill="#FFFFFF" stroke="#91A3B1"/>
-<text x="976" y="906" font-size="12" font-weight="700" fill="#193550">ReferenceDecoder · ffmpeg</text>
-<text x="976" y="929" font-size="13" fill="#28435C"><tspan x="976">Reference decoding for</tspan><tspan x="976" dy="18">tests only</tspan></text>
-</g>
+<g class="caveat" data-label="caveat">
+<rect x="810" y="916" width="300" height="81" rx="5" fill="#F7F8FA"/>
+<text x="822" y="935" font-size="12" fill="#53647E"><tspan x="822" y="935">Interface arrows do not establish execution </tspan><tspan x="822" y="952">order or a wire protocol. State-access and </tspan><tspan x="822" y="969">dependency rows do not imply containment.</tspan></text>
 </g>
 
-<g fill="none" stroke="#18334D" stroke-width="2" stroke-linejoin="round">
-<g class="edge" data-from="PlayerUi" data-to="Player">
-<path d="M 145 345 L 145 405" marker-end="url(#arrow)"/>
-<text x="162" y="381" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">invokes</text>
+<g class="edge" data-from="Player UI" data-to="Player">
+<path d="M 315 185 L 384 185" fill="none" stroke="#0864CC" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="326" y="173" font-size="12" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
 </g>
-<g class="edge" data-from="Player" data-to="Mp3Decoder">
-<path d="M 432 423 L 462 423 L 462 282 L 734 282" marker-end="url(#arrow)"/>
-<text x="535" y="270" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">invokes</text>
+<g class="edge" data-from="Player" data-to="MP3 decoder">
+<path d="M 662 200 L 766 200" fill="none" stroke="#0864CC" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="690" y="187" font-size="12" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
 </g>
-<g class="edge" data-from="Player" data-to="LoudnessOverview">
-<path d="M 432 592 L 734 592" marker-end="url(#arrow)"/>
-<text x="534" y="580" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">invokes</text>
+<g class="edge" data-from="Player" data-to="Loudness overview">
+<path d="M 662 377 L 704 377 Q 716 377 716 389 L 716 578 Q 716 590 728 590 L 766 590" fill="none" stroke="#0864CC" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="691" y="485" font-size="12" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
 </g>
-<g class="edge" data-from="Player" data-to="PcmOutput">
-<path d="M 432 446 L 1171 446" marker-end="url(#arrow)"/>
-<text x="788" y="436" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">invokes</text>
+<g class="edge" data-from="Player" data-to="PCM output">
+<path d="M 523 134 L 523 80 L 1111 80 L 1111 475 Q 1111 487 1123 487 L 1142 487" fill="none" stroke="#0864CC" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="907" y="84" font-size="12" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
 </g>
-<g class="edge" data-from="PcmOutput" data-to="Player">
-<path d="M 1171 482 L 432 482" marker-end="url(#arrow)"/>
-<text x="740" y="473" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">PositionReported</text>
+<g class="edge" data-from="PCM output" data-to="Position reports">
+<path d="M 1142 835 L 1084 835" fill="none" stroke="#0864CC" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1088" y="821" font-size="11" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">publishes</text>
 </g>
-<g class="edge" data-from="Player" data-to="BrowserPlatform">
-<path d="M 350 697 L 350 815" marker-end="url(#arrow)"/>
-<text x="363" y="775" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">depends on</text>
+<g class="edge" data-from="Position reports" data-to="Player">
+<path d="M 760 867 L 708 867 Q 696 867 696 855 L 696 790 Q 696 784 684 784 L 535 784 Q 523 784 523 772 L 523 758" fill="none" stroke="#0864CC" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="695" y="927" font-size="12" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">received by</text>
 </g>
-<g class="edge" data-from="PlayerUi" data-to="BrowserPlatform">
-<path d="M 72 285 L 32 285 L 32 777 L 110 777 L 110 815" marker-end="url(#arrow)"/>
-<text x="46" y="763" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">depends on</text>
+<g class="edge" data-from="Decoder reference comparison" data-to="MP3 decoder">
+<path d="M 1144 159 L 1118 159 L 1118 161 L 1084 161" fill="none" stroke="#0864CC" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1059" y="147" font-size="11" font-weight="700" fill="#0864CC" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">verifies</text>
 </g>
-<g class="edge" data-from="PcmOutput" data-to="BrowserPlatform">
-<path d="M 1325 605 L 1325 788 L 575 788 L 575 815" marker-end="url(#arrow)"/>
-<text x="1338" y="765" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">depends on</text>
+<g class="edge" data-from="Decoder reference comparison" data-to="Reference decoder · ffmpeg" data-kind="derived">
+<path d="M 1320 223 L 1320 282" fill="none" stroke="#71839B" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#weak)"/>
+<text x="1158" y="256" font-size="11" fill="#596C85" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">Compares against ffmpeg</text>
 </g>
-<g class="edge" data-from="DecoderReferenceComparison" data-to="Mp3Decoder">
-<path d="M 860 884 L 860 802 L 1127 802 L 1127 306 L 1083 306" marker-end="url(#arrow)"/>
-<text x="1060" y="766" fill="#18334D" stroke="#FFFFFF" stroke-width="6" paint-order="stroke" font-size="16">verifies</text>
-</g>
-</g>
-
-<g class="edge" data-from="Mp3Decoder" data-to="Player" data-kind="derived" data-grade="speculative">
-<path d="M 734 350 L 480 350 L 480 397 L 420 397 L 420 405" fill="none" stroke="#93A8B3" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#weak)"/>
-<text x="490" y="370" font-size="13" fill="#627C8B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6"><tspan x="490">ReadChunk returns PcmChunk;</tspan><tspan x="490" dy="18">OpenTrack returns TrackInfo</tspan></text>
-</g>
-<g class="edge" data-from="LoudnessOverview" data-to="Player" data-kind="derived" data-grade="speculative">
-<path d="M 734 638 L 432 638" fill="none" stroke="#93A8B3" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#weak)"/>
-<text x="477" y="660" font-size="13" fill="#627C8B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6"><tspan x="477">ComputeOverview returns</tspan><tspan x="477" dy="18">LoudnessProfile</tspan></text>
-</g>
-<g class="edge" data-from="DecoderReferenceComparison" data-to="ReferenceDecoder · ffmpeg" data-kind="derived" data-grade="inferred">
-<path d="M 882 941 L 963 941" fill="none" stroke="#18334D" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
-<text x="921" y="915" text-anchor="middle" font-size="12" fill="#18334D" paint-order="stroke" stroke="#FFFFFF" stroke-width="6"><tspan x="921">compares</tspan><tspan x="921" dy="16">against</tspan></text>
-</g>
-
 <g class="legend" data-label="Arrows">
-<text x="1180" y="843" font-size="19" font-weight="700" fill="#40576B">Arrows</text>
-<path d="M 1181 869 L 1233 869" fill="none" stroke="#18334D" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="1245" y="874" font-size="12" fill="#28435C">Solid: stated in the model</text>
-<path d="M 1181 906 L 1233 906" fill="none" stroke="#18334D" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
-<text x="1245" y="901" font-size="12" fill="#28435C"><tspan x="1245">Dashed: follows from the model,</tspan><tspan x="1245" dy="17">not stated in it</tspan></text>
-<path d="M 1181 945 L 1233 945" fill="none" stroke="#93A8B3" stroke-width="1.5" stroke-dasharray="2 4" marker-end="url(#weak)"/>
-<text x="1245" y="950" font-size="12" fill="#28435C">Dotted: proposed, not in the model</text>
+<text x="1143" y="916" font-size="14" font-weight="700" fill="#25364D">Arrows</text>
+<path d="M 1143 937 L 1194 937" stroke="#0864CC" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1207" y="941" font-size="11" fill="#394B63">Solid: stated in the model</text>
+<path d="M 1143 963 L 1194 963" stroke="#71839B" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#weak)"/>
+<text x="1207" y="967" font-size="10" fill="#394B63">Dashed: follows from the model, not stated in it</text>
 </g>
 </svg>

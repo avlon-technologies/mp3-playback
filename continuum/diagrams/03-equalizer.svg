@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Equalization happens after decoding, before pause fade and volume</title>
+<desc>The Player owns equalizer settings and invokes the decoder and output worklet. The worklet applies equalization before pause fading and volume, and reports position back to the Player.</desc>
+<defs>
+<marker id="blueArrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7"><path d="M 0 0 L 14 7 L 0 14 Z" fill="#126BE8"/></marker>
+<marker id="violetArrow" orient="auto" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7"><path d="M 0 0 L 14 7 L 0 14 Z" fill="#7950D9"/></marker>
+</defs>
+<rect x="0" y="0" width="1536" height="1024" fill="#FFFFFF"/>
+<text x="768" y="49" text-anchor="middle" font-size="34" font-weight="750" fill="#10245F">Equalization happens after decoding, before pause fade and volume</text>
+<text x="768" y="88" text-anchor="middle" font-size="25" fill="#28518A">The Player owns the settings; the output worklet applies them to the sound.</text>
+
+<g class="service" data-label="Player UI" data-grade="inferred">
+<rect x="34" y="122" width="422" height="241" rx="11" fill="#EDF6FF" stroke="#2495E8" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M 46 123 L 444 123 Q 455 123 455 135 L 455 169 L 35 169 L 35 135 Q 35 123 46 123 Z" fill="#B9DEFA"/>
+<text x="52" y="154" font-size="25" font-weight="750" fill="#064994">Player UI</text>
+<text x="52" y="194" font-size="16" font-weight="650" fill="#243F65"><tspan x="52">Preset list, ten band sliders, reset and</tspan><tspan x="52" dy="20">volume slider</tspan></text>
+<text x="52" y="239" font-size="16" fill="#243F65"><tspan x="52">Issues Player requests and renders its settings;</tspan><tspan x="52" dy="20">owns no playback state.</tspan></text>
+<text x="52" y="287" font-size="16" fill="#243F65"><tspan x="52">Hiding the equalizer box does not turn</tspan><tspan x="52" dy="20">equalization off.</tspan></text>
+<text x="52" y="335" font-size="16" fill="#6544A1">The analyzer is read only while its box is visible.</text>
+</g>
+
+<g class="service" data-label="Saved sound settings" data-grade="declared">
+<rect x="641" y="131" width="432" height="213" rx="11" fill="#EDF6FF" stroke="#2495E8" stroke-width="2"/>
+<path d="M 653 132 L 1061 132 Q 1072 132 1072 144 L 1072 178 L 642 178 L 642 144 Q 642 132 653 132 Z" fill="#B9DEFA"/>
+<text x="659" y="163" font-size="25" font-weight="750" fill="#064994">Saved sound settings</text>
+<text x="659" y="204" font-size="16" font-weight="650" fill="#243F65"><tspan x="659">Browser localStorage, managed by the page</tspan></text>
+<text x="659" y="240" font-size="16" fill="#243F65"><tspan x="659">Saves equalizer gains, volume and whether the</tspan><tspan x="659" dy="20">equalizer and analyzer boxes are open.</tspan></text>
+<text x="659" y="292" font-size="16" fill="#243F65"><tspan x="659">Survives reload; if storage is unavailable, lasts</tspan><tspan x="659" dy="20">only for the visit.</tspan></text>
+</g>
+
+<g id="caveat" data-label="caveat">
+<rect x="1100" y="131" width="410" height="213" rx="11" fill="#EDF6FF" stroke="#2495E8" stroke-width="2"/>
+<text x="1118" y="166" font-size="16" fill="#243F65"><tspan x="1118">Equalizer and volume tests use stubbed</tspan><tspan x="1118" dy="20">platform components; real-browser UI coverage</tspan><tspan x="1118" dy="20">for those controls is not established. The</tspan><tspan x="1118" dy="20">reported output position does not establish</tspan><tspan x="1118" dy="20">the exact time sound reaches the listener.</tspan></text>
+</g>
+
+<g class="service" data-label="Player · main thread" data-grade="declared">
+<rect x="28" y="428" width="482" height="467" rx="11" fill="#EDF6FF" stroke="#2495E8" stroke-width="2.5"/>
+<path d="M 40 429 L 498 429 Q 509 429 509 441 L 509 478 L 29 478 L 29 441 Q 29 429 40 429 Z" fill="#B9DEFA"/>
+<text x="46" y="462" font-size="26" font-weight="750" fill="#064994">Player · main thread</text>
+<text x="46" y="506" font-size="17" font-weight="650" fill="#243F65"><tspan x="46">Owns equalizer and volume settings alongside</tspan><tspan x="46" dy="21">transport</tspan></text>
+<text x="46" y="559" font-size="16" fill="#243F65"><tspan x="46">Equalizer: named preset, or custom when gains match</tspan><tspan x="46" dy="20">none; malformed requests fall back to Flat.</tspan></text>
+<text x="46" y="611" font-size="16" fill="#243F65"><tspan x="46">Bands and presets come from web/equalizer.js;</tspan><tspan x="46" dy="20">settings appear in the Player's snapshot.</tspan></text>
+<text x="46" y="663" font-size="16" fill="#243F65">Volume slider 0–1 → output gain = volume².</text>
+<text x="46" y="695" font-size="16" fill="#243F65"><tspan x="46">Equalizer and volume changes work without a track</tspan><tspan x="46" dy="20">and leave transport state, position, epoch and queue</tspan><tspan x="46" dy="20">unchanged.</tspan></text>
+<text x="46" y="767" font-size="16" fill="#243F65"><tspan x="46">Pulls decoded PCM and queues it for output; session</tspan><tspan x="46" dy="20">state is in memory and lost on reload.</tspan></text>
+<text x="46" y="819" font-size="15.5" fill="#6544A1"><tspan x="46">Analyzer: own 4096-point FFT, Hann window, dBFS;</tspan><tspan x="46" dy="20">displays 32 logarithmic bars from 20 Hz to 20 kHz.</tspan><tspan x="46" dy="20">Adds back volume attenuation; reading it never</tspan><tspan x="46" dy="20">changes playback.</tspan></text>
+</g>
+
+<g class="service" data-label="MP3 decoder · dedicated worker" data-grade="declared">
+<rect x="582" y="450" width="346" height="203" rx="11" fill="#EDF9F8" stroke="#008D94" stroke-width="2"/>
+<path d="M 594 451 L 916 451 Q 927 451 927 463 L 927 513 L 583 513 L 583 463 Q 583 451 594 451 Z" fill="#B6ECEC"/>
+<text x="600" y="478" font-size="21" font-weight="750" fill="#005362"><tspan x="600">MP3 decoder · dedicated worker</tspan></text>
+<text x="600" y="540" font-size="16" font-weight="650" fill="#17465A"><tspan x="600">Project's own decoder produces PCM</tspan><tspan x="600" dy="20">on request</tspan></text>
+<text x="600" y="590" font-size="16" fill="#243F65"><tspan x="600">Seek resets decoder history and warms</tspan><tspan x="600" dy="20">up before delivering samples at the</tspan><tspan x="600" dy="20">target.</tspan></text>
+</g>
+
+<g class="service" data-label="PCM output · audio worklet" data-grade="declared">
+<rect x="1000" y="406" width="510" height="539" rx="11" fill="#EDF9F8" stroke="#008D94" stroke-width="2.5"/>
+<path d="M 1012 407 L 1498 407 Q 1509 407 1509 419 L 1509 455 L 1001 455 L 1001 419 Q 1001 407 1012 407 Z" fill="#B6ECEC"/>
+<text x="1018" y="439" font-size="26" font-weight="750" fill="#005362">PCM output · audio worklet</text>
+<text x="1018" y="480" font-size="16" font-weight="750" fill="#005362">Queued PCM → equalizer → pause fade → volume → device</text>
+<text x="1018" y="509" font-size="14" fill="#243F65"><tspan x="1018">Ten one-octave peaking biquads in series, 31.25 Hz–16 kHz,</tspan><tspan x="1018" dy="17">up to ±12 dB; no platform filter node.</tspan></text>
+<text x="1018" y="550" font-size="14" fill="#243F65"><tspan x="1018">0 dB bands are skipped; all bands at 0 dB pass samples bit for bit.</tspan><tspan x="1018" dy="17">Bands beyond the sample rate are omitted.</tspan></text>
+<text x="1018" y="591" font-size="14" fill="#243F65"><tspan x="1018">Headroom compensates boosts to prevent clipping; equalizer</tspan><tspan x="1018" dy="17">changes glide by at most 1.5 dB per render quantum.</tspan></text>
+<text x="1018" y="632" font-size="14" fill="#243F65"><tspan x="1018">Pause fades to silence in about 5 ms, then stops consuming while</tspan><tspan x="1018" dy="17">retaining queued PCM; resume continues at the queue head.</tspan></text>
+<text x="1018" y="673" font-size="14" fill="#243F65"><tspan x="1018">Volume gain is 0–1 and glides over at most 30 ms; unity leaves</tspan><tspan x="1018" dy="17">samples untouched and gain never changes position or queue.</tspan></text>
+<text x="1018" y="714" font-size="14" fill="#243F65"><tspan x="1018">Seek flushes queued audio and clears filter history. Seek preserves</tspan><tspan x="1018" dy="17">playing or paused mode; after end, seek leaves playback paused.</tspan></text>
+<text x="1018" y="755" font-size="14" fill="#243F65"><tspan x="1018">Open, seek and flush start a new epoch; receivers discard older</tspan><tspan x="1018" dy="17">chunks and position reports.</tspan></text>
+<text x="1018" y="803" font-size="14" fill="#6544A1"><tspan x="1018">Transparent analyzer tap: last 4096 samples handed to the device,</tspan><tspan x="1018" dy="17">after equalizer, pause fade and volume; mono, oldest first,</tspan><tspan x="1018" dy="17">supplied only on request.</tspan></text>
+<text x="1018" y="875" font-size="14" fill="#243F65"><tspan x="1018">Reports consumed samples as the heard-position authority.</tspan><tspan x="1018" dy="17">No MP3 decoding happens here.</tspan></text>
+</g>
+
+<g class="edge" data-from="Player UI" data-to="Saved sound settings">
+<path d="M 456 181 L 641 181" fill="none" stroke="#126BE8" stroke-width="3" marker-end="url(#blueArrow)"/>
+<text x="548" y="166" text-anchor="middle" font-size="17" font-weight="650" fill="#126BE8" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">reads + writes</text>
+</g>
+<g class="edge" data-from="Player UI" data-to="Player · main thread">
+<path d="M 244 363 L 244 428" fill="none" stroke="#126BE8" stroke-width="3" marker-end="url(#blueArrow)"/>
+<text x="262" y="397" font-size="17" font-weight="650" fill="#126BE8" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
+</g>
+<g class="edge" data-from="Player · main thread" data-to="MP3 decoder · dedicated worker">
+<path d="M 510 550 L 582 550" fill="none" stroke="#126BE8" stroke-width="3" marker-end="url(#blueArrow)"/>
+<text x="546" y="536" text-anchor="middle" font-size="16" font-weight="650" fill="#126BE8" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
+</g>
+<g class="edge" data-from="Player · main thread" data-to="PCM output · audio worklet">
+<path d="M 486 428 L 486 393 Q 486 380 499 380 L 1237 380 Q 1250 380 1250 393 L 1250 406" fill="none" stroke="#126BE8" stroke-width="3" marker-end="url(#blueArrow)"/>
+<text x="791" y="373" text-anchor="middle" font-size="17" font-weight="650" fill="#126BE8" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">invokes</text>
+</g>
+<g class="edge" data-from="PCM output · audio worklet" data-to="Player · main thread">
+<path d="M 1255 945 L 1255 965 Q 1255 983 1237 983 L 268 983 Q 250 983 250 965 L 250 895" fill="none" stroke="#7950D9" stroke-width="3" marker-end="url(#violetArrow)"/>
+<text x="768" y="971" text-anchor="middle" font-size="18" font-weight="650" fill="#6540C4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6">PositionReported</text>
+</g>
+</svg>

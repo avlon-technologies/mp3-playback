@@ -1,0 +1,118 @@
+{
+  "profile": "continuum-verification-result/0",
+  "verifier": {
+    "name": "seek-warmup",
+    "version": "1",
+    "digest": "sha256:a63a3073f374f62204a3a0830bd03e40ee7131453d359ef71fbf30e4fe3be694"
+  },
+  "model": {
+    "attestation": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+    "changeState": "sha256:f315eb2d4a085304ceede96e52246b7eaca5e939d223df860c53beb9bd109d09",
+    "elements": [
+      {
+        "id": "70a32180-56df-42a1-8b48-e5752b3ed73c",
+        "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+        "kind": "BusinessRule"
+      }
+    ]
+  },
+  "implementation": {
+    "commit": "3910705447c7c9e99c3b751935ba3fbec0659f5b",
+    "tree": "60e0ff618670d63f2e45a25a3fa6da5ea3bb31cd"
+  },
+  "expectation": {
+    "statement": "\"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\" - one clause, not the whole rule",
+    "source": "continuum/model/mp3-plackback.adl"
+  },
+  "method": "executed-function-call; static-lexical",
+  "evidence": [
+    {
+      "ref": "observations.json",
+      "sha256": "sha256:50ca6161b28eb6f2a0c8908203ee5bf1d35eda01dcac164ebcf2f67bd873bd46",
+      "note": "expected and observed values for every recorded check"
+    }
+  ],
+  "coverage": {
+    "executed": 4,
+    "covered": [
+      "src/decoder/**",
+      "src/decoder/mp3file.js#Mp3Reader.seek"
+    ],
+    "uncovered": []
+  },
+  "levels": {
+    "code": {
+      "outcome": "UNVERIFIED",
+      "reason": "informational: the observed values are in the claim observation; the Host judges them against the specification"
+    },
+    "deployment": {
+      "outcome": "UNVERIFIED",
+      "reason": "not assessed"
+    }
+  },
+  "attestation": {
+    "profile": "continuum-claim-observation/0",
+    "spec": {
+      "id": "seek-warmup",
+      "version": "1"
+    },
+    "boundTo": {
+      "commit": "3910705447c7c9e99c3b751935ba3fbec0659f5b",
+      "tree": "60e0ff618670d63f2e45a25a3fa6da5ea3bb31cd",
+      "attestation": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+      "spec": {
+        "id": "seek-warmup",
+        "version": "1"
+      }
+    },
+    "environment": {
+      "node": "v24.22.1",
+      "platform": "win32"
+    },
+    "results": [
+      {
+        "check": "seek-scope",
+        "ran": "completed",
+        "path": "src/decoder/**",
+        "inputs": "sha256:9e86cb86cd84f4d8b17531a775681d4904ceaa0b3608190a80162319891c54a8",
+        "observed": {
+          "method": "lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)",
+          "discovered": [
+            "src/decoder/mp3file.js#Mp3Reader.seek"
+          ],
+          "unresolved": []
+        }
+      },
+      {
+        "check": "seek-start-allowed",
+        "ran": "completed",
+        "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+        "inputs": "sha256:74aa4f000ed57f25f92df8b6b710d85615150d123609153d82b78a59c05d264e",
+        "observed": {
+          "startsAtTarget": false,
+          "matchesContinuousDecode": false
+        }
+      },
+      {
+        "check": "seek-start-rejected",
+        "ran": "completed",
+        "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+        "inputs": "sha256:74aa4f000ed57f25f92df8b6b710d85615150d123609153d82b78a59c05d264e",
+        "observed": {
+          "warmupSamplesDelivered": 439,
+          "deliveredStartEqualsFrameStart": true
+        }
+      },
+      {
+        "check": "seek-start-boundary",
+        "ran": "completed",
+        "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+        "inputs": "sha256:15dd84c18be7ae30dc9a3f3a53b36af30928e1948d711206a6e3fd87349ceb96",
+        "observed": {
+          "startsAtTarget": false,
+          "matchesContinuousDecode": false
+        }
+      }
+    ]
+  }
+}

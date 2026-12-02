@@ -1,0 +1,32 @@
+MP3.PLACKBACK - 90c3442 - CONFORMS
+SIGNED ATTESTATION RECORDED
+
+  New signed record added to the package's attestation record.
+
+  Attestation   4a2773fe98dd... - line 4 of the package's record
+  Recorded      2026-12-02 08:05 UTC
+  Signed by     Continuum Host continuum.dev.avlon.ca - key decisions-dev-2026-11-04
+  Requested by  2605c7a8-5120-4edb-98cc-76d563601c0f (https://login.microsoftonline.com/f7ef9e19-20fa-47ac-91dd-47890978afe8/v2.0)
+  Signature     verified here against the Host's published key
+
+Every check that ran agrees with the model.
+82 tests and 5 acceptance scenarios passed.
+
+Architecture coverage
+  23 modeled requirements and business rules (7 requirements, 16 business rules):
+    23 supported by passing evidence (L1)
+
+Stronger evidence
+  L2  Seek warmup - one clause of Seek warmup only; the business rule itself is L1
+
+Next actions
+  1. For L2, a requirement or rule needs a claim specification that establishes its scope and checks allowed, rejected and boundary cases on the paths it reaches (--verbose lists what each lacks).
+  Then assess again (add --worktree to include uncommitted and untracked files):
+    continuum conformance check continuum
+
+Attestation 4a2773fe98dd... recorded (rubric v4).
+Signed record: C:\projects\avlon\mp3-plackback\continuum\conformance\an-90c3442\attestation.jsonl
+Compare a later revision with it:
+  continuum conformance check continuum --since C:\projects\avlon\mp3-plackback\continuum\conformance\an-90c3442\attestation.jsonl
+Assessment: C:\projects\avlon\mp3-plackback\continuum\conformance\an-90c3442\assessment.json
+Details: --verbose - Machine-readable report: --json

@@ -1,0 +1,178 @@
+{
+  "ok": true,
+  "surface": "continuum-platform-conformance/1",
+  "compiled": true,
+  "attestation": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+  "judged": {
+    "kinds": [
+      "Agent",
+      "Service",
+      "Workflow"
+    ],
+    "services": 5,
+    "servicesWithModules": 5,
+    "modules": 23,
+    "unreadable": [],
+    "sharedModules": [],
+    "servicesWithoutModules": [],
+    "runtimeResolution": [
+      {
+        "service": "ea47cd5f-8eaa-4573-abee-574757ef6424",
+        "path": "src/decoder/header.js",
+        "line": 5,
+        "form": "supplied-dependency",
+        "text": "constructor(message (untyped))",
+        "serviceName": "::Mp3Plackback.Playback.Decoding.Mp3Decoder"
+      },
+      {
+        "service": "ea47cd5f-8eaa-4573-abee-574757ef6424",
+        "path": "src/decoder/mp3file.js",
+        "line": 9,
+        "form": "supplied-dependency",
+        "text": "constructor(bytes (untyped))",
+        "serviceName": "::Mp3Plackback.Playback.Decoding.Mp3Decoder"
+      },
+      {
+        "service": "ea47cd5f-8eaa-4573-abee-574757ef6424",
+        "path": "src/decoder/mp3file.js",
+        "line": 80,
+        "form": "supplied-dependency",
+        "text": "constructor(file (untyped))",
+        "serviceName": "::Mp3Plackback.Playback.Decoding.Mp3Decoder"
+      },
+      {
+        "service": "4bf8a751-996d-442a-8dcb-2e2874eedd3c",
+        "path": "test/ui-single-writer.test.mjs",
+        "line": 24,
+        "form": "computed-specifier",
+        "text": "import(<expression>)",
+        "serviceName": "::Mp3Plackback.Playback.Control.Player"
+      },
+      {
+        "service": "685a5165-e318-4f34-b620-486ac969edef",
+        "path": "web/pcm-worklet.js",
+        "line": 12,
+        "form": "supplied-dependency",
+        "text": "constructor(rate (untyped))",
+        "serviceName": "::Mp3Plackback.Playback.Output.PcmOutput"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "source": "4bf8a751-996d-442a-8dcb-2e2874eedd3c",
+      "sourceName": "::Mp3Plackback.Playback.Control.Player",
+      "target": "e60ef1a5-d043-444c-8572-e35bd10ae17b",
+      "targetName": "::Mp3Plackback.Playback.Decoding.LoudnessOverview",
+      "status": "unverified",
+      "reason": "declared invokes; no cited module of ::Mp3Plackback.Playback.Control.Player imports a cited module of ::Mp3Plackback.Playback.Decoding.LoudnessOverview — realised elsewhere, or not at all; ::Mp3Plackback.Playback.Control.Player resolves dependencies at runtime (test/ui-single-writer.test.mjs:24), which is where this one may be realised and which no import can show",
+      "declared": [
+        "invokes"
+      ],
+      "mediated": [],
+      "evidence": []
+    },
+    {
+      "source": "4bf8a751-996d-442a-8dcb-2e2874eedd3c",
+      "sourceName": "::Mp3Plackback.Playback.Control.Player",
+      "target": "ea47cd5f-8eaa-4573-abee-574757ef6424",
+      "targetName": "::Mp3Plackback.Playback.Decoding.Mp3Decoder",
+      "status": "unverified",
+      "reason": "declared invokes, invokes, invokes; no cited module of ::Mp3Plackback.Playback.Control.Player imports a cited module of ::Mp3Plackback.Playback.Decoding.Mp3Decoder — realised elsewhere, or not at all; ::Mp3Plackback.Playback.Control.Player resolves dependencies at runtime (test/ui-single-writer.test.mjs:24), which is where this one may be realised and which no import can show",
+      "declared": [
+        "invokes",
+        "invokes",
+        "invokes"
+      ],
+      "mediated": [],
+      "evidence": []
+    },
+    {
+      "source": "4bf8a751-996d-442a-8dcb-2e2874eedd3c",
+      "sourceName": "::Mp3Plackback.Playback.Control.Player",
+      "target": "685a5165-e318-4f34-b620-486ac969edef",
+      "targetName": "::Mp3Plackback.Playback.Output.PcmOutput",
+      "status": "unverified",
+      "reason": "declared invokes, invokes, invokes, invokes, invokes, invokes; no cited module of ::Mp3Plackback.Playback.Control.Player imports a cited module of ::Mp3Plackback.Playback.Output.PcmOutput — realised elsewhere, or not at all; ::Mp3Plackback.Playback.Control.Player resolves dependencies at runtime (test/ui-single-writer.test.mjs:24), which is where this one may be realised and which no import can show",
+      "declared": [
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes"
+      ],
+      "mediated": [
+        "::Mp3Plackback.Playback.Output.PositionReported"
+      ],
+      "evidence": []
+    },
+    {
+      "source": "63189663-8d4d-4f27-987f-675cdddb0c53",
+      "sourceName": "::Mp3Plackback.Playback.Control.PlayerUi",
+      "target": "4bf8a751-996d-442a-8dcb-2e2874eedd3c",
+      "targetName": "::Mp3Plackback.Playback.Control.Player",
+      "status": "unverified",
+      "reason": "declared invokes, invokes, invokes, invokes, invokes, invokes, invokes; no cited module of ::Mp3Plackback.Playback.Control.PlayerUi imports a cited module of ::Mp3Plackback.Playback.Control.Player — realised elsewhere, or not at all",
+      "declared": [
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes",
+        "invokes"
+      ],
+      "mediated": [],
+      "evidence": []
+    },
+    {
+      "source": "685a5165-e318-4f34-b620-486ac969edef",
+      "sourceName": "::Mp3Plackback.Playback.Output.PcmOutput",
+      "target": "4bf8a751-996d-442a-8dcb-2e2874eedd3c",
+      "targetName": "::Mp3Plackback.Playback.Control.Player",
+      "status": "unsupported",
+      "reason": "the model relates them only through ::Mp3Plackback.Playback.Output.PositionReported; a message coupling is not observable as a static import, so whether it is realised is not established here — no cited module of ::Mp3Plackback.Playback.Output.PcmOutput imports a cited module of ::Mp3Plackback.Playback.Control.Player, which is consistent with the model",
+      "declared": [],
+      "mediated": [
+        "::Mp3Plackback.Playback.Output.PositionReported"
+      ],
+      "evidence": []
+    }
+  ],
+  "byStatus": {
+    "verified": 0,
+    "violated": 0,
+    "unverified": 4,
+    "unsupported": 1
+  },
+  "externals": [
+    "node:assert/strict",
+    "node:child_process",
+    "node:fs",
+    "node:os",
+    "node:path",
+    "node:test",
+    "node:url"
+  ],
+  "exitCode": 0,
+  "outcome": "CONFORMS",
+  "outcomeExit": 0,
+  "coverage": {
+    "modulesRead": 23,
+    "modulesUnreadable": 0,
+    "cited": 24,
+    "services": 5,
+    "servicesWithoutModules": 0,
+    "complete": true
+  },
+  "findings": {
+    "violated": 0
+  },
+  "unknown": {
+    "unverified": 4,
+    "unsupported": 1,
+    "runtimeResolutionSites": 5,
+    "readerLimitations": 5
+  }
+}

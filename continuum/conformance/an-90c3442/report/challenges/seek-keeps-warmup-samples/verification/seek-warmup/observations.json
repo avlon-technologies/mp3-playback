@@ -1,0 +1,85 @@
+{
+  "note": "What each check was expected to observe (the specification criterion) and what it observed. The Host computes every pass, verdict and level.",
+  "specification": {
+    "id": "seek-warmup",
+    "version": "1"
+  },
+  "claim": {
+    "language": "adl",
+    "kind": "business-rule",
+    "element": "70a32180-56df-42a1-8b48-e5752b3ed73c",
+    "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one"
+  },
+  "state": "observation",
+  "checks": [
+    {
+      "check": "seek-scope",
+      "ran": "completed",
+      "path": "src/decoder/**",
+      "inputs": "sha256:9e86cb86cd84f4d8b17531a775681d4904ceaa0b3608190a80162319891c54a8",
+      "expected": {
+        "scopeComplete": true
+      },
+      "observed": {
+        "method": "lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)",
+        "discovered": [
+          "src/decoder/mp3file.js#Mp3Reader.seek"
+        ],
+        "unresolved": []
+      },
+      "detail": null
+    },
+    {
+      "check": "seek-start-allowed",
+      "ran": "completed",
+      "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+      "inputs": "sha256:74aa4f000ed57f25f92df8b6b710d85615150d123609153d82b78a59c05d264e",
+      "expected": {
+        "equals": {
+          "startsAtTarget": true,
+          "matchesContinuousDecode": true
+        }
+      },
+      "observed": {
+        "startsAtTarget": false,
+        "matchesContinuousDecode": false
+      },
+      "detail": null
+    },
+    {
+      "check": "seek-start-rejected",
+      "ran": "completed",
+      "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+      "inputs": "sha256:74aa4f000ed57f25f92df8b6b710d85615150d123609153d82b78a59c05d264e",
+      "expected": {
+        "equals": {
+          "warmupSamplesDelivered": 0,
+          "deliveredStartEqualsFrameStart": false
+        }
+      },
+      "observed": {
+        "warmupSamplesDelivered": 439,
+        "deliveredStartEqualsFrameStart": true
+      },
+      "detail": null
+    },
+    {
+      "check": "seek-start-boundary",
+      "ran": "completed",
+      "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+      "inputs": "sha256:15dd84c18be7ae30dc9a3f3a53b36af30928e1948d711206a6e3fd87349ceb96",
+      "expected": {
+        "equals": {
+          "startsAtTarget": true,
+          "matchesContinuousDecode": true
+        }
+      },
+      "observed": {
+        "startsAtTarget": false,
+        "matchesContinuousDecode": false
+      },
+      "detail": null
+    }
+  ],
+  "notRecorded": []
+}

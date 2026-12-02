@@ -1,0 +1,374 @@
+{
+  "adapter": {
+    "loaded": true,
+    "bound": [
+      "audio.run",
+      "late-chunk.deliver",
+      "output.continues-from-pause",
+      "output.continues-from-previous",
+      "output.first-sample-after-seek",
+      "output.only-track-after-switch",
+      "output.silent-after",
+      "output.silent-since-pause",
+      "player.can-open-valid-file",
+      "player.current-track-is",
+      "player.error-shown",
+      "player.is-playing",
+      "player.mode-is",
+      "player.open",
+      "player.open-bad-file",
+      "player.pause",
+      "player.resume",
+      "player.seek",
+      "position.held",
+      "position.is",
+      "queue.retained"
+    ],
+    "observes": false
+  },
+  "scenarios": [
+    {
+      "name": "failed-open-leaves-track",
+      "verifies": [
+        "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
+        "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess"
+      ],
+      "steps": [
+        {
+          "phase": "given",
+          "step": "player.open",
+          "text": "track A is open and playing",
+          "outcome": "passed",
+          "ms": 6
+        },
+        {
+          "phase": "given",
+          "step": "audio.run",
+          "text": "the output has consumed 500 ms of audio",
+          "outcome": "passed",
+          "ms": 5
+        },
+        {
+          "phase": "when",
+          "step": "player.open-bad-file",
+          "text": "the user opens a file that is not an MP3",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "when",
+          "step": "audio.run",
+          "text": "500 ms of output are produced",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "then",
+          "step": "player.error-shown",
+          "text": "the player reports a clear error message for that file",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "then",
+          "step": "player.current-track-is",
+          "text": "track A is still the current track",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "then",
+          "step": "output.continues-from-previous",
+          "text": "track A kept playing without a gap or restart",
+          "outcome": "passed",
+          "ms": 7
+        },
+        {
+          "phase": "then",
+          "step": "player.can-open-valid-file",
+          "text": "a valid file can be opened afterwards and plays",
+          "outcome": "passed",
+          "ms": 2
+        }
+      ],
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "name": "pause-holds-position",
+      "verifies": [
+        "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+        "::Mp3Plackback.Playback.Output.PauseKeepsQueue"
+      ],
+      "steps": [
+        {
+          "phase": "given",
+          "step": "player.open",
+          "text": "track A is open and playing",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "given",
+          "step": "audio.run",
+          "text": "the output has consumed 500 ms of audio",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "when",
+          "step": "player.pause",
+          "text": "the user presses pause",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "audio.run",
+          "text": "2 seconds of output time pass",
+          "outcome": "passed",
+          "ms": 3
+        },
+        {
+          "phase": "then",
+          "step": "output.silent-after",
+          "text": "the output is silent from 5 ms after the pause",
+          "outcome": "passed",
+          "ms": 2
+        },
+        {
+          "phase": "then",
+          "step": "position.held",
+          "text": "the position is exactly the same at the end of the pause as when it started",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "then",
+          "step": "queue.retained",
+          "text": "the queued audio ahead of the position was not discarded",
+          "outcome": "passed",
+          "ms": 0
+        }
+      ],
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "name": "resume-continues-from-pause",
+      "verifies": [
+        "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+        "::Mp3Plackback.Playback.Output.PauseKeepsQueue"
+      ],
+      "steps": [
+        {
+          "phase": "given",
+          "step": "player.open",
+          "text": "track A is open and playing",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "given",
+          "step": "audio.run",
+          "text": "the output has consumed 500 ms of audio",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "given",
+          "step": "player.pause",
+          "text": "the user pauses",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "given",
+          "step": "audio.run",
+          "text": "one second passes while paused",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "player.resume",
+          "text": "the user presses play",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "when",
+          "step": "audio.run",
+          "text": "500 ms of output are produced",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "then",
+          "step": "output.continues-from-pause",
+          "text": "the first sample played after resume is the sample after the last one played before the pause, with none skipped or repeated",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "then",
+          "step": "player.is-playing",
+          "text": "the player is playing and the position is advancing",
+          "outcome": "passed",
+          "ms": 2
+        }
+      ],
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "name": "seek-lands-and-keeps-mode",
+      "verifies": [
+        "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
+        "::Mp3Plackback.Playback.Control.TransportModeSemantics",
+        "::Mp3Plackback.Playback.Output.EpochFencing"
+      ],
+      "steps": [
+        {
+          "phase": "given",
+          "step": "player.open",
+          "text": "track A is open and playing",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "given",
+          "step": "audio.run",
+          "text": "the output has consumed 500 ms of audio",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "player.seek",
+          "text": "the user seeks to 2.0 s while playing",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "when",
+          "step": "audio.run",
+          "text": "500 ms of output are produced",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "when",
+          "step": "player.pause",
+          "text": "the user pauses",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "player.seek",
+          "text": "the user seeks to 3.0 s while paused",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "audio.run",
+          "text": "500 ms of output time pass",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "then",
+          "step": "output.first-sample-after-seek",
+          "text": "after the first seek the first sample played is the one at 2.0 s and no earlier audio is heard after it",
+          "outcome": "passed",
+          "ms": 2
+        },
+        {
+          "phase": "then",
+          "step": "player.mode-is",
+          "text": "after the second seek the player is still paused",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "then",
+          "step": "output.silent-since-pause",
+          "text": "the paused seek produced no sound",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "then",
+          "step": "position.is",
+          "text": "the position is exactly 3.0 s",
+          "outcome": "passed",
+          "ms": 0
+        }
+      ],
+      "outcome": "passed",
+      "reason": null
+    },
+    {
+      "name": "tracks-never-mix",
+      "verifies": [
+        "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
+        "::Mp3Plackback.Playback.Output.EpochFencing"
+      ],
+      "steps": [
+        {
+          "phase": "given",
+          "step": "player.open",
+          "text": "track A is open and playing",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "given",
+          "step": "audio.run",
+          "text": "the output has consumed 500 ms of audio",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "player.open",
+          "text": "the user opens track B while A is playing",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "when",
+          "step": "late-chunk.deliver",
+          "text": "a late chunk of track A arrives from the old decoder",
+          "outcome": "passed",
+          "ms": 0
+        },
+        {
+          "phase": "when",
+          "step": "audio.run",
+          "text": "one second of output is produced",
+          "outcome": "passed",
+          "ms": 1
+        },
+        {
+          "phase": "then",
+          "step": "output.only-track-after-switch",
+          "text": "from the switch point on every sample played belongs to track B, contiguously from its start",
+          "outcome": "passed",
+          "ms": 5
+        },
+        {
+          "phase": "then",
+          "step": "player.current-track-is",
+          "text": "track B is the current track",
+          "outcome": "passed",
+          "ms": 0
+        }
+      ],
+      "outcome": "passed",
+      "reason": null
+    }
+  ]
+}

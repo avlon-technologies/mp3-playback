@@ -1,0 +1,216 @@
+CONFORMANCE REPORT (continuum-conformance-report/0, experimental) — continuum-cli 0.51.2, 2026-12-02T08:05:00.514Z
+  question     did the implementation at the commit build the architecture accepted at the baseline?
+  baseline     90c344253864  mp3.plackback changeState sha256:f315eb2d4a085304ceede96e52246b7eaca5e939d223df860c53beb9bd109d09  (5 acceptance scenario(s) from continuum/acceptance/, handoff sha256:29bc92f13395…)
+  handoff      derived for this report (no continuum/handoff.json at the snapshot); nothing was written to the repository
+  commit       90c344253864  application (repository root)  setup installed (npm ci --no-audit --no-fund)
+  tests        ran — 82 passed (exit 0; "node --test "test/**/*.test.mjs"")
+  test map     continuum/evidence.json (91 element(s))
+  adapter      continuum/acceptance/adapter.mjs — binds 21 step(s)
+  ci           not-requested
+
+  23 established
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Control.AnalyzerIsDisplayOnly
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        FFT: a sine shows up at its own frequency, at its level in dBFS  (test/analyzer.test.mjs; identity verified 7a78e25ec39e)
+                   test     passed        FFT: silence reads the floor and nothing is non-finite  (test/analyzer.test.mjs; identity verified 8a22317f0b65)
+                   test     passed        bands: log-spaced from 20 Hz to 20 kHz; a tone lights its own band and leaves distant bands at the floor  (test/analyzer.test.mjs; identity verified 81d5e52afe78)
+                   test     passed        bands above what the sample rate can carry read the floor  (test/analyzer.test.mjs; identity verified 1bfcfaecd38f)
+                   test     passed        Player.spectrum: null before there is output; then the tap window analysed, with the volume added back; never touches playback  (test/analyzer.test.mjs; identity verified deb6d07599fb)
+                   test     passed        the analyzer box is separate, hidden until asked for, and showing, hiding and drawing it ask the Player for nothing  (test/ui-single-writer.test.mjs; identity verified b948bdb172fb)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Control.BoundedReadAhead
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes  (test/engine.test.mjs; identity verified da9e7ce7952f)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        failed-open-leaves-track
+                   test     passed        a failed open leaves the current track playing and untouched  (test/engine.test.mjs; identity verified d16c3f2d17bf)
+                   test     passed        opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)  (test/engine.test.mjs; identity verified c56069407275)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Control.SingleWriterTransportState
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        the UI is wired to the Player only through its public methods and a change listener  (test/ui-single-writer.test.mjs; identity verified ac37f23c8450)
+                   test     passed        each UI action issues exactly the matching Player request and nothing else  (test/ui-single-writer.test.mjs; identity verified 7c55ae429e15)
+                   test     passed        Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)  (test/ui-single-writer.test.mjs; identity verified 4ca128301033)
+                   test     passed        the UI never assigns, defines or deletes anything on the Player  (test/ui-single-writer.test.mjs; identity verified 33de7a809e6d)
+                   test     passed        the UI reads the Player only through snapshot(), info/duration guards and its public methods  (test/ui-single-writer.test.mjs; identity verified 4237e1e62a37)
+                   test     passed        what the UI shows is a pure function of the latest snapshot (no state copy that could drift)  (test/ui-single-writer.test.mjs; identity verified a2c17208fb64)
+                   test     passed        static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state  (test/ui-single-writer.test.mjs; identity verified b4988a73cf1e)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Control.SoundSettingsBesideTransport
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        Player.setVolume: clamps, sends the squared gain to the output, shows in the snapshot, leaves transport alone  (test/equalizer.test.mjs; identity verified c4aa4c010f40)
+                   test     passed        Player.setEqualizer: sends the gains to the output, shows them in the snapshot, and leaves transport alone  (test/equalizer.test.mjs; identity verified e8cabb390b5e)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Control.TransportModeSemantics
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        seek-lands-and-keeps-mode
+                   test     passed        seek keeps the play/pause mode, clamps to the track, and flushes with the target position  (test/engine.test.mjs; identity verified 05d0cc23f31f)
+                   test     passed        integrated: seek while paused is silent, holds the target, and Play starts exactly there  (test/engine.test.mjs; identity verified 422c8a631d17)
+                   test     passed        integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused  (test/engine.test.mjs; identity verified c843a46e65d1)
+                   test     passed        play() resumes a suspended AudioContext (autoplay policy) and tells the output to play  (test/engine.test.mjs; identity verified 704723765d7f)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        corrupt frames are concealed and playback continues to the end  (test/decoder.test.mjs; identity verified afe662d5a070)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Decoding.FrameIndexUpFront
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        the frame index is complete before any audio is decoded  (test/index.test.mjs; identity verified 94b062984e91)
+                   test     passed        index entries are contiguous valid frames with their main_data_begin (CBR and VBR)  (test/index.test.mjs; identity verified 872e2c36aca1)
+                   test     passed        scanFile resynchronises over leading garbage and trailing garbage  (test/index.test.mjs; identity verified 55a47c6d5ebb)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        the loudness overview runs in its own worker and never blocks or alters playback  (test/engine.test.mjs; identity verified 8706d8785add)
+                   test     passed        progress messages grow to a complete 480-bucket loudness profile  (test/worker-overview.test.mjs; identity verified 5d436149a065)
+                   test     passed        an unusable file is reported as failed, not thrown  (test/worker-overview.test.mjs; identity verified ebf0700b1d5f)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Decoding.SeekWarmup
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)  (test/decoder.test.mjs; identity verified 17a8048fbe22)
+                   test     passed        seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank  (test/index.test.mjs; identity verified 46de7369a899)
+                   test     passed        seek then read starts exactly at the target sample with the same audio as continuous decode  (test/worker-decoder.test.mjs; identity verified c21a06cc3903)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        corrupt frames are concealed and playback continues to the end  (test/decoder.test.mjs; identity verified afe662d5a070)
+                   test     passed        bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap  (test/index.test.mjs; identity verified b5981191823d)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Output.EpochFencing
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        seek-lands-and-keeps-mode
+                   scenario passed        tracks-never-mix
+                   test     passed        stale-epoch chunks and stale position reports are dropped  (test/engine.test.mjs; identity verified 1f404896caf3)
+                   test     passed        integrated: tracks never mix after opening a second file or after a seek  (test/engine.test.mjs; identity verified 2df576a9d30a)
+                   test     passed        flush drops the queue and old chunks; chunks of a stale epoch are ignored  (test/worklet.test.mjs; identity verified 44670100dcdb)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Output.EqualizerInOwnFilters
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        flat is an exact bypass: the output is the queued samples, bit for bit  (test/equalizer.test.mjs; identity verified bd8e338879c1)
+                   test     passed        a band cut lowers its own frequency by the set amount and leaves distant frequencies alone  (test/equalizer.test.mjs; identity verified be6ed15f78d5)
+                   test     passed        a band boost raises its frequency relative to the rest, with headroom so that nothing exceeds unity gain  (test/equalizer.test.mjs; identity verified 3ea954222ec3)
+                   test     passed        presets shape the sound as designed: bass boost lifts lows over highs, classical rolls off the top  (test/equalizer.test.mjs; identity verified 51f5c7864fa1)
+                   test     passed        a mono track is filtered and played on both channels  (test/equalizer.test.mjs; identity verified 8165672daba7)
+                   test     passed        bands above what a low sample rate can carry are left out instead of misbehaving  (test/equalizer.test.mjs; identity verified 0eb3c64c8d7b)
+                   test     passed        changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again  (test/equalizer.test.mjs; identity verified 6e13a1cbe720)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Output.OutputWindowOnRequest
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        output tap: still transparent, and on request sends the most recent samples it passed, oldest first, as a mono mix  (test/analyzer.test.mjs; identity verified 6f2348c14cbb)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Output.PauseKeepsQueue
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        pause-holds-position
+                   scenario passed        resume-continues-from-pause
+                   test     passed        integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held  (test/engine.test.mjs; identity verified 661867652694)
+                   test     passed        pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues  (test/worklet.test.mjs; identity verified 8697071b31a3)
+  ESTABLISHED    business-rule ::Mp3Plackback.Playback.Output.VolumeGlides
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        volume: full volume is bit-exact, a lower setting scales the output and glides, and the position is unaffected  (test/equalizer.test.mjs; identity verified a384288596c3)
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        failed-open-leaves-track
+                   test     passed        non-MP3 data is rejected with a clear error  (test/decoder.test.mjs; identity verified 09206a8fe4d0)
+                   test     passed        corrupt frames are concealed and playback continues to the end  (test/decoder.test.mjs; identity verified afe662d5a070)
+                   test     passed        truncated file plays what is there and says it is cut off  (test/decoder.test.mjs; identity verified cc09b799de3e)
+                   test     passed        Layer II is reported as unsupported  (test/decoder.test.mjs; identity verified c7065b2bd13a)
+                   test     passed        a failed open leaves the current track playing and untouched  (test/engine.test.mjs; identity verified d16c3f2d17bf)
+                   test     passed        bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported  (test/engine.test.mjs; identity verified d751393ad337)
+                   test     passed        a file with no usable audio is refused with a typed error and a human message  (test/index.test.mjs; identity verified efe8aa413568)
+                   test     passed        opening unusable data answers with a typed error and the request id  (test/worker-decoder.test.mjs; identity verified 8a51e9e3f27d)
+                   declared verifiedBy ::Mp3Plackback.EngineTests, ::Mp3Plackback.JourneyThroughRealUi — not counted
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)  (test/decoder.test.mjs; identity verified 6a289aad25cc)
+                   test     passed        reference metrics exist for every fixture and record a passing comparison  (test/reference.test.mjs; identity verified 74ee9e23e466)
+                   test     passed        decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)  (test/reference.test.mjs; identity verified b4181f5d9b78)
+                   declared verifiedBy ::Mp3Plackback.DecoderReferenceComparison — not counted
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.EqualizerLeavesNeutralUntouched
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        flat is an exact bypass: the output is the queued samples, bit for bit  (test/equalizer.test.mjs; identity verified bd8e338879c1)
+                   test     passed        changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again  (test/equalizer.test.mjs; identity verified 6e13a1cbe720)
+                   declared verifiedBy ::Mp3Plackback.EqualizerTests — not counted
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        pause-holds-position
+                   scenario passed        resume-continues-from-pause
+                   test     passed        integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held  (test/engine.test.mjs; identity verified 661867652694)
+                   test     passed        integrated: seek while paused is silent, holds the target, and Play starts exactly there  (test/engine.test.mjs; identity verified 422c8a631d17)
+                   test     passed        pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues  (test/worklet.test.mjs; identity verified 8697071b31a3)
+                   declared verifiedBy ::Mp3Plackback.EngineTests, ::Mp3Plackback.JourneyThroughRealUi — not counted
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        seek-lands-and-keeps-mode
+                   test     passed        seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)  (test/decoder.test.mjs; identity verified 17a8048fbe22)
+                   test     passed        integrated: tracks never mix after opening a second file or after a seek  (test/engine.test.mjs; identity verified 2df576a9d30a)
+                   test     passed        seek keeps the play/pause mode, clamps to the track, and flushes with the target position  (test/engine.test.mjs; identity verified 05d0cc23f31f)
+                   test     passed        integrated: seek while paused is silent, holds the target, and Play starts exactly there  (test/engine.test.mjs; identity verified 422c8a631d17)
+                   test     passed        seek then read starts exactly at the target sample with the same audio as continuous decode  (test/worker-decoder.test.mjs; identity verified c21a06cc3903)
+                   declared verifiedBy ::Mp3Plackback.EngineTests, ::Mp3Plackback.JourneyThroughRealUi — not counted
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself
+                   by implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)
+                   test     passed        shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder  (test/from-scratch.test.mjs; identity verified 629e70adf677)
+                   test     passed        the only audio output primitive in the page is an AudioWorklet fed with our PCM  (test/from-scratch.test.mjs; identity verified a0596472118a)
+                   declared verifiedBy ::Mp3Plackback.FromScratchInvariantTest — not counted
+  ESTABLISHED    requirement   ::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix
+                   by baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)
+                   scenario passed        tracks-never-mix
+                   test     passed        integrated: tracks never mix after opening a second file or after a seek  (test/engine.test.mjs; identity verified 2df576a9d30a)
+                   test     passed        opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)  (test/engine.test.mjs; identity verified c56069407275)
+                   declared verifiedBy ::Mp3Plackback.EngineTests, ::Mp3Plackback.JourneyThroughRealUi — not counted
+
+  CLAIM ATTESTATION (experimental, informational — never sets the exit; continuum-claim-attestation/0)
+  1 claim · 1 at L2
+  model     sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f
+  commit    90c344253864ad2ed9038edeff89243834720e9e
+  rubric    continuum-claim-rubric/4: L0 — Assessed · L1 — Supported · L2 — Verified in scope · L3 — Violation-sensitive
+  claim set 1 claim, the claims this report includes — not the model's full set of requirements and obligations:
+            · ADL 70a32180-56df-42a1-8b48-e5752b3ed73c ::Mp3Plackback.Playback.Decoding.SeekWarmup (seek-warmup)
+
+  L2 — Verified in scope   ADL 70a32180-56df-42a1-8b48-e5752b3ed73c ::Mp3Plackback.Playback.Decoding.SeekWarmup   [seek-warmup]
+               wording   ::Mp3Plackback.Playback.Decoding.SeekWarmup: "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one" — a clause of the compiled statement, applied by ::Mp3Plackback.Playback.Decoding.Mp3Decoder
+               boundary  Mp3Reader.seek followed by Mp3Reader.read on the committed fixtures in test/fixtures, one reader at a time, in one process, compared with a continuous decode of the same file.
+               verdict   MATCH · L2 — Verified in scope · continuum-claim-rubric/4
+               evidence  OBSERVED
+               earned by L2 — scope established (1 path(s)), each checked by passing executed/formal verification; allowed, rejected, boundary behaviour checked
+                 · src/decoder/mp3file.js#Mp3Reader.seek ← seek-start-allowed (allowed), seek-start-boundary (boundary), seek-start-rejected (rejected)
+               behaviour allowed 1 · rejected 1 · boundary 1 (passing executed/formal cases)
+               violation not shown boundary-shift (required) — no fault declared
+               violation DETECTED  rule-bypass (required) — seek-keeps-warmup-samples → seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek
+               limit     assumed (A1-fixtures): Each check decodes a committed fixture from test/fixtures with a new Mp3Reader and a new continuous decode as the reference.
+               limit     concurrent execution is outside the verified scope (scope.concurrency: false)
+               limit     outside the boundary: files with corrupt or missing frames before the target — damage handling is the rule TimelinePreservedAcrossDamage, not this clause
+               limit     outside the boundary: the Player, the worker protocol and the audio output — the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests
+               limit     sensitivity is demonstrated only for the violation classes boundary-shift, rule-bypass: another way of violating the claim is not covered
+               evidence  verification/seek-warmup/result.json
+                         4 result(s): 4 counted pass, 0 fail, 0 unresolved, 0 conflicted
+               model     sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f (compile passed)
+               commit    90c344253864ad2ed9038edeff89243834720e9e tree 56dc963e370f854dd973b97279e4cde270f7602d
+               spec      seek-warmup@1 sha256:0e1e0d6d81c047133e3f28a6105ebd65982e62a321c06305c7ed1c54bf23d8bd
+               verifier  seek-warmup 1 sha256:a63a3073f374f62204a3a0830bd03e40ee7131453d359ef71fbf30e4fe3be694 (0.3 s)
+               scope     ESTABLISHED · 1 in-scope path(s) · lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)
+                 · src/decoder/mp3file.js#Mp3Reader.seek
+               challenge QUALIFIED · seek-keeps-warmup-samples (deliberate-fault)
+                 change   continuum/challenges/seek-keeps-warmup-samples.patch sha256:706694d878d167bcacc86169e9e1f79acaa5b56b8dc7bd6b88c38fd38324d427 → src/decoder/mp3file.js
+                 variant  3910705447c7c9e99c3b751935ba3fbec0659f5b tree 60e0ff618670d63f2e45a25a3fa6da5ea3bb31cd (parent 90c344253864ad2ed9038edeff89243834720e9e); relationship verified
+                 expects  seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek: "startsAtTarget is false, expected true"
+                 detected seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true
+                 seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at 90c344253864 and failed at the variant: sensitive to rule-bypass
+                 the deliberate fault continuum/challenges/seek-keeps-warmup-samples.patch was detected: seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true
+               GAP       L3 — Violation-sensitive needs: violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere
+               L0 met      Assessed: judged: the claim resolved in the model compiled at sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f; evidence observed
+               L1 met      Supported: seek-start-allowed (executed-function-call) passed on src/decoder/mp3file.js#Mp3Reader.seek; seek-start-rejected (executed-function-call) passed on src/decoder/mp3file.js#Mp3Reader.seek
+               L2 met      Verified in scope: scope established (1 path(s)), each checked by passing executed/formal verification; allowed, rejected, boundary behaviour checked
+               L3 not met  Violation-sensitive: violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere
+               bound to  model sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f · commit 90c344253864ad2ed9038edeff89243834720e9e · seek-warmup@1 sha256:0e1e0d6d81c047133e3f28a6105ebd65982e62a321c06305c7ed1c54bf23d8bd · continuum-claim-rubric/4 · configuration sha256:8ebbe38ced65fdd52c8229d32b3147999494a5d80394e18b8d944535ba352dcc
+               judgment  sha256:10748ab8fd7d8637067ae4ca70a82dbfd075c5bc038053ee8db9207185da91a2
+
+  RESULT       PASS (exit 0)
+
+  separate     decision → architecture is `continuum decision check`; not assessed or implied here
+               this report authorizes nothing: no change, no deploy
+  sees         acceptance scenarios from the baseline (every *.scenario.json under <package>/acceptance/, in any subdirectory), run by the assessor against the adapter at the commit
+               the implementation's test suite, when its package.json "test" script runs node --test or vitest: run at the commit in the application folder, with a JUnit reporter
+               evidence.json pinned tests (continuum conformance pin): each identity (file, suite chain, name) and declaration fingerprint verified at the commit from its blobs; a deleted pin is evidence-missing, a changed one stale, never transferred to another test
+               legacy evidence.json line-span citations: resolved and shown, never counted (nothing proves the span still covers the cited test)
+               GitHub Actions runs for the exact commit (with --ci)
+               Host-recorded implementation reports on the decisions (shown, never counted)
+               architecture verifications the assessor declares under <intent dir>/verification/ at the baseline (continuum-verification/0): each verifier runs from a checkout of the baseline against the commit; its result is checked for shape, for the baseline model state and for the commit and tree it was given — never for what it found
+               the acts the system recorded while each scenario ran (the adapter's observe: journal order, planned dates, reported states), checked against a decision's lifecycle and precondition expectations over the business model at the baseline; a reported state the record does not reach makes the record evidence-missing
+  cannot see   the meaning of a step binding: the adapter is implementation code; a binding that asserts nothing passes
+               a test runner other than node --test and vitest, or a suite in another language: reported as unsupported and never run as something else (--tests-from ci accepts its JUnit results)
+               source structure or configuration (see continuum conformance check for import coupling)
+               runtime behaviour in a deployed environment
+               a commitment no scenario and no cited test reaches — it is unsupported, never assumed
+               whether a declared verifier checks what it says it checks: its method, coverage and uncovered paths are relayed as it states them; a deployment-level outcome is the verifier's statement, never this report's
+               attempts that left no record: a refused act journals nothing, so the record shows what happened, not what was prevented (scenarios assert refusals)
+               a journal the adapter misreports, beyond the completeness check against reported states; paths no scenario drove
+  time         4.7 s (checkout 0.0 s, setup 1.3 s, scenarios 0.1 s, tests 1.4 s, verification 0.7 s)

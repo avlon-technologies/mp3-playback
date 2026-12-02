@@ -1,0 +1,2333 @@
+{
+  "profile": "continuum-conformance-report/0",
+  "experimental": true,
+  "assessedBy": "continuum-cli 0.51.2",
+  "at": "2026-12-02T08:05:00.514Z",
+  "question": "did the implementation at the commit build the architecture accepted at the baseline?",
+  "baseline": {
+    "rev": "90c344253864ad2ed9038edeff89243834720e9e",
+    "intent": "continuum",
+    "handoff": {
+      "digest": "sha256:29bc92f133952b68028e40caef97d32d418becf22712f77dd1bd242a46b62e55",
+      "source": "derived",
+      "path": null,
+      "derivedBecause": "no continuum/handoff.json at the snapshot",
+      "package": "mp3.plackback",
+      "version": "package-1",
+      "core": "adl/1.7",
+      "changeState": "sha256:f315eb2d4a085304ceede96e52246b7eaca5e939d223df860c53beb9bd109d09",
+      "attestation": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+      "errors": 0,
+      "warnings": 0,
+      "contentDigest": "sha256:4080327a14b95ae9f7de998328c82d8c4d7f584f1e4f683077a5cec4b2ea6aa0",
+      "manifest": "continuum/model/mp3-plackback.adl-manifest.json"
+    },
+    "decisions": {
+      "decisions": "Host-authorized — continuum-decision-record/1, EXPERIMENTAL; all 9 line(s) verified against the Host's published keys",
+      "record": "continuum/decisions.jsonl",
+      "head": "sha256:a4bfa49b0ed7fca8745fef8f22d0e1f987e64d088a651e8987a641203d06cd7c",
+      "note": "each act below was judged and signed by the Host against the space's governed policy; an act by a workload names the person who delegated to it, and the delegation does not prove which model or process presented it"
+    },
+    "scenarios": [
+      {
+        "path": "continuum/acceptance/scenarios/failed-open-leaves-track.scenario.json",
+        "digest": "sha256:afd96eca7eccec16bf712111ceb1334f77e4f9532ac8feac3f0fac46f1ba88ca"
+      },
+      {
+        "path": "continuum/acceptance/scenarios/pause-holds-position.scenario.json",
+        "digest": "sha256:794594e2873d81ffdb01353c48e448b0be621405aee3347aae873ccee8a88d65"
+      },
+      {
+        "path": "continuum/acceptance/scenarios/resume-continues-from-pause.scenario.json",
+        "digest": "sha256:1afe941db630ad6c836cc35b4223a75432f5b15da2c6952b064edfc85fc30aeb"
+      },
+      {
+        "path": "continuum/acceptance/scenarios/seek-lands-and-keeps-mode.scenario.json",
+        "digest": "sha256:17bb4e4851699f3fe8c749d4a013fa24239f63558c7f07fa39bfb90b2ed92ce2"
+      },
+      {
+        "path": "continuum/acceptance/scenarios/tracks-never-mix.scenario.json",
+        "digest": "sha256:d44c9a6d51368e7d18f9f915105cadabd4b59910cf7b4dedd377dc6b93659d53"
+      }
+    ],
+    "scenariosFrom": "continuum/acceptance/"
+  },
+  "implementation": {
+    "rev": "90c344253864ad2ed9038edeff89243834720e9e",
+    "package": "continuum",
+    "application": ".",
+    "adapter": "continuum/acceptance/adapter.mjs",
+    "setup": {
+      "status": "installed",
+      "dir": ".",
+      "manager": "npm",
+      "lockfile": "package-lock.json",
+      "command": "npm ci --no-audit --no-fund",
+      "ms": 1275
+    },
+    "adapterLoaded": {
+      "loaded": true,
+      "bound": [
+        "audio.run",
+        "late-chunk.deliver",
+        "output.continues-from-pause",
+        "output.continues-from-previous",
+        "output.first-sample-after-seek",
+        "output.only-track-after-switch",
+        "output.silent-after",
+        "output.silent-since-pause",
+        "player.can-open-valid-file",
+        "player.current-track-is",
+        "player.error-shown",
+        "player.is-playing",
+        "player.mode-is",
+        "player.open",
+        "player.open-bad-file",
+        "player.pause",
+        "player.resume",
+        "player.seek",
+        "position.held",
+        "position.is",
+        "queue.retained"
+      ],
+      "observes": false
+    },
+    "scenarioExecution": {
+      "state": "judged",
+      "adapter": "continuum/acceptance/adapter.mjs",
+      "dir": ".",
+      "total": 5
+    },
+    "tests": {
+      "status": "ran",
+      "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+      "source": "assessor",
+      "script": "node --test \"test/**/*.test.mjs\"",
+      "exit": 0,
+      "ms": 1398,
+      "junit": {
+        "path": "junit.xml",
+        "digest": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+      },
+      "totals": {
+        "passed": 82,
+        "failed": 0,
+        "error": 0,
+        "blocked": 0,
+        "skipped": 0
+      },
+      "notPassing": []
+    },
+    "evidenceMap": "continuum/evidence.json (91 element(s))"
+  },
+  "ci": {
+    "status": "not-requested"
+  },
+  "commitments": [
+    {
+      "commitment": "::Mp3Plackback.Playback.Control.AnalyzerIsDisplayOnly",
+      "kind": "business-rule",
+      "text": "The spectrum analyzer is display only. The player computes it with the project's own FFT (4096-point, Hann window, dBFS; web/spectrum.js) from the output window, never with a platform analysis node, and adds back the volume control's attenuation so the display does not shrink as the volume is lowered. Reading it never changes playback, transport state, position, epoch or the queue; the page groups it into 32 log-spaced bars from 20 Hz to 20 kHz and reads it only while the analyzer box is shown.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "FFT: a sine shows up at its own frequency, at its level in dBFS",
+        "FFT: silence reads the floor and nothing is non-finite",
+        "bands: log-spaced from 20 Hz to 20 kHz; a tone lights its own band and leaves distant bands at the floor",
+        "bands above what the sample rate can carry read the floor",
+        "Player.spectrum: null before there is output; then the tap window analysed, with the volume added back; never touches playback",
+        "the analyzer box is separate, hidden until asked for, and showing, hiding and drawing it ask the Player for nothing"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "FFT: a sine shows up at its own frequency, at its level in dBFS",
+              "file": "test/analyzer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:7a78e25ec39e4c407a2a5e10ef48d1eb94a018141f48a2c5a945c301f6f29f7e",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "FFT: silence reads the floor and nothing is non-finite",
+              "file": "test/analyzer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:8a22317f0b65ed8fdf29ba02db064736b49aa69c3b3ad7d61adfb3c67307e4a8",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "bands: log-spaced from 20 Hz to 20 kHz; a tone lights its own band and leaves distant bands at the floor",
+              "file": "test/analyzer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:81d5e52afe78b0a7f516f18980ca2987ae88670d1fc8b1fdc3da989bbeee80ba",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "bands above what the sample rate can carry read the floor",
+              "file": "test/analyzer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:1bfcfaecd38fca0d17e2684660ef103e3eee8f084d6962e7079ce274167ae1b7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "Player.spectrum: null before there is output; then the tap window analysed, with the volume added back; never touches playback",
+              "file": "test/analyzer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:deb6d07599fba4ae445f50b133c01bed249c6e3eef92dbc6e9ba0ca65cc33dc7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "the analyzer box is separate, hidden until asked for, and showing, hiding and drawing it ask the Player for nothing",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:b948bdb172fb48a559f4b5b2410a283ea83d104acb85f7dfc7d02d84da206edf",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Control.BoundedReadAhead",
+      "kind": "business-rule",
+      "text": "The player requests another decode chunk only while less than about 1.5 s of PCM is queued ahead of the heard position, and has at most one request in flight.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "read-ahead: one decode request in flight, stops at about 1.5 s queued, resumes as the output consumes",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:da9e7ce7952f8302bd00814bf9273c0acb4eb579ede1dac26eaa6838a2bb9402",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess",
+      "kind": "business-rule",
+      "text": "A newly opened file is first decoded in a fresh worker; the current track is stopped and replaced only after that file opened successfully, so a bad file reports an error and leaves the current track undisturbed.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "failed-open-leaves-track"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "failed-open-leaves-track",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "a failed open leaves the current track playing and untouched",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:d16c3f2d17bf863cc384cfb6ff558ad4f51e070fd6052c0e8d14677bcfeeab85",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c560694072755a8a7827d5401c96e688b1fc89ed5b82ff14b9b8623307230d2e",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Control.SingleWriterTransportState",
+      "kind": "business-rule",
+      "text": "Only the player service mutates the transport state (idle, loading, paused, playing, ended), the current track and the epoch; the UI issues requests and renders snapshots.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "the UI is wired to the Player only through its public methods and a change listener",
+        "each UI action issues exactly the matching Player request and nothing else",
+        "Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)",
+        "the UI never assigns, defines or deletes anything on the Player",
+        "the UI reads the Player only through snapshot(), info/duration guards and its public methods",
+        "what the UI shows is a pure function of the latest snapshot (no state copy that could drift)",
+        "static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "the UI is wired to the Player only through its public methods and a change listener",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:ac37f23c845033d4df60238d655745e251eee9534122b131ef827fcbe37a25d7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "each UI action issues exactly the matching Player request and nothing else",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:7c55ae429e157a7b81e4141dce33e50aefe812d4939c6dcad1fc6fb4410ac1d6",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "Play again: the ended state only relabels the button; the click is the same toggle request (the Player decides what it means)",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:4ca128301033c0a425fcb4722a1c9135535b649f7b27b76f1ff16c867f74d3a5",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "the UI never assigns, defines or deletes anything on the Player",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:33de7a809e6d6321c9fcdc7a52a13ae6c45bea419b943b87f7223d82761260fa",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "the UI reads the Player only through snapshot(), info/duration guards and its public methods",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:4237e1e62a37b1dc366f21845d3bbc8c5ee84f7693a02c83e3420a547193c344",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "what the UI shows is a pure function of the latest snapshot (no state copy that could drift)",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:a2c17208fb64bb88c0c1130437819cecbe581a1b39116113fa01a62146c6bf19",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "static guard: app.js assigns nothing on the player and its only module-level mutable variables are presentation state",
+              "file": "test/ui-single-writer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:b4988a73cf1e57b8e81477d9b32515fc9751a740d3f08a45adc2c6c975fe28c8",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Control.SoundSettingsBesideTransport",
+      "kind": "business-rule",
+      "text": "The player owns the equalizer setting (a named preset, or custom when the gains match none; malformed requests fall back to Flat) and the volume (0 to 1, sent to the output as its square), reports both in its snapshot, and forwards them to the output. Setting either works with or without a track and never changes transport state, position, epoch or the queue.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "Player.setVolume: clamps, sends the squared gain to the output, shows in the snapshot, leaves transport alone",
+        "Player.setEqualizer: sends the gains to the output, shows them in the snapshot, and leaves transport alone"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "Player.setVolume: clamps, sends the squared gain to the output, shows in the snapshot, leaves transport alone",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c4aa4c010f40ff12ab230b1b4783b7570ed5959ba4ebdcf26e9f4286f66fd7e9",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "Player.setEqualizer: sends the gains to the output, shows them in the snapshot, and leaves transport alone",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:e8cabb390b5e0bd05373ae65ef7886c5d58705e81e6394b388016545838a8f66",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Control.TransportModeSemantics",
+      "kind": "business-rule",
+      "text": "A successfully opened file starts playing at once. Seek keeps the current mode: playing continues from the target, paused stays paused and silent at the target. Seeking after the track has ended leaves the player paused at the new position; Play at the end restarts from the beginning. Reaching the end stops cleanly (state ended).",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "seek-lands-and-keeps-mode"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "seek-lands-and-keeps-mode",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:05d0cc23f31f1cffef7549b48c347795782bb16066b11eb74b4f30e9f54065dc",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:422c8a631d173a42f1ab1dd2fb6c93a92d2b809fc8222ae1e6e636ada9786f06",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "integrated: end of track stops cleanly; Play again restarts from the beginning; a seek after the end stays paused",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c843a46e65d1599bdbb07c07948f6f921e084bb4112ae66db77ff13f9384b133",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "play() resumes a suspended AudioContext (autoplay policy) and tells the output to play",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:704723765d7f01dbc84805a08ffddac773c5282b256108779da30f98b2aa12b1",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames",
+      "kind": "business-rule",
+      "text": "A frame that cannot be decoded is replaced by silence of the same length and counted; decoding continues with the next frame.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "corrupt frames are concealed and playback continues to the end"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "corrupt frames are concealed and playback continues to the end",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Decoding.FrameIndexUpFront",
+      "kind": "business-rule",
+      "text": "Opening a file scans every frame header once to build a frame offset index (resynchronising past garbage, ID3 and tags); seek targets are resolved through that index and the Xing/Info/LAME tag only trims gapless delay and padding.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "the frame index is complete before any audio is decoded",
+        "index entries are contiguous valid frames with their main_data_begin (CBR and VBR)",
+        "scanFile resynchronises over leading garbage and trailing garbage"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "the frame index is complete before any audio is decoded",
+              "file": "test/index.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:94b062984e9184dd95e1bf108d7212f0522171bea6338eaa9aab5c37e3da1359",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "index entries are contiguous valid frames with their main_data_begin (CBR and VBR)",
+              "file": "test/index.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:872e2c36aca17cdd3ce53f5b34966d736e3fd0ebfbb545eafd58e88c06eea67a",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "scanFile resynchronises over leading garbage and trailing garbage",
+              "file": "test/index.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:55a47c6d5ebb3f39bf2d7e8b5ec25efa26bb8ee0b1f0eba14cb7d48eabb09366",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback",
+      "kind": "business-rule",
+      "text": "The waveform overview of the seek bar is computed by a separate worker from its own copy of the file bytes, using the same from-scratch decoder; playback never waits for it, and the player ignores an overview failure.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "the loudness overview runs in its own worker and never blocks or alters playback",
+        "progress messages grow to a complete 480-bucket loudness profile",
+        "an unusable file is reported as failed, not thrown"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "the loudness overview runs in its own worker and never blocks or alters playback",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:8706d8785add566ddb822ea238010339b5ecf80387701d8e11e47e416d8eeb6b",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "progress messages grow to a complete 480-bucket loudness profile",
+              "file": "test/worker-overview.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:5d436149a0650d062d4cdcf5a5532fc7128cd402d285b19f73ef0109f7a654e5",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "an unusable file is reported as failed, not thrown",
+              "file": "test/worker-overview.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:ebf0700b1d5f76869757e8e511e50dff47f36866c497278519f673aba9cf462e",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+      "kind": "business-rule",
+      "text": "A seek rewinds decoding to at least 3 frames, and at least 1022 bytes of main data, before the target frame, resets the decoder state (bit reservoir, overlap and synthesis history), decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+        "seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank",
+        "seek then read starts exactly at the target sample with the same audio as continuous decode"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "seek start: a target sample maps to its frame and decoding starts early enough for the bit reservoir and filterbank",
+              "file": "test/index.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:46de7369a899a7995505914984d3a44fda39e3145fdf59b1716380a19944b944",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
+              "file": "test/worker-decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c21a06cc39035864a3aad8eba48f3f6fe10b42e3324f428ea3718ea2f9a72c8f",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claimAttestations": [
+          {
+            "verification": "seek-warmup",
+            "verdict": "MATCH",
+            "level": "L2",
+            "rubric": "continuum-claim-rubric/4",
+            "scope": "clause",
+            "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one",
+            "counts": "shown",
+            "why": "not counted toward the whole obligation: the claim verifies only its clause \"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\" (L2); the obligation's other conditions need their own evidence"
+          }
+        ],
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage",
+      "kind": "business-rule",
+      "text": "When resynchronisation skips bytes between two valid frames, the frame index inserts silent placeholder frames (at most 100 per gap) so the track keeps its length and later audio stays at its correct time, and the decoder drops its bit-reservoir and filterbank history at the gap.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "corrupt frames are concealed and playback continues to the end",
+        "bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "corrupt frames are concealed and playback continues to the end",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "bytes lost in the middle keep the timeline: silent placeholder frames of size 0 fill the gap",
+              "file": "test/index.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:b5981191823d6ddcd657eeb6e90bbd3a18c65a4e837a876b53134494ddc2d01a",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Output.EpochFencing",
+      "kind": "business-rule",
+      "text": "Open, seek and flush each start a new epoch. A chunk or position report stamped with an older epoch is discarded by its receiver, so audio from before a seek or from a previous file cannot be queued or displayed.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "seek-lands-and-keeps-mode",
+        "tracks-never-mix"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "seek-lands-and-keeps-mode",
+            "outcome": "passed",
+            "reason": null
+          },
+          {
+            "name": "tracks-never-mix",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "stale-epoch chunks and stale position reports are dropped",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:1f404896caf3e1241efe34f84fcdf6297b552735d3e889dc38923cee67d9a532",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "integrated: tracks never mix after opening a second file or after a seek",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:2df576a9d30aacb4eb45373c45edff21ceb5a8190b29e9b4f40baa85b461edc0",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "flush drops the queue and old chunks; chunks of a stale epoch are ignored",
+              "file": "test/worklet.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:44670100dcdba0af2393a43592deceb2dc82e19e537f1e6b1f1cfeb495c0a7a1",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Output.EqualizerInOwnFilters",
+      "kind": "business-rule",
+      "text": "Equalization is ten one-octave peaking biquads (31.25 Hz to 16 kHz, at most +/-12 dB) run in series by the output worklet on the decoded PCM, never a platform filter node, so the output tap still sees exactly what is handed to the device. A band at 0 dB is skipped and with every band at 0 dB the samples pass bit for bit; bands the sample rate cannot carry are left out. Boosts are preceded by headroom equal to the peak of the combined response so they cannot clip. Gain changes glide by at most 1.5 dB per render quantum, and the filter history is cleared on flush.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "flat is an exact bypass: the output is the queued samples, bit for bit",
+        "a band cut lowers its own frequency by the set amount and leaves distant frequencies alone",
+        "a band boost raises its frequency relative to the rest, with headroom so that nothing exceeds unity gain",
+        "presets shape the sound as designed: bass boost lifts lows over highs, classical rolls off the top",
+        "a mono track is filtered and played on both channels",
+        "bands above what a low sample rate can carry are left out instead of misbehaving",
+        "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "flat is an exact bypass: the output is the queued samples, bit for bit",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:bd8e338879c18e62a26914be7c76267e4c43313b1daa4f02d2d4791112eeed6b",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "a band cut lowers its own frequency by the set amount and leaves distant frequencies alone",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:be6ed15f78d51e50a99ea821f20d39e337915cb79ac336f0158abbf1faeaeba6",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "a band boost raises its frequency relative to the rest, with headroom so that nothing exceeds unity gain",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:3ea954222ec34b6dc353e9dceb42b80acd6fe237b507df69a3d6414ab4cce63f",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "presets shape the sound as designed: bass boost lifts lows over highs, classical rolls off the top",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:51f5c7864fa10cdc1430233acfc191482386c57e4c95b184e1bb025c322314f4",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "a mono track is filtered and played on both channels",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:8165672daba7706b184c838e7b264dd7f3be1f818e6645f152271d6179c7ddfa",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "bands above what a low sample rate can carry are left out instead of misbehaving",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:0eb3c64c8d7b0ea41b1efecd9eff117bcd9dc241a21134a50173537784f6fdfe",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:6e13a1cbe720bea11950d0d1cef7bf626d8a61beef26eea3b3fc65b3e360d692",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Output.OutputWindowOnRequest",
+      "kind": "business-rule",
+      "text": "The output tap, which stays transparent, keeps the most recent 4096 samples it handed to the device as a mono mix (after the equalizer, pause fade and volume) and sends them, oldest first, only when asked.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "output tap: still transparent, and on request sends the most recent samples it passed, oldest first, as a mono mix"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "output tap: still transparent, and on request sends the most recent samples it passed, oldest first, as a mono mix",
+              "file": "test/analyzer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:6f2348c14cbbcdbe62768d5e3f2df94e9b65cd29b21520948c8ba2ada0586c1b",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Output.PauseKeepsQueue",
+      "kind": "business-rule",
+      "text": "Pause fades output to silence over about 5 ms and stops consuming; queued PCM is retained, so resume continues from the head of the queue without skipping or repeating. Only seek, open or end-of-track flush the queue.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "pause-holds-position",
+        "resume-continues-from-pause"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "pause-holds-position",
+            "outcome": "passed",
+            "reason": null
+          },
+          {
+            "name": "resume-continues-from-pause",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:66186765269469e2042d8210379613ae56f77a298f4cf60db58293e69dc20295",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues",
+              "file": "test/worklet.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:8697071b31a33801f98f3fd82181c213ccc1766da0c84ee04bd3a5323afc6558",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.Output.VolumeGlides",
+      "kind": "business-rule",
+      "text": "The volume is a linear output gain between 0 and 1 applied after the equalizer and pause fade; changes glide over at most 30 ms, a gain of 1 leaves the samples untouched, and the gain never changes the position or the queue.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "volume: full volume is bit-exact, a lower setting scales the output and glides, and the position is unaffected"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "volume: full volume is bit-exact, a lower setting scales the output and glides, and the position is unaffected",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:a384288596c3adbc3c4b3d2672ddbd083a0c2c359355d0ddd15869b158dbc663",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
+      "kind": "requirement",
+      "text": "A file that is not a playable MP3 yields a clear message, never a crash or noise, and the user can open another file; corrupt frames inside a valid file are concealed instead of ending playback.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "failed-open-leaves-track"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "failed-open-leaves-track",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "non-MP3 data is rejected with a clear error",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:09206a8fe4d0bef4dc4639881cf65fd247b63881eed7a805126237f50765b75c",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "corrupt frames are concealed and playback continues to the end",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:afe662d5a070d6b6320d7c29004e82c7fc14e2efec05fbf1d706c91d4e9d23a7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "truncated file plays what is there and says it is cut off",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:cc09b799de3ebb639c75d209d18bf98b888d27890536e596e9eb39b1cf794ac7",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "Layer II is reported as unsupported",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c7065b2bd13a04abe89369d99826773db7940988f2e303786f75aa59a28faa18",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "a failed open leaves the current track playing and untouched",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:d16c3f2d17bf863cc384cfb6ff558ad4f51e070fd6052c0e8d14677bcfeeab85",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "bad input is recoverable: error with nothing loaded, then a good file plays; worker start failure is reported",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:d751393ad337dc40cbd3659fcc7969b5391f08e664a3bcb6cda705dbb80f88e8",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "a file with no usable audio is refused with a typed error and a human message",
+              "file": "test/index.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:efe8aa4135686ce742b9f7ed0db675d5e1db9add78d501e793466d9f630b542a",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "opening unusable data answers with a typed error and the request id",
+              "file": "test/worker-decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:8a51e9e3f27dadd78c66310b93d1220b9c045ba3734d11a65f646a30fb7437ac",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.EngineTests",
+            "::Mp3Plackback.JourneyThroughRealUi"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference",
+      "kind": "requirement",
+      "text": "Decoded PCM is compared against a reference decoder per file on a stated set of formats; the measured differences, files tested and supported formats are reported against a stated, justified threshold. ISO 11172-4 full accuracy is a stretch goal, not an invariant (VISION revision b149118). The Developer-stated acceptance threshold is max abs error at most 2^-14 and SNR at least 90 dB on every file tested.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)",
+        "reference metrics exist for every fixture and record a passing comparison",
+        "decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "PCM equals the committed ffmpeg reference within one 16-bit LSB (MPEG-2, 24 kHz mono)",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:6a289aad25cc72fc7751f27dddc7458aede3ae901245e7e8c6061ab2b6609566",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "reference metrics exist for every fixture and record a passing comparison",
+              "file": "test/reference.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:74ee9e23e46639c61f4def3a77ab0dc49a2a63f4515bba5963d135d0a056cadd",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "decoder output matches the stored ffmpeg reference for every fixture (head samples, per-block level, length)",
+              "file": "test/reference.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:b4181f5d9b78204e134abc99d3d68a364898c4c18964d2e4e192f3c290ebef2e",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.DecoderReferenceComparison"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.EqualizerLeavesNeutralUntouched",
+      "kind": "requirement",
+      "text": "In scope since VISION 2026-11-28 (previously an exclusion): a ten-band graphic equalizer with named presets and per-band adjustment, applied to the decoded PCM by the app's own filters in keeping with ShippedPathDecodesItself; with every band at 0 dB the output is unchanged.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "flat is an exact bypass: the output is the queued samples, bit for bit",
+        "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "flat is an exact bypass: the output is the queued samples, bit for bit",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:bd8e338879c18e62a26914be7c76267e4c43313b1daa4f02d2d4791112eeed6b",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "changing the setting during playback glides (no jump), never disturbs the position, and returning to flat is exact again",
+              "file": "test/equalizer.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:6e13a1cbe720bea11950d0d1cef7bf626d8a61beef26eea3b3fc65b3e360d692",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.EqualizerTests"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+      "kind": "requirement",
+      "text": "Pause silences output promptly and holds the position; resume continues from that position, neither restarting nor skipping ahead.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "pause-holds-position",
+        "resume-continues-from-pause"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "pause-holds-position",
+            "outcome": "passed",
+            "reason": null
+          },
+          {
+            "name": "resume-continues-from-pause",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "integrated: pause fades out in about 5 ms keeping the queue; resume continues at the queue head with position held",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:66186765269469e2042d8210379613ae56f77a298f4cf60db58293e69dc20295",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:422c8a631d173a42f1ab1dd2fb6c93a92d2b809fc8222ae1e6e636ada9786f06",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "pause fades over 5 ms, acknowledges with the exact position, keeps the queue; resume fades in and continues",
+              "file": "test/worklet.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:8697071b31a33801f98f3fd82181c213ccc1766da0c84ee04bd3a5323afc6558",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.EngineTests",
+            "::Mp3Plackback.JourneyThroughRealUi"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
+      "kind": "requirement",
+      "text": "After a seek, playback continues from the target and the displayed position and the heard audio agree within a stated tolerance.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "seek-lands-and-keeps-mode"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "seek-lands-and-keeps-mode",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "seeking is sample-exact against continuous decode (CBR joint stereo, VBR, mono 32 kbps, MPEG-2)",
+              "file": "test/decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:17a8048fbe2271fa5713d21aa0845b701f3836734d3b30f5f6ce43dadc546de5",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "integrated: tracks never mix after opening a second file or after a seek",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:2df576a9d30aacb4eb45373c45edff21ceb5a8190b29e9b4f40baa85b461edc0",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "seek keeps the play/pause mode, clamps to the track, and flushes with the target position",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:05d0cc23f31f1cffef7549b48c347795782bb16066b11eb74b4f30e9f54065dc",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "integrated: seek while paused is silent, holds the target, and Play starts exactly there",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:422c8a631d173a42f1ab1dd2fb6c93a92d2b809fc8222ae1e6e636ada9786f06",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "seek then read starts exactly at the target sample with the same audio as continuous decode",
+              "file": "test/worker-decoder.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c21a06cc39035864a3aad8eba48f3f6fe10b42e3324f428ea3718ea2f9a72c8f",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.EngineTests",
+            "::Mp3Plackback.JourneyThroughRealUi"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself",
+      "kind": "requirement",
+      "text": "Hard constraint: the shipped playback path decodes the MP3 bitstream with the project's own decoder. No system codec, no decodeAudioData, no audio element, no media framework and no third-party decoder may sit on that path; a reference decoder is for tests only.",
+      "verdict": "established",
+      "independence": "implementation tests only (the implementation's pinned tests, identity and fingerprint verified at the commit; run by the assessor or by CI for the exact commit)",
+      "basis": [
+        "shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder",
+        "the only audio output primitive in the page is an AudioWorklet fed with our PCM"
+      ],
+      "evidence": {
+        "scenarios": [],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "shipped code (web/, src/, server.mjs) uses no platform or third-party MP3 decoder",
+              "file": "test/from-scratch.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:629e70adf677491b26537f55f9e864f4b2e37e050265a77fc66d4e8600eb5071",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "the only audio output primitive in the page is an AudioWorklet fed with our PCM",
+              "file": "test/from-scratch.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:a0596472118a7fe74243ab51c47a0425e14a049ebf2662e31ce36ecdbbdf7636",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.FromScratchInvariantTest"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    },
+    {
+      "commitment": "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
+      "kind": "requirement",
+      "text": "Opening a second file during playback stops the first and makes the second current; audio from two files, or from before and after a seek, never mixes.",
+      "verdict": "established",
+      "independence": "baseline acceptance scenario (assessor's scenario and runner; implementation's step bindings)",
+      "basis": [
+        "tracks-never-mix"
+      ],
+      "evidence": {
+        "scenarios": [
+          {
+            "name": "tracks-never-mix",
+            "outcome": "passed",
+            "reason": null
+          }
+        ],
+        "tests": {
+          "mapping": "pinned",
+          "cases": [
+            {
+              "name": "integrated: tracks never mix after opening a second file or after a seek",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:2df576a9d30aacb4eb45373c45edff21ceb5a8190b29e9b4f40baa85b461edc0",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            },
+            {
+              "name": "opening a new file stops the previous decoder and makes the new one current (epoch bump, flush at 0)",
+              "file": "test/engine.test.mjs",
+              "identity": "verified",
+              "pinned": "sha256:c560694072755a8a7827d5401c96e688b1fc89ed5b82ff14b9b8623307230d2e",
+              "outcome": "passed",
+              "ran": "passed",
+              "reason": null,
+              "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+              "junit": "sha256:423ad903159459b8ecbdd28013f39767b66045ec8b9b142e33cf921c7771156b"
+            }
+          ]
+        },
+        "declared": {
+          "verifiedBy": [
+            "::Mp3Plackback.EngineTests",
+            "::Mp3Plackback.JourneyThroughRealUi"
+          ],
+          "class": "declared in the model — not counted (a declaration is not an execution)"
+        },
+        "claims": []
+      },
+      "architecture": {
+        "code": null,
+        "note": "no architecture verification is declared for this commitment: a passing scenario or pinned test is evidence about behaviour, not verification of an architectural expectation it was never shown to establish"
+      }
+    }
+  ],
+  "tally": {
+    "established": 23
+  },
+  "attestations": [
+    {
+      "surface": "continuum-platform-claim-attestation/0",
+      "verification": "seek-warmup",
+      "rubric": {
+        "id": "continuum-claim-rubric/4",
+        "levels": {
+          "L0": "Assessed",
+          "L1": "Supported",
+          "L2": "Verified in scope",
+          "L3": "Violation-sensitive"
+        }
+      },
+      "spec": {
+        "id": "seek-warmup",
+        "version": "1",
+        "digest": "sha256:0e1e0d6d81c047133e3f28a6105ebd65982e62a321c06305c7ed1c54bf23d8bd"
+      },
+      "model": {
+        "attestation": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+        "changeState": "sha256:f315eb2d4a085304ceede96e52246b7eaca5e939d223df860c53beb9bd109d09",
+        "compiled": "passed"
+      },
+      "implementation": {
+        "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+        "tree": "56dc963e370f854dd973b97279e4cde270f7602d"
+      },
+      "claim": {
+        "language": "adl",
+        "kind": "business-rule",
+        "id": "70a32180-56df-42a1-8b48-e5752b3ed73c",
+        "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+        "structural": false,
+        "statement": "::Mp3Plackback.Playback.Decoding.SeekWarmup: \"decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one\" — a clause of the compiled statement, applied by ::Mp3Plackback.Playback.Decoding.Mp3Decoder",
+        "declared": {
+          "statement": "A seek rewinds decoding to at least 3 frames, and at least 1022 bytes of main data, before the target frame, resets the decoder state (bit reservoir, overlap and synthesis history), decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one.",
+          "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one",
+          "appliedBy": [
+            "::Mp3Plackback.Playback.Decoding.Mp3Decoder"
+          ],
+          "context": "::Mp3Plackback.Playback.Decoding"
+        }
+      },
+      "boundary": {
+        "statement": "Mp3Reader.seek followed by Mp3Reader.read on the committed fixtures in test/fixtures, one reader at a time, in one process, compared with a continuous decode of the same file.",
+        "includes": [],
+        "excludes": [
+          {
+            "what": "the Player, the worker protocol and the audio output",
+            "why": "the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests"
+          },
+          {
+            "what": "files with corrupt or missing frames before the target",
+            "why": "damage handling is the rule TimelinePreservedAcrossDamage, not this clause"
+          }
+        ]
+      },
+      "assumptions": [
+        {
+          "id": "A1-fixtures",
+          "statement": "Each check decodes a committed fixture from test/fixtures with a new Mp3Reader and a new continuous decode as the reference."
+        }
+      ],
+      "verdict": "MATCH",
+      "level": "L2",
+      "levelName": "Verified in scope",
+      "evidenceState": {
+        "state": "observed"
+      },
+      "binding": {
+        "model": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+        "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+        "tree": "56dc963e370f854dd973b97279e4cde270f7602d",
+        "spec": "seek-warmup@1",
+        "specDigest": "sha256:0e1e0d6d81c047133e3f28a6105ebd65982e62a321c06305c7ed1c54bf23d8bd",
+        "rubric": "continuum-claim-rubric/4",
+        "configuration": {
+          "node": "v24.22.1",
+          "platform": "win32"
+        },
+        "configurationDigest": "sha256:8ebbe38ced65fdd52c8229d32b3147999494a5d80394e18b8d944535ba352dcc"
+      },
+      "levels": {
+        "L0": {
+          "met": true,
+          "reasons": [
+            "judged: the claim resolved in the model compiled at sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f; evidence observed"
+          ],
+          "evidence": [],
+          "name": "Assessed"
+        },
+        "L1": {
+          "met": true,
+          "reasons": [
+            "seek-start-allowed (executed-function-call) passed on src/decoder/mp3file.js#Mp3Reader.seek",
+            "seek-start-rejected (executed-function-call) passed on src/decoder/mp3file.js#Mp3Reader.seek"
+          ],
+          "evidence": [
+            {
+              "check": "seek-start-allowed",
+              "kind": "case",
+              "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+              "method": "executed-function-call",
+              "polarity": "allowed"
+            },
+            {
+              "check": "seek-start-rejected",
+              "kind": "case",
+              "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+              "method": "executed-function-call",
+              "polarity": "rejected"
+            }
+          ],
+          "name": "Supported"
+        },
+        "L2": {
+          "met": true,
+          "reasons": [
+            "scope established (1 path(s)), each checked by passing executed/formal verification; allowed, rejected, boundary behaviour checked"
+          ],
+          "evidence": [
+            {
+              "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+              "by": [
+                {
+                  "check": "seek-start-allowed",
+                  "kind": "case",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "method": "executed-function-call",
+                  "polarity": "allowed"
+                },
+                {
+                  "check": "seek-start-boundary",
+                  "kind": "case",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "method": "executed-function-call",
+                  "polarity": "boundary"
+                },
+                {
+                  "check": "seek-start-rejected",
+                  "kind": "case",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "method": "executed-function-call",
+                  "polarity": "rejected"
+                }
+              ]
+            }
+          ],
+          "name": "Verified in scope"
+        },
+        "L3": {
+          "met": false,
+          "reasons": [
+            "violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere"
+          ],
+          "evidence": [],
+          "name": "Violation-sensitive"
+        }
+      },
+      "checked": {
+        "methods": [
+          "executed",
+          "formal"
+        ],
+        "coverage": [
+          {
+            "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+            "by": [
+              {
+                "check": "seek-start-allowed",
+                "kind": "case",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "method": "executed-function-call",
+                "polarity": "allowed"
+              },
+              {
+                "check": "seek-start-boundary",
+                "kind": "case",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "method": "executed-function-call",
+                "polarity": "boundary"
+              },
+              {
+                "check": "seek-start-rejected",
+                "kind": "case",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "method": "executed-function-call",
+                "polarity": "rejected"
+              }
+            ],
+            "declaredOnly": []
+          }
+        ],
+        "polarities": [
+          {
+            "polarity": "allowed",
+            "by": [
+              {
+                "check": "seek-start-allowed",
+                "kind": "case",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "method": "executed-function-call",
+                "polarity": "allowed"
+              }
+            ]
+          },
+          {
+            "polarity": "rejected",
+            "by": [
+              {
+                "check": "seek-start-rejected",
+                "kind": "case",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "method": "executed-function-call",
+                "polarity": "rejected"
+              }
+            ]
+          },
+          {
+            "polarity": "boundary",
+            "by": [
+              {
+                "check": "seek-start-boundary",
+                "kind": "case",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "method": "executed-function-call",
+                "polarity": "boundary"
+              }
+            ]
+          }
+        ]
+      },
+      "sensitivity": {
+        "required": [
+          "boundary-shift",
+          "rule-bypass"
+        ],
+        "requiredBy": [
+          {
+            "class": "boundary-shift",
+            "owner": "continuum-claim-rubric/4",
+            "rule": "boundary behaviour is in scope"
+          },
+          {
+            "class": "rule-bypass",
+            "owner": "continuum-claim-rubric/4",
+            "rule": "every adl/business-rule claim"
+          }
+        ],
+        "removedByScope": [
+          {
+            "class": "concurrent-race",
+            "by": "scope.concurrency: false",
+            "why": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
+          }
+        ],
+        "classes": [
+          {
+            "class": "boundary-shift",
+            "required": true,
+            "declared": false,
+            "statement": null,
+            "met": false,
+            "faults": []
+          },
+          {
+            "class": "rule-bypass",
+            "required": true,
+            "declared": true,
+            "statement": "the leading warm-up samples of the first frame are delivered: the reader reports the target but plays audio from before it",
+            "met": true,
+            "faults": [
+              {
+                "id": "seek-keeps-warmup-samples",
+                "qualifies": true,
+                "detected": {
+                  "check": "seek-start-allowed",
+                  "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                  "why": "matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
+                },
+                "reasons": [
+                  "seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at 90c344253864 and failed at the variant: sensitive to rule-bypass",
+                  "the deliberate fault continuum/challenges/seek-keeps-warmup-samples.patch was detected: seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
+                ]
+              }
+            ]
+          }
+        ],
+        "faultedPaths": [
+          "src/decoder/mp3file.js#Mp3Reader.seek"
+        ]
+      },
+      "materialExclusions": [
+        {
+          "what": "concurrent execution",
+          "removes": "concurrent-race",
+          "by": "scope.concurrency: false",
+          "why": "Mp3Reader is a synchronous in-process object; nothing interleaves inside seek or read."
+        },
+        {
+          "what": "the Player, the worker protocol and the audio output",
+          "removes": null,
+          "by": "boundary.excludes",
+          "why": "the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests"
+        },
+        {
+          "what": "files with corrupt or missing frames before the target",
+          "removes": null,
+          "by": "boundary.excludes",
+          "why": "damage handling is the rule TimelinePreservedAcrossDamage, not this clause"
+        }
+      ],
+      "challenges": [
+        {
+          "id": "seek-keeps-warmup-samples",
+          "kind": "deliberate-fault",
+          "statement": "Mp3Reader.seek no longer records how many leading samples to drop, so the first read delivers the whole frame that contains the target. Applied only to a scratch copy of the assessed commit.",
+          "change": {
+            "patch": "continuum/challenges/seek-keeps-warmup-samples.patch",
+            "digest": "sha256:706694d878d167bcacc86169e9e1f79acaa5b56b8dc7bd6b88c38fd38324d427",
+            "files": [
+              "src/decoder/mp3file.js"
+            ]
+          },
+          "expected": {
+            "check": "seek-start-allowed",
+            "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+            "reason": "startsAtTarget is false, expected true"
+          },
+          "baseline": {
+            "commit": "90c344253864ad2ed9038edeff89243834720e9e",
+            "tree": "56dc963e370f854dd973b97279e4cde270f7602d"
+          },
+          "variant": {
+            "commit": "3910705447c7c9e99c3b751935ba3fbec0659f5b",
+            "tree": "60e0ff618670d63f2e45a25a3fa6da5ea3bb31cd",
+            "parent": "90c344253864ad2ed9038edeff89243834720e9e"
+          },
+          "relationshipVerified": true,
+          "variantResult": {
+            "verdict": "MISMATCH",
+            "level": null,
+            "judgmentDigest": "sha256:53ef0a1e3f659b1956f66bc936c5c63a2a66fd97a57e2f8d90bc5524593e02fb",
+            "counterexamples": [
+              {
+                "check": "seek-start-allowed",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "why": "matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
+              },
+              {
+                "check": "seek-start-boundary",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "why": "matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
+              },
+              {
+                "check": "seek-start-rejected",
+                "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+                "why": "deliveredStartEqualsFrameStart is true, expected false; warmupSamplesDelivered is 439, expected 0"
+              }
+            ]
+          },
+          "detected": {
+            "check": "seek-start-allowed",
+            "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+            "why": "matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
+          },
+          "qualifies": true,
+          "reasons": [
+            "seek-start-allowed passed on src/decoder/mp3file.js#Mp3Reader.seek at 90c344253864 and failed at the variant: sensitive to rule-bypass",
+            "the deliberate fault continuum/challenges/seek-keeps-warmup-samples.patch was detected: seek-start-allowed on src/decoder/mp3file.js#Mp3Reader.seek — matchesContinuousDecode is false, expected true; startsAtTarget is false, expected true"
+          ],
+          "class": "rule-bypass"
+        }
+      ],
+      "corroboration": [],
+      "scope": {
+        "declared": true,
+        "established": true,
+        "method": "lexing src/decoder/mp3file.js for methods of Mp3Reader that assign this.next or this.drop a computed target (the constructor and read() only initialise or consume it)",
+        "paths": [
+          "src/decoder/mp3file.js#Mp3Reader.seek"
+        ],
+        "unresolved": [],
+        "discovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader at a requested sample, i.e. assigns this.next or this.drop a computed target; each is an entry point. The constructor (initial position) and read() (advances and consumes the drop count) only initialise or consume that state and are not entry points; the first read without a seek calls seek(0).",
+        "concurrency": false
+      },
+      "declarations": {
+        "clause": "decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one",
+        "boundary": "Mp3Reader.seek followed by Mp3Reader.read on the committed fixtures in test/fixtures, one reader at a time, in one process, compared with a continuous decode of the same file.",
+        "scopeDiscovery": "Lex src/decoder/mp3file.js for every method of Mp3Reader that positions the reader at a requested sample, i.e. assigns this.next or this.drop a computed target; each is an entry point. The constructor (initial position) and read() (advances and consumes the drop count) only initialise or consume that state and are not entry points; the first read without a seek calls seek(0).",
+        "checks": [
+          {
+            "id": "seek-scope",
+            "kind": "scope",
+            "method": "static-lexical",
+            "qualifies": [
+              "L2"
+            ]
+          },
+          {
+            "id": "seek-start-allowed",
+            "kind": "case",
+            "method": "executed-function-call",
+            "qualifies": [
+              "L1",
+              "L2"
+            ],
+            "polarity": "allowed"
+          },
+          {
+            "id": "seek-start-boundary",
+            "kind": "case",
+            "method": "executed-function-call",
+            "qualifies": [
+              "L2"
+            ],
+            "polarity": "boundary",
+            "control": "seek-start-allowed"
+          },
+          {
+            "id": "seek-start-rejected",
+            "kind": "case",
+            "method": "executed-function-call",
+            "qualifies": [
+              "L1",
+              "L2"
+            ],
+            "polarity": "rejected",
+            "control": "seek-start-allowed"
+          }
+        ],
+        "violations": [
+          {
+            "class": "rule-bypass",
+            "statement": "the leading warm-up samples of the first frame are delivered: the reader reports the target but plays audio from before it"
+          }
+        ],
+        "notApplicable": []
+      },
+      "limits": [
+        "assumed (A1-fixtures): Each check decodes a committed fixture from test/fixtures with a new Mp3Reader and a new continuous decode as the reference.",
+        "concurrent execution is outside the verified scope (scope.concurrency: false)",
+        "outside the boundary: files with corrupt or missing frames before the target — damage handling is the rule TimelinePreservedAcrossDamage, not this clause",
+        "outside the boundary: the Player, the worker protocol and the audio output — the clause is about the decoder's seek; transport behaviour is claimed by the acceptance scenarios and the engine tests",
+        "sensitivity is demonstrated only for the violation classes boundary-shift, rule-bypass: another way of violating the claim is not covered"
+      ],
+      "evidence": [
+        {
+          "check": "seek-scope",
+          "kind": "scope",
+          "path": "src/decoder/**",
+          "covers": [],
+          "reached": [],
+          "method": "static-lexical",
+          "inputs": "sha256:4ce3bf76058f45aee30d385517a990a3d7a341ce89ebe1b7721ea0f2084edb7a",
+          "status": "pass",
+          "why": "criterion met"
+        },
+        {
+          "check": "seek-start-allowed",
+          "kind": "case",
+          "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+          "covers": [],
+          "reached": [],
+          "method": "executed-function-call",
+          "inputs": "sha256:74aa4f000ed57f25f92df8b6b710d85615150d123609153d82b78a59c05d264e",
+          "status": "pass",
+          "why": "criterion met"
+        },
+        {
+          "check": "seek-start-boundary",
+          "kind": "case",
+          "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+          "covers": [],
+          "reached": [],
+          "method": "executed-function-call",
+          "inputs": "sha256:15dd84c18be7ae30dc9a3f3a53b36af30928e1948d711206a6e3fd87349ceb96",
+          "status": "pass",
+          "why": "criterion met"
+        },
+        {
+          "check": "seek-start-rejected",
+          "kind": "case",
+          "path": "src/decoder/mp3file.js#Mp3Reader.seek",
+          "covers": [],
+          "reached": [],
+          "method": "executed-function-call",
+          "inputs": "sha256:74aa4f000ed57f25f92df8b6b710d85615150d123609153d82b78a59c05d264e",
+          "status": "pass",
+          "why": "criterion met"
+        }
+      ],
+      "counterexamples": [],
+      "conflicts": [],
+      "reasons": [],
+      "next": {
+        "level": "L3",
+        "missing": [
+          "violation class boundary-shift is required (boundary behaviour is in scope) but the specification declares it nowhere"
+        ]
+      },
+      "judgmentDigest": "sha256:10748ab8fd7d8637067ae4ca70a82dbfd075c5bc038053ee8db9207185da91a2",
+      "judged": true,
+      "informational": true,
+      "ran": {
+        "declaration": {
+          "path": "continuum/verification/seek-warmup.verification.json",
+          "digest": "sha256:d28ed810a7617e6136a12a264b8b80e6a03fd637504f4a5402b2065df862cf43"
+        },
+        "verifier": {
+          "name": "seek-warmup",
+          "version": "1",
+          "digest": "sha256:a63a3073f374f62204a3a0830bd03e40ee7131453d359ef71fbf30e4fe3be694"
+        },
+        "run": {
+          "exit": 0,
+          "ms": 335
+        },
+        "result": {
+          "path": "verification/seek-warmup/result.json"
+        },
+        "challenges": [
+          {
+            "id": "seek-keeps-warmup-samples",
+            "variant": {
+              "commit": "3910705447c7c9e99c3b751935ba3fbec0659f5b",
+              "tree": "60e0ff618670d63f2e45a25a3fa6da5ea3bb31cd",
+              "parent": "90c344253864ad2ed9038edeff89243834720e9e"
+            },
+            "change": {
+              "patch": "continuum/challenges/seek-keeps-warmup-samples.patch",
+              "digest": "sha256:706694d878d167bcacc86169e9e1f79acaa5b56b8dc7bd6b88c38fd38324d427",
+              "files": [
+                "src/decoder/mp3file.js"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "attestationSummary": {
+    "claims": 1,
+    "set": [
+      {
+        "verification": "seek-warmup",
+        "claim": {
+          "language": "adl",
+          "kind": "business-rule",
+          "id": "70a32180-56df-42a1-8b48-e5752b3ed73c",
+          "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup"
+        },
+        "verdict": "MATCH",
+        "level": "L2",
+        "rubric": "continuum-claim-rubric/4"
+      }
+    ],
+    "rubrics": [
+      "continuum-claim-rubric/4"
+    ],
+    "distribution": {
+      "L2": 1
+    },
+    "verdicts": {
+      "MATCH": 1
+    },
+    "overall": {
+      "level": "L2",
+      "name": "Verified in scope",
+      "rubric": "continuum-claim-rubric/4"
+    },
+    "affected": [],
+    "statement": "Overall L2 — Verified in scope across 1 claim · 1 at L2"
+  },
+  "deprecated": [
+    {
+      "field": "attestationSummary",
+      "since": "0.44.0",
+      "why": "a level belongs to one requirement, rule or scoped claim; this aggregate is not the application's conformance level and is no longer presented. Read the status, the coverage counts and each subject's own level."
+    }
+  ],
+  "judgedBy": {
+    "operation": "conformance.judgeReport",
+    "route": "/v1/conformance/judge-report",
+    "surface": "continuum-platform-report-judgment/1",
+    "host": "https://continuum.dev.avlon.ca"
+  },
+  "separate": {
+    "alignment": "decision → architecture is `continuum decision check`; not assessed or implied here",
+    "authorization": "this report authorizes nothing: no change, no deploy"
+  },
+  "coverage": {
+    "sees": [
+      "acceptance scenarios from the baseline (every *.scenario.json under <package>/acceptance/, in any subdirectory), run by the assessor against the adapter at the commit",
+      "the implementation's test suite, when its package.json \"test\" script runs node --test or vitest: run at the commit in the application folder, with a JUnit reporter",
+      "evidence.json pinned tests (continuum conformance pin): each identity (file, suite chain, name) and declaration fingerprint verified at the commit from its blobs; a deleted pin is evidence-missing, a changed one stale, never transferred to another test",
+      "legacy evidence.json line-span citations: resolved and shown, never counted (nothing proves the span still covers the cited test)",
+      "GitHub Actions runs for the exact commit (with --ci)",
+      "Host-recorded implementation reports on the decisions (shown, never counted)",
+      "architecture verifications the assessor declares under <intent dir>/verification/ at the baseline (continuum-verification/0): each verifier runs from a checkout of the baseline against the commit; its result is checked for shape, for the baseline model state and for the commit and tree it was given — never for what it found",
+      "the acts the system recorded while each scenario ran (the adapter's observe: journal order, planned dates, reported states), checked against a decision's lifecycle and precondition expectations over the business model at the baseline; a reported state the record does not reach makes the record evidence-missing"
+    ],
+    "cannot": [
+      "the meaning of a step binding: the adapter is implementation code; a binding that asserts nothing passes",
+      "a test runner other than node --test and vitest, or a suite in another language: reported as unsupported and never run as something else (--tests-from ci accepts its JUnit results)",
+      "source structure or configuration (see continuum conformance check for import coupling)",
+      "runtime behaviour in a deployed environment",
+      "a commitment no scenario and no cited test reaches — it is unsupported, never assumed",
+      "whether a declared verifier checks what it says it checks: its method, coverage and uncovered paths are relayed as it states them; a deployment-level outcome is the verifier's statement, never this report's",
+      "attempts that left no record: a refused act journals nothing, so the record shows what happened, not what was prevented (scenarios assert refusals)",
+      "a journal the adapter misreports, beyond the completeness check against reported states; paths no scenario drove"
+    ],
+    "independence": "scenarios and runner are the assessor's and are read at the baseline; step bindings, tests and their citations are the implementation's"
+  },
+  "overhead": {
+    "ms": 4681,
+    "checkoutMs": 0,
+    "setupMs": 1275,
+    "scenarioMs": 144,
+    "testsMs": 1398,
+    "verificationMs": 690,
+    "concurrency": {
+      "jobs": 3,
+      "from": "default",
+      "schedule": "tests, then scenarios, then the verifier runs beside each other",
+      "verifierRuns": 2,
+      "isolation": "checkouts",
+      "checkouts": 2,
+      "checkoutsMs": 493,
+      "retries": []
+    },
+    "timing": {
+      "processors": 8,
+      "stages": [
+        {
+          "stage": "static (checkout, facts, handoff)",
+          "startMs": 860,
+          "ms": 1491,
+          "busyProcessors": 2.1,
+          "freeMemoryMb": 1525
+        },
+        {
+          "stage": "install",
+          "startMs": 3035,
+          "ms": 1277,
+          "busyProcessors": 5.3,
+          "freeMemoryMb": 1474,
+          "status": "installed"
+        },
+        {
+          "stage": "tests",
+          "startMs": 4462,
+          "ms": 1459,
+          "busyProcessors": 5.8,
+          "freeMemoryMb": 1472
+        },
+        {
+          "stage": "scenarios",
+          "startMs": 5921,
+          "ms": 145,
+          "busyProcessors": 3.2,
+          "freeMemoryMb": 1496
+        },
+        {
+          "stage": "claims",
+          "startMs": 6067,
+          "ms": 690,
+          "busyProcessors": 4.7,
+          "freeMemoryMb": 1491,
+          "runs": 2,
+          "atOnce": 2
+        }
+      ],
+      "host": [
+        {
+          "operation": "conformance.judge",
+          "startMs": 1428,
+          "ms": 323,
+          "answered": true
+        },
+        {
+          "operation": "model.compile",
+          "startMs": 1535,
+          "ms": 566,
+          "answered": true
+        },
+        {
+          "operation": "behaviour.preview",
+          "startMs": 2101,
+          "ms": 246,
+          "answered": true
+        },
+        {
+          "operation": "conformance.judgeReport",
+          "startMs": 6973,
+          "ms": 238,
+          "answered": true
+        }
+      ],
+      "verifierRunMs": [
+        {
+          "run": "seek-warmup",
+          "ms": 335
+        },
+        {
+          "run": "seek-warmup, fault seek-keeps-warmup-samples",
+          "ms": 278
+        }
+      ]
+    }
+  },
+  "result": {
+    "status": "PASS",
+    "exit": 0,
+    "reasons": [],
+    "unverified": []
+  }
+}

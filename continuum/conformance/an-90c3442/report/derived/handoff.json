@@ -1,0 +1,382 @@
+{
+  "profile": "continuum-architecture-handoff/0",
+  "generatedBy": "continuum-cli 0.51.2 inspect",
+  "baseline": {
+    "package": "mp3.plackback",
+    "version": "package-1",
+    "core": "adl/1.7",
+    "changeState": "sha256:f315eb2d4a085304ceede96e52246b7eaca5e939d223df860c53beb9bd109d09",
+    "attestation": "sha256:15317f617d7e81e98bd888bf8ed032b0c2a23c2068e53821d4ff3aa72c4bf77f",
+    "errors": 0,
+    "warnings": 0,
+    "contentDigest": "sha256:4080327a14b95ae9f7de998328c82d8c4d7f584f1e4f683077a5cec4b2ea6aa0",
+    "manifest": "continuum/model/mp3-plackback.adl-manifest.json"
+  },
+  "authority": {
+    "decisions": "Host-authorized — continuum-decision-record/1, EXPERIMENTAL; all 9 line(s) verified against the Host's published keys",
+    "record": "continuum/decisions.jsonl",
+    "head": "sha256:a4bfa49b0ed7fca8745fef8f22d0e1f987e64d088a651e8987a641203d06cd7c",
+    "note": "each act below was judged and signed by the Host against the space's governed policy; an act by a workload names the person who delegated to it, and the delegation does not prove which model or process presented it"
+  },
+  "sources": {
+    "adl": "continuum/model/mp3-plackback.adl-manifest.json",
+    "bdl": null,
+    "bindings": [],
+    "brief": null
+  },
+  "purpose": "Plays a local MP3 file on the user's own computer: open, hear, pause, resume, seek. The MP3 decoder and playback engine are built from scratch; the platform supplies only file access, UI and PCM output.",
+  "commitments": {
+    "decisions": [],
+    "requirements": [
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.BadInputIsRecoverable",
+        "text": "A file that is not a playable MP3 yields a clear message, never a crash or noise, and the user can open another file; corrupt frames inside a valid file are concealed instead of ending playback.",
+        "verifiedBy": [
+          "::Mp3Plackback.EngineTests",
+          "::Mp3Plackback.JourneyThroughRealUi"
+        ]
+      },
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.DecoderMatchesReference",
+        "text": "Decoded PCM is compared against a reference decoder per file on a stated set of formats; the measured differences, files tested and supported formats are reported against a stated, justified threshold. ISO 11172-4 full accuracy is a stretch goal, not an invariant (VISION revision b149118). The Developer-stated acceptance threshold is max abs error at most 2^-14 and SNR at least 90 dB on every file tested.",
+        "verifiedBy": [
+          "::Mp3Plackback.DecoderReferenceComparison"
+        ]
+      },
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.EqualizerLeavesNeutralUntouched",
+        "text": "In scope since VISION 2026-11-28 (previously an exclusion): a ten-band graphic equalizer with named presets and per-band adjustment, applied to the decoded PCM by the app's own filters in keeping with ShippedPathDecodesItself; with every band at 0 dB the output is unchanged.",
+        "verifiedBy": [
+          "::Mp3Plackback.EqualizerTests"
+        ]
+      },
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.PauseHoldsPosition",
+        "text": "Pause silences output promptly and holds the position; resume continues from that position, neither restarting nor skipping ahead.",
+        "verifiedBy": [
+          "::Mp3Plackback.EngineTests",
+          "::Mp3Plackback.JourneyThroughRealUi"
+        ]
+      },
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.SeekedAudioMatchesPosition",
+        "text": "After a seek, playback continues from the target and the displayed position and the heard audio agree within a stated tolerance.",
+        "verifiedBy": [
+          "::Mp3Plackback.EngineTests",
+          "::Mp3Plackback.JourneyThroughRealUi"
+        ]
+      },
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.ShippedPathDecodesItself",
+        "text": "Hard constraint: the shipped playback path decodes the MP3 bitstream with the project's own decoder. No system codec, no decodeAudioData, no audio element, no media framework and no third-party decoder may sit on that path; a reference decoder is for tests only.",
+        "verifiedBy": [
+          "::Mp3Plackback.FromScratchInvariantTest"
+        ]
+      },
+      {
+        "name": "::Mp3Plackback.Playback.ListenToLocalMp3.TracksNeverMix",
+        "text": "Opening a second file during playback stops the first and makes the second current; audio from two files, or from before and after a seek, never mixes.",
+        "verifiedBy": [
+          "::Mp3Plackback.EngineTests",
+          "::Mp3Plackback.JourneyThroughRealUi"
+        ]
+      }
+    ],
+    "businessRules": [
+      {
+        "name": "::Mp3Plackback.Playback.Control.AnalyzerIsDisplayOnly",
+        "statement": "The spectrum analyzer is display only. The player computes it with the project's own FFT (4096-point, Hann window, dBFS; web/spectrum.js) from the output window, never with a platform analysis node, and adds back the volume control's attenuation so the display does not shrink as the volume is lowered. Reading it never changes playback, transport state, position, epoch or the queue; the page groups it into 32 log-spaced bars from 20 Hz to 20 kHz and reads it only while the analyzer box is shown."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Control.BoundedReadAhead",
+        "statement": "The player requests another decode chunk only while less than about 1.5 s of PCM is queued ahead of the heard position, and has at most one request in flight."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Control.OpenReplacesOnlyOnSuccess",
+        "statement": "A newly opened file is first decoded in a fresh worker; the current track is stopped and replaced only after that file opened successfully, so a bad file reports an error and leaves the current track undisturbed."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Control.SingleWriterTransportState",
+        "statement": "Only the player service mutates the transport state (idle, loading, paused, playing, ended), the current track and the epoch; the UI issues requests and renders snapshots."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Control.SoundSettingsBesideTransport",
+        "statement": "The player owns the equalizer setting (a named preset, or custom when the gains match none; malformed requests fall back to Flat) and the volume (0 to 1, sent to the output as its square), reports both in its snapshot, and forwards them to the output. Setting either works with or without a track and never changes transport state, position, epoch or the queue."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Control.TransportModeSemantics",
+        "statement": "A successfully opened file starts playing at once. Seek keeps the current mode: playing continues from the target, paused stays paused and silent at the target. Seeking after the track has ended leaves the player paused at the new position; Play at the end restarts from the beginning. Reaching the end stops cleanly (state ended)."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Decoding.ConcealCorruptFrames",
+        "statement": "A frame that cannot be decoded is replaced by silence of the same length and counted; decoding continues with the next frame."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Decoding.FrameIndexUpFront",
+        "statement": "Opening a file scans every frame header once to build a frame offset index (resynchronising past garbage, ID3 and tags); seek targets are resolved through that index and the Xing/Info/LAME tag only trims gapless delay and padding."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Decoding.OverviewNeverBlocksPlayback",
+        "statement": "The waveform overview of the seek bar is computed by a separate worker from its own copy of the file bytes, using the same from-scratch decoder; playback never waits for it, and the player ignores an overview failure."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Decoding.SeekWarmup",
+        "statement": "A seek rewinds decoding to at least 3 frames, and at least 1022 bytes of main data, before the target frame, resets the decoder state (bit reservoir, overlap and synthesis history), decodes and discards the warm-up output, then drops the leading samples so the first sample delivered is the requested one."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Decoding.TimelinePreservedAcrossDamage",
+        "statement": "When resynchronisation skips bytes between two valid frames, the frame index inserts silent placeholder frames (at most 100 per gap) so the track keeps its length and later audio stays at its correct time, and the decoder drops its bit-reservoir and filterbank history at the gap."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Output.EpochFencing",
+        "statement": "Open, seek and flush each start a new epoch. A chunk or position report stamped with an older epoch is discarded by its receiver, so audio from before a seek or from a previous file cannot be queued or displayed."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Output.EqualizerInOwnFilters",
+        "statement": "Equalization is ten one-octave peaking biquads (31.25 Hz to 16 kHz, at most +/-12 dB) run in series by the output worklet on the decoded PCM, never a platform filter node, so the output tap still sees exactly what is handed to the device. A band at 0 dB is skipped and with every band at 0 dB the samples pass bit for bit; bands the sample rate cannot carry are left out. Boosts are preceded by headroom equal to the peak of the combined response so they cannot clip. Gain changes glide by at most 1.5 dB per render quantum, and the filter history is cleared on flush."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Output.OutputWindowOnRequest",
+        "statement": "The output tap, which stays transparent, keeps the most recent 4096 samples it handed to the device as a mono mix (after the equalizer, pause fade and volume) and sends them, oldest first, only when asked."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Output.PauseKeepsQueue",
+        "statement": "Pause fades output to silence over about 5 ms and stops consuming; queued PCM is retained, so resume continues from the head of the queue without skipping or repeating. Only seek, open or end-of-track flush the queue."
+      },
+      {
+        "name": "::Mp3Plackback.Playback.Output.VolumeGlides",
+        "statement": "The volume is a linear output gain between 0 and 1 applied after the equalizer and pause fade; changes glide over at most 30 ms, a gain of 1 leaves the samples untouched, and the gain never changes the position or the queue."
+      }
+    ],
+    "policies": [],
+    "structure": [
+      {
+        "service": "::Mp3Plackback.Playback.Control.Player",
+        "handles": [],
+        "publishes": [],
+        "writes": [
+          "::Mp3Plackback.Playback.Control.PlaybackSession"
+        ],
+        "reads": [
+          "::Mp3Plackback.Playback.Control.PlaybackSession"
+        ],
+        "deployedAs": [
+          "::Mp3Plackback.PlayerPage"
+        ]
+      },
+      {
+        "service": "::Mp3Plackback.Playback.Control.PlayerUi",
+        "handles": [],
+        "publishes": [],
+        "writes": [
+          "::Mp3Plackback.Playback.Control.SavedSoundSettings"
+        ],
+        "reads": [
+          "::Mp3Plackback.Playback.Control.SavedSoundSettings"
+        ],
+        "deployedAs": [
+          "::Mp3Plackback.PlayerPage"
+        ]
+      },
+      {
+        "service": "::Mp3Plackback.Playback.Decoding.LoudnessOverview",
+        "handles": [],
+        "publishes": [],
+        "writes": [],
+        "reads": [],
+        "deployedAs": [
+          "::Mp3Plackback.OverviewWorker"
+        ]
+      },
+      {
+        "service": "::Mp3Plackback.Playback.Decoding.Mp3Decoder",
+        "handles": [],
+        "publishes": [],
+        "writes": [
+          "::Mp3Plackback.Playback.Decoding.TrackData"
+        ],
+        "reads": [
+          "::Mp3Plackback.Playback.Decoding.TrackData"
+        ],
+        "deployedAs": [
+          "::Mp3Plackback.DecoderWorker"
+        ]
+      },
+      {
+        "service": "::Mp3Plackback.Playback.Output.PcmOutput",
+        "handles": [],
+        "publishes": [
+          "::Mp3Plackback.Playback.Output.PositionReported"
+        ],
+        "writes": [
+          "::Mp3Plackback.Playback.Output.HeardPosition"
+        ],
+        "reads": [
+          "::Mp3Plackback.Playback.Output.HeardPosition"
+        ],
+        "deployedAs": [
+          "::Mp3Plackback.PcmWorklet"
+        ]
+      }
+    ]
+  },
+  "rejected": [],
+  "requiresApproval": [
+    {
+      "id": "ADR-001",
+      "title": "Browser JavaScript runtime; platform limited to file access, UI and PCM output; decoder is from scratch",
+      "state": "proposed",
+      "options": [],
+      "why": "proposed, not accepted: do not implement either option as if decided"
+    },
+    {
+      "id": "ADR-002",
+      "title": "Playback state ownership: Player owns transport state; the audio worklet owns the heard position",
+      "state": "proposed",
+      "options": [],
+      "why": "proposed, not accepted: do not implement either option as if decided"
+    },
+    {
+      "id": "ADR-003",
+      "title": "Decoder and output interact by pull: worker decodes on request, a bounded read-ahead queue feeds the audio worklet, epochs fence stale audio",
+      "state": "proposed",
+      "options": [],
+      "why": "proposed, not accepted: do not implement either option as if decided"
+    },
+    {
+      "id": "ADR-004",
+      "title": "Seeking resolves through an in-memory frame index, re-primes the bit reservoir by decoding discarded warm-up frames, and flushes output by epoch",
+      "state": "proposed",
+      "options": [],
+      "why": "proposed, not accepted: do not implement either option as if decided"
+    },
+    {
+      "id": "ADR-005",
+      "title": "Recovery: failed opens never disturb the current track; corrupt frames are concealed with silence; opening a file replaces the track only on success",
+      "state": "proposed",
+      "options": [],
+      "why": "proposed, not accepted: do not implement either option as if decided"
+    },
+    {
+      "rule": "any change to the model structure — an element added, removed or relinked — or anything that contradicts a commitment above"
+    }
+  ],
+  "freedoms": [
+    {
+      "what": "technology for Deployable ::Mp3Plackback.DecoderWorker",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Deployable ::Mp3Plackback.OverviewWorker",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Deployable ::Mp3Plackback.PcmWorklet",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Deployable ::Mp3Plackback.PlayerPage",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Resource ::Mp3Plackback.Playback.Control.PlaybackSession",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Resource ::Mp3Plackback.Playback.Control.SavedSoundSettings",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Service ::Mp3Plackback.Playback.Control.Player",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Service ::Mp3Plackback.Playback.Control.PlayerUi",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Resource ::Mp3Plackback.Playback.Decoding.TrackData",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Service ::Mp3Plackback.Playback.Decoding.LoudnessOverview",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Service ::Mp3Plackback.Playback.Decoding.Mp3Decoder",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Resource ::Mp3Plackback.Playback.Output.HeardPosition",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "technology for Service ::Mp3Plackback.Playback.Output.PcmOutput",
+      "why": "no binding document was supplied"
+    },
+    {
+      "what": "internal structure, algorithms, data layout and UI within a component",
+      "why": "the model is semantic; it declares components, messages, rules and requirements, not their implementation"
+    },
+    {
+      "what": "concurrency, interleaving and timing not fixed by a requirement or rule",
+      "why": "behaviour.preview marks these UNSPECIFIED: the implementation's, never stated by the model"
+    }
+  ],
+  "risks": [
+    {
+      "label": "RISK",
+      "what": "Browser autoplay policy requires a user gesture before the AudioContext can run; observed handled by play() resuming the context after the open gesture.",
+      "note": "recorded with ADR-001 Browser JavaScript runtime; platform limited to file access, UI and PCM output; decoder is from scratch (proposed)"
+    },
+    {
+      "label": "RISK",
+      "what": "Whole file is held in memory and decoded in JavaScript; very large files and decoder speed are unverified.",
+      "note": "recorded with ADR-001 Browser JavaScript runtime; platform limited to file access, UI and PCM output; decoder is from scratch (proposed)"
+    },
+    {
+      "label": "RISK",
+      "what": "The worklet 'playing' flag and the Player state are two copies of play/pause intent updated by messages; a lost or reordered message could leave them inconsistent (not observed; messages are ordered per port).",
+      "note": "recorded with ADR-002 Playback state ownership: Player owns transport state; the audio worklet owns the heard position (proposed)"
+    },
+    {
+      "label": "RISK",
+      "what": "Chunk transfers rely on in-order postMessage per port; the epoch is the only fence against stale data. Underrun behaviour under a slow decoder on large files is unmeasured.",
+      "note": "recorded with ADR-003 Decoder and output interact by pull: worker decodes on request, a bounded read-ahead queue feeds the audio worklet, epochs fence stale audio (proposed)"
+    },
+    {
+      "label": "RISK",
+      "what": "The 1022-byte lower bound is a conservative approximation of two reservoirs; a file whose back-references reach further than the rewind would conceal the first frame after a seek.",
+      "note": "recorded with ADR-004 Seeking resolves through an in-memory frame index, re-primes the bit reservoir by decoding discarded warm-up frames, and flushes output by epoch (proposed)"
+    },
+    {
+      "label": "RISK",
+      "what": "Recovery behaviour has so far been observed only through code reading and commit statements; the Developer's commit 284a2d9 says recovery cases were not yet verified. NOT CHECKED by the Architect.",
+      "note": "recorded with ADR-005 Recovery: failed opens never disturb the current track; corrupt frames are concealed with silence; opening a file replaces the track only on success (proposed)"
+    }
+  ],
+  "assumptions": [],
+  "unknowns": [
+    {
+      "label": "UNKNOWN",
+      "what": "product purpose",
+      "note": "no brief supplied (--brief); only the model's own description is shown"
+    },
+    {
+      "label": "UNKNOWN",
+      "what": "technology",
+      "note": "no binding document supplied (--bindings); every technology choice is open"
+    },
+    {
+      "label": "UNKNOWN",
+      "what": "business standing",
+      "note": "no business document supplied (--business)"
+    }
+  ],
+  "deviation": {
+    "rule": "Do not silently violate a commitment. If the work needs one changed, stop and propose it as a decision; implement only after it is accepted.",
+    "propose": "continuum decision propose --title <t> --decision <d> --rationale <why> --scope <qualifiedName> --model <manifest> --option <name>=<change.adl-change> --as <your acting-as>",
+    "amendOpen": "continuum decision amend <ADR> --reason <r> --option <name>=<change.adl-change>",
+    "inspect": "continuum inspect <manifest> --decisions <dir>"
+  }
+}
